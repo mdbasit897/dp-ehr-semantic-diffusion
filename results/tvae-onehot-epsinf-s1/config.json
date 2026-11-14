@@ -1,0 +1,16 @@
+{
+  "run_id": "tvae-onehot-epsinf-s1",
+  "model": "tvae",
+  "encoding": "onehot",
+  "epsilon": null,
+  "seed": 1,
+  "n_train": 35759,
+  "delta": null,
+  "threads": 4,
+  "synthcity_settings": {
+    "n_iter": 150,
+    "batch_size": 500,
+    "random_state": 1,
+    "patience": 10000
+  }
+}

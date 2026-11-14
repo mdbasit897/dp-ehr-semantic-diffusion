@@ -1,0 +1,3154 @@
+arXiv:2308.14784v1 [cs.LG] 28 Aug 2023
+
+Generating tabular datasets under differential privacy
+Gianluca Truda
+Vrije Universiteit Amsterdam
+August 30, 2023
+
+Abstract
+Machine Learning (ML) is accelerating progress across fields and industries, but relies on accessible
+and high-quality training data. Some of the most important datasets are found in biomedical and
+financial domains in the form of spreadsheets and relational databases. But this tabular data is
+often sensitive in nature and made inaccessible by privacy regulations like GDPR, creating a major
+bottleneck to scientific research and real-world applications of Artificial Intelligence (AI).
+The emerging field of synthetic data generation offers the potential to unlock this sensitive data, by
+training ML models to represent the statistical structure of the dataset and synthesise new samples,
+without compromising individual privacy. Unfortunately, generative models tend to memorise and
+regurgitate training data, which undermines the privacy goal. To remedy this, researchers have
+incorporated the mathematical framework of Differential Privacy (DP) into the training process of
+neural networks, limiting memorisation and enforcing provable privacy guarantees. But this creates
+a trade-off between the quality and privacy of the resulting data.
+Generative Adversarial Networks (GANs) are the current leading paradigm for synthesising tabular
+data under Differential Privacy, but suffer from unstable adversarial training and mode collapse. These
+effects are compounded by the added privacy constraints. The tabular data modality exacerbates
+this further, as mixed data types, non-Gaussian distributions, high-cardinality, and sparsity are all
+challenging for deep neural networks to represent and synthesise. Yet, it is precisely tabular data
+that is most likely to be sensitive and valuable to solving real-world problems.
+In this work, we optimise the quality-privacy trade-off of generative models, with the aim of producing
+higher quality tabular datasets that can be safely released under provable privacy guarantees. We
+first implement novel end-to-end models that leverage attention mechanisms to learn reversible
+representations of tabular data. Whilst effective at learning dense embeddings, the increased model
+size rapidly depletes the privacy budget.
+We also introduce TableDiffusion, the first differentially-private diffusion model for tabular data
+synthesis. Our approach leverages the stability of the emerging diffusion paradigm to achieve much
+higher data and privacy efficiencies than previous methods. In a comprehensive benchmarking
+experiment, with a suite of complementary evaluation metrics, we show that our diffusion model
+consistently outperforms state-of-the-art GANs on real-world tabular datasets across privacy levels.
+TableDiffusion produces higher-fidelity synthetic datasets that capture more of the original sample
+diversity, whilst maintaining the same strict privacy guarantees. Our novel diffusion model also
+avoids the mode collapse problem of GANs and achieves state-of-the-art performance on privatised
+tabular data synthesis.
+By implementing two variants of TableDiffusion, we could perform ablation to understand precisely
+which mechanisms resulted in improved performance. The diffusion paradigm appears to be vastly
+more data-efficient and privacy-efficient than the adversarial paradigm, due to the augmented re-use
+of each data batch and the smoother iterative training process. By implementing TableDiffusion
+to predict and subtract the added noise instead of directly denoising the data, we enabled it to
+bypass the challenges of reconstructing mixed-type tabular data and produce higher-quality synthetic
+datasets.
+Overall, TableDiffusion is a powerful new tool for generating high-quality synthetic tabular data,
+even when adhering to strict privacy constraints. It is our hope that these contributions unlock new
+avenues for research and enable real-world progress in applying AI techniques on sensitive tabular
+data.
+
+Contents
+1 Introduction
+1.1 Problem statement and research questions . . . . . . . . . . . . . . . . . . . . . . . .
+1.2 Overview and main contributions . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+3
+4
+5
+
+2 Background
+2.1 Mixed-type tabular data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.1.1 Deep learning for tabular data . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.2 Differential privacy (DP) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.2.1 Properties of DP . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.2.2 Sensitivity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.2.3 Rényi differential privacy (RDP) . . . . . . . . . . . . . . . . . . . . . . . . .
+2.3 Differentially-private stochastic gradient descent (DP-SGD) . . . . . . . . . . . . . .
+2.3.1 Privacy accounting . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.4 Generative models . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.4.1 Variational autoencoders (VAEs) . . . . . . . . . . . . . . . . . . . . . . . . .
+2.4.2 Generative adversarial networks (GANs) . . . . . . . . . . . . . . . . . . . . .
+2.4.3 Diffusion models (DMs) . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.5 Evaluating synthetic data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.5.1 Evaluating fidelity . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.5.2 Evaluating utility . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.5.3 Evaluating privacy . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+2.5.4 Ongoing research . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+6
+6
+8
+9
+9
+10
+10
+11
+11
+12
+12
+13
+14
+14
+15
+16
+16
+16
+
+3 Related work
+3.1 VAE approaches . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+3.2 GAN approaches . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+17
+17
+18
+
+4 Learning tabular representations with end-to-end attention models
+4.1 Motivation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.2 Background . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.2.1 Attention mechanisms . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.2.2 Attention mechanisms for tabular data . . . . . . . . . . . . . . . . . . . . . .
+4.3 Implementation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+4.3.1 Attention-AE: attention-based tabular autoencoder . . . . . . . . . . . . . . .
+4.3.2 Attention-VAE and Attention-GAN . . . . . . . . . . . . . . . . . . . . . . .
+4.4 Tuning and evaluation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+23
+23
+24
+24
+24
+25
+25
+26
+27
+
+5 Novel diffusion models for tabular data
+5.1 Motivation . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.2 Background . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+5.3 Applying DMs to tabular data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+28
+28
+29
+30
+
+1
+
+CONTENTS
+
+5.4
+5.5
+
+Gianluca Truda
+
+Noise predictor variant . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Mixed-type denoiser variant . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+32
+33
+
+6 Benchmarking GANs and diffusion models
+6.1 Implementing prior work . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6.2 Model architectures . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6.3 Datasets . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6.4 Data preprocessing . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6.5 Hyperparameter tuning . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6.6 Privacy accounting . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6.7 Experiment configuration . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6.8 Data fidelity metrics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+6.8.1 Probabilistic mean squared error (pMSE) ratio . . . . . . . . . . . . . . . . .
+6.8.2 One-way marginal distribution metrics . . . . . . . . . . . . . . . . . . . . . .
+6.8.3 α-precision and β-recall . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+34
+34
+35
+35
+36
+36
+37
+37
+37
+38
+38
+39
+
+7 Results and discussion
+7.1 Performance on joint distributions . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7.2 Performance on marginal distributions . . . . . . . . . . . . . . . . . . . . . . . . . .
+7.3 Stability and privacy consumption . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7.4 Visual analysis of 2D projections . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+7.5 Discussion . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+
+41
+42
+44
+46
+47
+49
+
+8 Limitations and future work
+
+50
+
+9 Conclusions
+
+51
+
+A Results of end-to-end attention-based models
+
+58
+
+Page 2
+
+Chapter 1
+
+Introduction
+Machine learning (ML) has the ability to accelerate progress in every domain, with huge untapped
+potential in biomedical fields [1]. With recent advances in ML techniques and computing hardware,
+our capacity to extract valuable insight from raw data is only growing. But ML techniques rely on
+the availability of high-quality data, and this is usually the bottleneck in real-world applications,
+particularly in domains where data is sensitive, such as healthcare and consumer finance [2].
+Accessing this sensitive data is inefficient and cumbersome because of the ethical and regulatory
+restrictions that have been imposed to protect individual privacy. So although there are ample
+quantities of high-impact data available [3], they are siloed away in databases that both internal
+and external researchers struggle to access [4]. These regulatory hurdles are a major deterrent to
+researchers and companies involving themselves with analysing the sensitive data. These restrictions
+on sensitive data help protect individual privacy, but create major impediments to scientific progress
+[2].
+Unfortunately, naïvely anonymising data by stripping personally-identifiable information is woefully
+insufficient, as the sparsity of high-dimensionality data and the sophistication of ML make it trivial
+to re-identify individuals. For example, researchers were able to retrieve exact records for almost half
+the entire US population from public US Census statistics [2] and re-identify thousands of anonymised
+Netflix viewers along with their watch history and ratings [5]. Ideally, we wish to leverage the full
+value of the sensitive data whilst still maintaining individual privacy. This goal is driving new lines
+of research in statistics, information theory, and machine learning [4, 6, 2].
+Producing synthetic datasets is one promising approach. Generative models like generative adversarial
+networks (GANs) and variational autoencoders (VAEs) can be used to synthesise new examples from
+the same probability distribution as their training dataset. The generative model can be trained on
+site, then either released directly to analysts or used to synthesise a dataset for them. But numerous
+studies have demonstrated how synthetic data can still leak private information because generative
+models often memorise training examples and regurgitate them, which undermines the privacy goals
+[2, 7].
+Fortunately, we have tools like differential privacy [8] that allow us to work with sensitive data in
+privacy-preserving ways. Differential privacy (DP) places requirements on the mechanism generating
+the synthetic data, rather than on the data itself. DP requires that changing which samples are
+included in training the generative model does not affect the synthesised output so much that an
+outsider could infer any information about them, thus providing individual privacy whilst retaining
+high-level statistical structure.
+
+3
+
+CHAPTER 1. INTRODUCTION
+
+Gianluca Truda
+
+With the advent of differentially-private stochastic gradient descent (DP-SGD) [9, 10], it has become
+easier to train neural networks under differential privacy constraints – clipping the gradients and
+injecting noise into them. This approach allows us to release the model, and any synthetic data it
+generates, with provable guarantees on individual privacy.
+But there are trade-offs between quality and privacy [2]. Adding noise destabilises the training of
+generative models and lowers the fidelity of the synthetic data, hampering its utility for analysis and
+machine learning applications. This creates a great need for algorithmic optimisation, as we strive to
+extract the most value from the data for any desired level of privacy constraints. Improved generative
+models yield higher quality data without further compromising privacy, allowing researchers to make
+better use of the wealth of sensitive datasets. One of the most promising new directions for efficient
+generative modelling is the rise of diffusion models, which learn the underlying distribution through
+iterative denoising [11, 12]. This makes them much more stable during training compared to GANs
+and VAEs [13], which suggests immense potential for improving the quality-privacy trade-off in
+sensitive data settings.
+However, the biggest challenge in optimising generative models under the quality-privacy trade-off
+lies in representing the raw data to the model. Much of the most valuable sensitive data, such as
+electronic health records (EHRs) and financial information, is tabular [4, 2, 1]. Tabular data is
+notoriously tricky to synthesise [14] and is thus underserved, despite being ubiquitous as spreadsheets
+and relational databases. There is an unmet need for effective tools in this modality [3, 15]. But, the
+properties of tabular data are particularly challenging to privacy-preserving synthesis, due to the mix
+of discrete and continuous types, non-Gaussian distributions, high-cardinality, and sparsity.
+Previous work on synthesising tabular data falls into three camps. Early work leaned on classifiers,
+such as inverted decision trees or vector machines, but struggled to balance classifier accuracy against
+data leakage risks [4], as DP-SGD relies on gradient-based algorithms and could not be used. The
+second wave of work applied VAEs and GANs (often with DP-SGD), but explicitly restricted the
+scope to single-type tabular data in highly-constrained formats. Whilst this boosted performance,
+the techniques are difficult to transfer across different datasets and contexts. Recently, more research
+has been done on mixed-type tabular data synthesis, with most researchers opting to use some
+combination of reversible data transformations alongside hybrid architectures and loss functions.
+Most of these approaches suffer from extreme implementation complexity, a loss of semantics during
+reverse transformation, and loss of correlational information across features of different types.
+Our work tackles these challenges of sensitive tabular data and improves the quality-privacy trade-off
+of synthetic data generators for this important modality.
+
+1.1
+
+Problem statement and research questions
+
+Problem statement Improve the fidelity-privacy trade-off of generative models, with the goal of
+synthesising higher-quality tabular datasets without compromising individual privacy.
+Research questions
+
+We decompose the problem statement into the following research questions:
+
+1. Increased data efficiency: Can we make better use of the sensitive training data and thus
+produce a higher-fidelity synthetic dataset with the same privacy budget?
+(a) Improved tabular representation: Can we improve the way mixed-type tabular data
+is represented to the models and thus learn with higher-fidelity under the same privacy
+budget?
+
+Page 4
+
+CHAPTER 1. INTRODUCTION
+
+Gianluca Truda
+
+(b) Sample augmentation: Can we augment the sensitive data samples such that the
+models can learn more at each training step under the same privacy budget?
+2. Increased training efficiency: Can we implement generative models that produce high-fidelity
+data in fewer training steps and thus use less privacy budget?
+
+1.2
+
+Overview and main contributions
+
+We begin by providing the reader with extensive technical details and intuitive explanations of
+relevant background topics in Chapter 2. We cover the challenges of applying deep learning to
+mixed-type tabular datasets, differential privacy and the techniques for utilising it to train neural
+networks, a comparison of leading generative modelling paradigms, and the approaches to evaluating
+synthetic data in the context of sensitive tabular data. Chapter 3 presents the findings of our
+extensive literature review on generative models for tabular synthesis, comparing and summarising
+the most notable related works.
+We implemented novel end-to-end tabular models that utilise attention mechanisms to learn better
+representations of mixed-type tabular data. Whilst these performed well as privatised autoencoders,
+their size and complexity made sampling new data too compute-intensive and was detrimental to
+privacy efficiency. We detail our designs and experiments in Chapter 4.
+To explore the potential of the diffusion paradigm, we developed the first differentially-private
+diffusion model for tabular data – TableDiffusion. Chapter 5 details how we arrived at our novel
+design, along with the algorithms for reproducing two variants of our diffusion model. To evaluate
+our new diffusion models, we designed a comprehensive benchmarking experiment to compare them
+against leading models across multiple real-world datasets at varying privacy levels. We implemented
+four exemplary GAN-based models for the benchmark:
+1. PATE-GAN (Jordon et al. [16])
+2. DP-WGAN (Frigerio et al. [17])
+3. DP-auto-GAN (Tantipongpipat et al. [18])
+4. CTGAN (Xu et al. [14])
+Chapter 6 details the selection criteria and implementation details of these benchmark models, along
+with our experimental design, which controlled for architectures, preprocessing schemes, privacy
+mechanisms, hyperparameter tuning protocols, training process, and stochastic variables. This
+allowed for a direct comparison of the high-level paradigms. By implementing two variants of
+our TableDiffusion model, we could perform ablation to understand which mechanisms resulted in
+improved performance. The results of the benchmarking are presented in Chapter 7. We used a
+robust suite of metrics to quantitively evaluate the fidelity of the synthetic datasets and supported
+this with qualitative visualisations.
+Our key finding is that the diffusion paradigm appears to be vastly more data-efficient and privacyefficient than the adversarial paradigm, due to the augmented re-use of each batch, the smoother
+gradient updates, and increased resilience to sparse representations. Our novel diffusion models
+produced higher-fidelity synthetic data than leading GAN-based approaches across privacy levels,
+avoiding mode collapse and achieving state-of-the-art performance. We also assessed the loss and
+privacy curves during model training, finding that the diffusion paradigm results in vastly more
+stable and privacy-efficient training. We highlight a few limitations of this work in Chapter 8, along
+with suggestions for future work, before presenting the final conclusions in Chapter 9.
+
+Page 5
+
+Chapter 2
+
+Background
+This section presents extensive technical details and intuitive explanations of relevant background
+topics for generating and evaluating synthetic tabular data under differential privacy.
+
+2.1
+
+Mixed-type tabular data
+
+Over the past decade, much of deep learning research and application has focussed on image data.
+Whilst high-dimensional and complex, images are comprised of regular and homogeneous feature
+types – pixel values, arranged in grids, with identical ranges and similar distributions. However, much
+of the most useful and underutilised data in the world is in the form of mixed-type tabular data,
+from spreadsheets to relational databases [15, 3]. This is particularly true in fields like healthcare
+and biomedicine [1, 19, 20, 21].
+In the context of sensitive tabular datasets, each of the m rows of the table X correspond to one of m
+real individuals and each of the n columns represents some attribute measured, such as height, salary,
+or diagnosis. The goal of privatised synthesis is to produce a synthetic dataset X̂ that captures the
+joint distribution of the n columns, without revealing enough information to personally re-identify
+any of the m real individuals. This modality presents a number of challenges for deep learning
+applications, all of which are exacerbated when trying to synthesise new data using generative models
+[2, 14]. We illustrate some real-world examples in Figure 2.1.
+Mixed discrete and continuous features Tabular data from the real-world is a blend of different
+data types, with a variety of discrete and continuous columns. Neural networks are designed to
+work with normalised floating points, so extensive preprocessing is required for tabular data, with
+different techniques for each feature. But the choice of preprocessing steps biases the data towards
+some features over others, introduces sparsity, and loses correlation information between features,
+all of which negatively impacts the training process and lowers the fidelity of synthetic data [14].
+Importantly, the preprocessing steps must be reversible in order to reconstruct tabular data from
+synthesised samples.
+
+6
+
+CHAPTER 2. BACKGROUND
+
+Gianluca Truda
+
+Figure 2.1: Examples of challenging tabular data features from real-world datasets used in this
+research (see Section 6.3). (A) shows high cardinality. (A) and (B) show imbalanced categories. (C)
+shows a non-Gaussian, multi-modal distribution with long left tail (skewed). (D) shows a hybrid
+feature with many 0 values and some continuous values on a skewed long right tail.
+Hybrid features Some columns of a table act as two or more features and are particularly
+challenging to represent. For example, a column in a spreadsheet that indicates salary might be
+empty, null, or zero for most instances, but then a continuous value with a long-tail distribution for
+others. Treating these hybrid features as a single feature makes it incredibly challenging for a neural
+network to model and results in post-processing artefacts. Converting the column into multiple
+features requires custom preprocessing for each dataset.
+Non-Gaussian distributions Unlike image data, where pixel values follow a Gaussian-like
+distribution that can be normalised within the range [−1, 1] via a min-max transformation, tabular
+data often contains continuous values that do not follow a Gaussian distribution. Tabular data may
+exhibit a range of complex distributions. Multimodal distributions have multiple peaks or high-density
+regions in the data. Long-tailed distributions have far more outliers than the Gaussian distribution,
+while skewed distributions have a long tail on one side. Accurately capturing these distributions
+is crucial for generating synthetic data that truly represents the underlying data structure, but
+neural networks are optimised for Gaussian inputs and struggle to output non-Gaussian distributions,
+requiring practitioners to engineer custom pre- and post- processing pipelines [3].
+High cardinality and imbalanced categoricals Certain discrete features in tabular data can
+take on a large number of unique values. High-cardinality categorical features pose a challenge due
+to the increased computational complexity. Effectively, each category becomes transformed into a
+feature. This also creates a bias towards high-cardinality features at the expense of other features in
+the data, as the model is not aware of the relative weightings of its input [14]. In many real-world
+scenarios, certain classes in categorical data are represented far more than others. Generative models
+often fail to represent the less-frequent classes due to mode collapse. Moreover, highly-infrequent
+Page 7
+
+CHAPTER 2. BACKGROUND
+
+Gianluca Truda
+
+classes have a much higher privacy cost, as they are outliers that are much easier to identify. Often,
+these infrequent cases are highly important to some downstream task, such as identifying rare diseases,
+making for a challenging fidelity-privacy trade-off [2].
+Sparsity Many real-world tabular datasets have missing values or sparse features, where most of
+the entries are zero. In healthcare, for example, certain tests or procedures may only be performed
+for a small subset of patients. Generative models must be able to handle and reproduce such
+sparsity patterns. Moreover, most techniques for vectorising discrete features (e.g. one-hot encoding)
+introduce sparsity in the transformed data [14].
+
+2.1.1
+
+Deep learning for tabular data
+
+The application of deep neural networks to tabular data, especially for tasks like inference or data
+generation, remains a formidable challenge. Borisov et al. [3] categorise the research targeting deep
+learning for tabular data into three groups: data transformation techniques, robust regularisation
+models, and specialised architectures.
+1. Data transformation techniques: These methods focus on transforming both categorical
+and numerical data types into a shared representation, thus enabling deep neural network
+models to harness the underlying information more effectively. Single-dimensional encodings
+transform each feature in isolation. This makes for simple, fast, and reversible transformations,
+but loses information about the relationships between features, biases the representation, and
+often introduces a high degree of sparsity. On the other hand, multi-dimensional encodings
+attempt to transform all the features of an entire record. This can help preserve information
+between features and produce dense and high-fidelity representations, at the expense of added
+complexity. They also make the reverse transformations much more difficult to implement (or
+even impossible). Most work on synthesising tabular data thus makes use of single-dimensional
+encodings.
+2. Regularisation models: Two key challenges of deep learning on tabular data are pronounced
+nonlinearity and model complexity. To remedy this, numerous regularisation techniques have
+been explored, typically materialising as specialised loss functions. Whilst helpful in supervised
+settings, these are of little help in the challenge of reconstructing tabular data in our generative
+setting.
+3. Specialised architectures: Tabular data may necessitate bespoke deep neural network
+architectures. Two approaches have garnered significant attention. Hybrid models seek to
+combine the strengths of classical machine learning techniques, such as decision trees, with the
+capabilities of neural networks. This often comes at the expense of not being fully differentiable.
+Concurrently, transformer-based models, leveraging attention mechanisms, have risen to prominence. The advent of transformer architectures tailored for tabular data has spurred substantial
+research momentum. Exemplars of this trend are TabNet [22], TabTransformer [23], and
+SAINT [24]. In supervised settings, these methods show great promise and many are witnessing
+increased adoption [3]. However, in the generative paradigm, there is the added challenge
+of mapping synthetic data from the representation space back into mixed-type tables, which
+proves vastly more challenging than the original representation learning. There is currently
+a dearth of research on reversible tabular representation learning and there appear to be no
+successful works on end-to-end generative tabular networks to date. We explore the use of
+end-to-end attention-based networks for tabular data synthesis in Chapter 4.
+
+Page 8
+
+CHAPTER 2. BACKGROUND
+
+2.2
+
+Gianluca Truda
+
+Differential privacy (DP)
+
+Differential privacy, introduced by Dwork et al. [8], provides a mathematically rigorous definition of
+privacy in the context of statistical databases. This framework offers strong privacy guarantees by
+ensuring that the addition or removal of a single database entry does not significantly change the
+outcome of any statistical query. This is achieved in practice by adding controlled statistical noise.
+Consider a dataset X that consists of m individuals. Two datasets X′ and X′′ are considered
+neighbours if one can be obtained from the other by the addition or deletion of any one of the
+m individuals. Differential privacy requires that an algorithm M produce similar outputs on
+neighbouring datasets. Intuitively, we want to ensure that our statistical algorithm, M, when
+operating on a database, will yield similar results even if the data of a single individual is added
+or removed. This similarity ensures that no individual’s data has a disproportionate impact on the
+result, thus preserving privacy. Formally, we use the notion of (ϵ, δ)-differential privacy:
+Definition 2.2.1 ((ϵ, δ)-Differential privacy). For ϵ, δ > 0, an algorithm M is (ϵ, δ)-differentially
+private if, for any pair of neighbouring databases X′ , X′′ , and any subset S of possible outputs
+produced by M,
+Pr[M(X′ ) ∈ S] ≤ eϵ · Pr[M(X′′ ) ∈ S] + δ
+In this definition, eϵ can thus be thought of as an amplification factor that allows a slight difference in
+probabilities, with the degree of difference controlled by ϵ. The smaller ϵ is, the closer to 1 this factor
+is, and the less difference we allow between the probabilities for the two databases. Thus, ϵ is the
+parameter controlling the privacy level, with lower values correspond to stronger privacy guarantees.
+In real-world applications, ϵ is typically targeted at values between 0.5 and 10.0, with larger values
+being acceptable when the number of individuals m is larger and the data is less sensitive, such as in
+a national census. The parameter δ is usually fixed at 10−5 and is a relaxation used to make ϵ-DP
+attainable in practice [8].
+Intuitively, if M is differentially private, it is very unlikely that some third party comparing M(X′ )
+with M(X′′ ) could tell if any of the m individuals differed between X′ and X′′ . This translates
+to the privacy of all m individuals being preserved. Effectively, M gives all individuals plausible
+deniability as to whether their data was included. For an intuitive analogy, consider a fruit salad
+recipe. If the recipe is differentially private, then adding or removing any single piece of fruit should
+not alter the overall taste of the salad enough to identify the piece of fruit changed.
+
+2.2.1
+
+Properties of DP
+
+Differential privacy has a number of useful mathematical properties [8]. The two most important in
+our context are:
+Composability If you combine k (ϵ, δ)-differentially private algorithms, the composed algorithm
+is at least (kϵ, kδ)- differentially private. This is invaluable in iterative algorithms like the gradient
+descent approach used to train neural networks, as we can account for the privacy expended across
+multiple steps. We explore this in detail in Section 2.3.
+Post-processing guarantee If an algorithm M is (ϵ, δ)-differentially-private, then any function
+f (M) is at least (ϵ, δ)-differentially-private. This means that if we train a differentially-private
+generative model, then any data we synthesise with that model will also be differentially-private to at
+least the same extent, allowing us to release the model and the synthetic data with strong guarantees.
+
+Page 9
+
+CHAPTER 2. BACKGROUND
+
+2.2.2
+
+Gianluca Truda
+
+Sensitivity
+
+In the context of differential privacy, an important concept is that of sensitivity. The sensitivity
+of a function quantifies the maximum difference in the function’s outputs when computed on two
+neighbouring datasets. Formally, for a function f that maps datasets to Rd , the sensitivity Sf is
+defined as follows:
+Sf := max
+||f (X′ ) − f (X′′ )||2
+′
+′′
+X ,X
+
+(2.1)
+
+where the maximum is over all pairs of datasets X′ and X′′ that differ by at most one element (i.e.
+neighbours).
+Intuitively, sensitivity measures the potential impact of a single individual’s data on the function’s
+output. A function with low sensitivity has a stronger privacy guarantee because the contribution of
+each individual to the output is small. For example, consider a simple counting query, such as the
+number of individuals in a database who have a certain attribute. In this case, adding or removing
+a single individual can change the count by at most one, so the sensitivity of the counting query
+is one. As we shall see in Section 2.3, the calculation of sensitivity plays a crucial role in applying
+differential privacy to real-world algorithms by determining the amount of noise that needs to be
+added to ensure a particular level of privacy.
+
+2.2.3
+
+Rényi differential privacy (RDP)
+
+In the past decade, theoretical improvements have been made to the original DP formulation that
+afford desirable properties for real-world applications. One of these is Rényi DP, which is now the
+default in most DP libraries [25]. Rényi differential privacy (RDP) [26] is a relaxation of DP that
+allows for tighter estimates of privacy bounds when composing heterogeneous mechanisms, whilst
+maintaining the post-processing guarantee. Formally,
+Definition 2.2.2 ((α, ϵ)-RDP). An algorithm M is (α, ϵ)-RDP if, for all neighbouring databases
+X′ , X′′ :
+Dα (M(X′ ) || M(X′′ )) ≤ ϵ
+
+α
+P (x)
+1
+where Dα (P ∥Q) := α−1
+log Ex∼X Q(x)
+is the Rényi divergence of order α between distributions
+P and Q.
+The essence of RDP lies in its use of Rényi divergence, a measure of dissimilarity between two
+probability distributions, instead of the probability ratio used in the standard DP. By using this
+measure, RDP allows us to handle multiple rounds of privacy-preserving noise addition with more
+precision, leading to better privacy accounting. Rényi DP can be converted back to (ϵ, δ)-differential
+privacy after composing multiple DP algorithms, allowing for better intuitions and direct comparison
+with established techniques [26]. RDP has become the leading approach for applying differential
+privacy to neural networks [25] as it allows for the most precise estimation of privacy expenditure
+when composing the iterative steps of gradient descent and heterogeneous neural modules.
+
+Page 10
+
+CHAPTER 2. BACKGROUND
+
+2.3
+
+Gianluca Truda
+
+Differentially-private stochastic gradient descent (DP-SGD)
+
+Gradient descent is a fundamental optimisation algorithm in machine learning that is utilised for
+training a variety of models, including neural networks. The aim is to minimise some loss function L,
+which quantifies the error between the model predictions and the true data. The model’s parameters
+(or weights) are iteratively updated by taking steps in the direction of steepest descent in the loss
+function. In a traditional gradient descent step, the weights θ of the model are updated according to
+the gradient of the weights with respect to the loss function, ∇θ L, weighted by some learning rate η:
+θ ← θ − η · ∇θ L
+
+(2.2)
+
+To apply the guarantees of differential privacy to training neural networks, Song et al. [9] introduced
+differentially-private stochastic gradient descent (DP-SGD). At each training step, the gradients
+are calculated as normal, but modified before the model weights are updated. Firstly, the L2 norm
+of the gradients is clipped to some constant C ≥ 1. Secondly, we sample noise from the standard
+multivariate Gaussian (scaled by noise multiplier σ and the clipping constant C) and add this to the
+clipped gradients. Formally, our weight update formula becomes:
+
+θ ← θ − η · CLIP (∇θ L, C) + N 0, C 2 σ 2 I
+(2.3)
+where CLIP (∇θ L, C) := ∇θ L/ max(1, C1 ||∇θ L||2 )
+The clipping procedure ensures that the contribution of each individual training example to the overall
+gradient computation is bounded, helping to protect the privacy of each data point. The additional
+noise injection process further enhances the privacy protection by ensuring that the updated model
+parameters do not reveal too much information about any individual training example. The combined
+effect of gradient clipping and noise addition forms the basis of differential privacy guarantees in
+DP-SGD. For performance and robustness, the clipping, noising, and gradient updates are usually
+applied at the end of each batch. Because the privacy is enforced on the gradients themselves,
+superior optimisers (like Adam) can be used instead of simple SGD with a simple substitution, whilst
+maintaining the same guarantees. In modern implementations, Laplacian noise is used instead of
+Gaussian noise and Rényi DP is used in lieu of traditional DP, both providing better performance
+and tighter privacy bound estimation [25, 27].
+
+2.3.1
+
+Privacy accounting
+
+DP-SGD gives us the method for privatising model training steps, but we need to accumulate the
+privacy cost over the course of multiple training steps and monitor when we have reached the privacy
+budget. This is known as privacy accounting.
+
+We saw in equation 2.3 that DP-SGD adds Gaussian noise N 0, C 2 σ 2 I to the clipped gradients,
+with C being the clipping constant (which we set to 1 in this work), and σ being some noise multiplier
+we must specify. We also know from equation 2.1 that we can quantify the sensitivity Sf of some
+function f (in this case, our gradient update). Theorem 3.22 of Dwork et al. [8] shows that a
+single application of this Gaussian mechanism to function fqof sensitivity Sf satisfies (ϵ, δ)-DP
+if δ ≤ 45 exp(−(σϵ)2 /2) and ϵ < 1. Thus, by choosing σ = 2 log 1.25
+δ /ϵ for the Gaussian noise
+mechanism, each gradient update step becomes O(qϵ, qδ)-DP, where q is the batch sampling ratio
+and ϵ ≤ 1.
+
+Next, the composability property of differential privacy allows us to implement an “accountant” that
+accumulates this cost over gradient update steps as the training progresses, thus tracking the total
+privacy loss. Before each training step, we use the accountant to check our current total privacy loss,
+and only continue if it is sufficiently below our privacy budget (i.e. the target ϵ value).
+Page 11
+
+CHAPTER 2. BACKGROUND
+
+Gianluca Truda
+
+Directlyqapplying the composition theorem of DP gives the tightest privacy bounds of DP-SGD
+as O(qϵ T log 1δ , T qδ)-DP, for T training steps and batch sampling ratio q. But Abadi et al. [10]
+√
+introduced the Moments Accountant, which achieves a much tighter privacy bound of O(qϵ T , δ)-DP
+by more accurately estimating the privacy loss composition by tracking detailed information (higher
+moments) of the privacy loss.
+Armed with the Moments Accountant, we can fix the value of δ and target some privacy budget ϵ
+by specifying the noise multiplier σ, the batch sampling probability q (each epoch consists of 1/q
+batches), the clipping constant C, and the number of epochs E (so the number of training steps is
+T = E/q), all of which can be established before we begin training under DP-SGD.
+
+2.4
+
+Generative models
+
+Generative models are a category of machine learning model designed to learn the true underlying
+data distribution of the training set, enabling us to sample new data points from the same distribution.
+The three types of generative models discussed in this section are Variational Autoencoders (VAEs),
+Generative Adversarial Networks (GANs), and Diffusion Models (DMs).
+
+Figure 2.2: Illustrations of the three types of generative model relevant to tabular data synthesis.
+Coloured blocks represent Encoder (Enc), Decoder (Dec), Generator (G), and Discriminator (D)
+networks. A real dataset X is used in training the models to produce a synthetic dataset X̂. The
+latent space from which the models sample is denoted z. Diffusion models make use of noised data X̃.
+
+2.4.1
+
+Variational autoencoders (VAEs)
+
+Variational Autoencoders (VAEs) [28] are a type of generative model that learn to encode input data
+x into a defined latent space z. After training the VAE, we can sample from the latent distribution
+p(z) and decode the samples into new data x̂.
+VAEs consist of two neural networks: an encoder network qϕ parameterised by weights ϕ and a
+decoder network pθ parameterised by weights θ. The objective function maximised by VAEs, often
+called the Evidence Lower BOund (ELBO), is given by:
+Eqϕ (z|x) [log pθ (x|z)] − DKL (qϕ (z|x)||p(z))
+
+(2.4)
+
+where DKL denotes the Kullback-Leibler divergence. The first term encourages the reconstructed
+data x̂ to resemble the distribution of the original data x, while the second term regularises the
+latent space z to follow a predetermined distribution (the pior), typically chosen to be a standard
+multivariate Gaussian.
+
+Page 12
+
+CHAPTER 2. BACKGROUND
+
+Gianluca Truda
+
+The reparameterisation trick is employed to make the model differentiable, where the sampling
+operation is replaced by a deterministic function of the Gaussian parameters (µ and σ) and a random
+noise variable ε. This allows backpropagation through the model, and hence end-to-end training of
+the weights. Samples from the latent distribution are therefore computed as z = µϕ (x) + σ ϕ (x) ⊙ ε,
+where ε ∼ N (0, I).
+
+2.4.2
+
+Generative adversarial networks (GANs)
+
+Generative Adversarial Networks (GANs) [29] are comprised of two components: a generator network
+Gθ (parameterised by weights θ), and a discriminator network Dϕ (parameterised by weights ϕ).
+The generator network takes as input random noise z ∼ N (0, I) and outputs synthetic data. The
+discriminator network takes as input either real data from the original dataset x or synthetic data
+from the generator x̂ ← Gθ (z), and outputs a probability of the input data being real. The objective
+function of GANs is defined as:
+min max Ex [log Dϕ (x)] + Ez [log(1 − Dϕ (Gθ (z)))]
+θ
+
+ϕ
+
+(2.5)
+
+In this min-max game, the generator seeks to generate data that the discriminator cannot distinguish
+from real data, while the discriminator aims to correctly classify real and synthetic data. This
+interplay optimises the generator to produce data closely resembling the original data distribution.
+While GANs can produce high-quality samples, they are notoriously difficult to train due to the
+adversarial setup, which can lead to unstable dynamics during training, where the generator and
+discriminator do not reach an equilibrium. Additionally, GANs can suffer from the mode collapse
+problem, where the generator outputs a limited diversity of samples. To tackle these issues, Wasserstein
+GANs (WGANs) [30] were proposed, which employ the Wasserstein distance as a more stable objective
+function. A gradient penalty (GP) term is often added to the loss function to enforce the Lipschitz
+constraint and further stabilise training [31]. The gradient penalty ensures that the gradients of the
+discriminator with respect to its input do not exceed a certain threshold, effectively regularising the
+discriminator and keeping the gradient norms under control. The gradient penalty term is defined as:
+2
+
+λ (∥∇x̃ Dϕ (x̃)∥2 − 1)
+
+(2.6)
+
+where λ is a weighting constant, and ∇x̃ denotes the gradient with respect to a batch of sampled
+data x̃.
+Conditional GANs (CGANs) [32] extend the capabilities of basic GANs by introducing conditional
+information to guide the generation process. Instead of generating data from random noise alone,
+CGANs utilise both noise and a conditional variable c to produce data that not only resembles the
+real distribution but also adheres to specific conditions. Formally, the generator network Gθ of a
+CGAN takes as input both the random noise z ∼ N (0, I) and the conditional variable c to produce
+synthetic data x̂ ← Gθ (z, c). Similarly, the discriminator network Dϕ is modified to accept both data
+(real or synthetic) and the conditional variable to produce the probability of the input data being real,
+Dϕ (x, c). During training, this conditional formulation can be leveraged to upsample modes that
+are infrequently represented in the training data, which can help alleviate the mode-collapse issue.
+When synthesising data, CGANs have the added benefit of allowing conditional sampling of certain
+subsets of the data, which has many uses in synthetic data augmentation [2]. Whilst quite common
+in GAN architectures, this conditional formulation can also be easily applied to other generative
+models where necessary.
+
+Page 13
+
+CHAPTER 2. BACKGROUND
+
+2.4.3
+
+Gianluca Truda
+
+Diffusion models (DMs)
+
+Diffusion Models [12, 11] are a more recent type of implicit generative model that smoothly perturb
+data by adding noise, then reverse this process to generate new data. The original data x is gradually
+corrupted through a diffusion process over a sequence of steps t ∈ [1, T ]. At each step t, Gaussian
+noise z ∼ N (0, I) is scaled by a dynamic value βt and added to the real data. A single neural
+network is trained to separate the noise from the data at each step of this process.
+This training is performed by having the model predict one of three potential objectives: the original
+source data from noised data (denoising), the original source noise from the noised data (noise
+prediction), or some score function of noised data at any arbitrary noise level [33].
+During sampling, synthetic data x̂ is generated by running the diffusion process in reverse. We first
+sample pure noise from a Gaussian distribution and then iteratively apply the model to subtract the
+noise until we reach the target distribution. This mechanism offers a tractable means to learn and
+sample from complex data distributions without making any assumptions about the true underlying
+distribution. In this work, we develop two novel DMs that are specifically tailored to mixed-type
+tabular data, one of the denoising variety and one of the noise prediction variety. We thus provide a
+more detailed explanation of diffusion models in Chapter 5 before describing our own implementations.
+
+2.5
+
+Evaluating synthetic data
+
+The ideal synthetic data should substitute perfectly for the real data in any use-case, maintaining
+equivalent utility and fidelity while ensuring privacy. These three properties of synthetic data are
+interrelated and often involve trade-offs, particularly between privacy and the other two aspects [4, 2].
+However, quantifying these properties presents significant challenges which we briefly explore in this
+section. We illustrate the hierarchy of synthetic data evaluation techniques discussed in Figure 2.3.
+Marginal Distributions
+
+Fidelity
+
+Joint Distributions
+
+Visualising Latent
+Projections
+
+Quality
+
+Evaluating
+Synthetic
+Tabular
+Data
+
+Utility
+
+TSTR vs. TRTR
+
+Membership
+Inference
+
+Privacy
+
+Adversarial
+attacks
+
+Attribute
+Inference
+
+Reconstruction
+
+Figure 2.3: A hierarchy for the evaluation of synthetic tabular data.
+
+Page 14
+
+CHAPTER 2. BACKGROUND
+
+Gianluca Truda
+
+Utility versus Fidelity Utility and fidelity are two facets of synthetic data quality. The utility of
+synthetic data refers to its effectiveness for specific tasks, such as training a model or conducting a
+particular analysis. The fidelity of synthetic data, on the other hand, is a measure of its similarity to
+the real data from a statistical perspective. These two attributes are often conflated, but they are
+not synonymous nor perfectly correlated. In certain scenarios, it is possible to reduce fidelity while
+retaining utility, which could create opportunities for enhancing privacy. For this work, we focus on
+fidelity, as it is more quantifiable, application-agnostic, and generally correlates with utility [2].
+Inception-based metrics The inception score (IS) and the Frechet Inception Distance (FID)
+are popular metrics for assessing the quality of synthetic images. IS uses the inception model, a
+deep convolutional neural network, to classify the images and computes the score based on the
+predictability and diversity of the classifications. FID, on the other hand, calculates the statistical
+distance between features extracted from the real and synthetic images using the inception model,
+with a lower FID indicating more similar and thus better-quality synthetic data. These metrics
+have proven effective in the image domain because they capitalise on properties specific to images,
+particularly the availability of pre-trained models like the Inception network that are accustomed
+to the distributions and characteristics of photographic data. However, they are unsuitable for
+evaluating synthetic tabular data because they rely on principles and models that are uniquely
+tailored to images. The field of synthetic tabular data lacks such standardised and reliable metrics,
+which impedes its progress. The development of equivalent measures for synthetic tabular data is a
+significant research challenge [4].
+
+2.5.1
+
+Evaluating fidelity
+
+The fidelity of synthetic data refers to how closely it matches the statistical distribution of the
+original data. This property is particularly challenging to quantify due to the curse of dimensionality,
+especially in the context of tabular data with mixed types and sparse distributions. Existing methods
+for evaluating fidelity fall into three main categories: marginal distributions, joint distributions, and
+visualisations of latent projections. The aim of this work was to improve the fidelity-privacy trade-off
+of generative models, with the goal of synthesising higher-quality tabular datasets. We therefore
+focus on assessing quality via a broad set of complementary fidelity metrics, that are also a good
+proxy for utility on arbitrary downstream tasks. We formalise the metrics and their properties in
+detail in Section 6.8, but give a high-level overview here.
+Marginal distributions Comparing the real and synthetic data on a feature-by-feature basis is
+one of the simplest and most common measures of fidelity. This can be done visually, by plotting
+histograms of each feature, or analytically, by using statistical tests or distance measures. Synthetic
+data with high marginal fidelity is particularly useful for privately computing downstream statistics
+like averages and ranges. However, marginal fidelity is insufficient on its own, as it does not consider
+how the features interact or correlate. A trivial example is a synthetic dataset of heights and weights.
+It would be possible to perfectly match the distributions of each feature, but have nonsensical samples
+(e.g. where someone that is 2 metres tall only weighs 45 kilograms). For performing downstream
+correlation analysis or machine learning tasks, it is essential to also consider joint distribution fidelity.
+Joint distributions Comparing the real and synthetic data across all the features at the same
+time is challenging, particularly in tabular data [2]. Some approaches try to approximate this by
+considering k-way marginal distributions for various subsets of k features and then aggregating
+over them. Other approaches transform the data into some homogenous latent space and then use
+distance metrics (e.g. L1 , Euclidean, etc.). Many researchers also use variants of KL-divergence
+that are tailored to mixed-type data, but this always requires some weighting and aggregation
+over the different data types in the features, which introduces biases. Recently, some research [34]
+Page 15
+
+CHAPTER 2. BACKGROUND
+
+Gianluca Truda
+
+has extended the concepts of unsupervised precision and recall to efficiently compare the real and
+synthetic data. As with the distance metrics, this requires the datasets to be transformed into a
+homogenous latent space, which introduces biases based on the preprocessing methods used.
+Visualising latent projections In the domain of images, one can simply look at synthetic data to
+evaluate its quality. This has enabled the image modality to pave the way in deep generative models.
+To try leveraging human perception in a similar fashion, some works have employed two-dimensional
+visualisations (e.g. heatmaps) on projections of the tabular data, produced via principal component
+analysis (PCA) or other dimensionality-reduction techniques. Whilst these are necessarily lossy
+representations of the joint distributions, they are extremely useful for quickly assessing synthetic
+data quality and detecting failures such as mode collapse using the human eye.
+
+2.5.2
+
+Evaluating utility
+
+Utility is measured in the context of specific downstream tasks. However, we typically do not have
+all the details of these tasks when evaluating generative models and their synthetic data. As a
+loose proxy measurement, one common approach is the Train on Synthetic Test on Real (TSTR)
+paradigm, where models are trained on synthetic data and then evaluated on real data for a collection
+of supervised learning tasks. The performance of these evaluation models is often compared to that
+of models trained on the real data – Train on Real Test on Real (TRTR) – to calculate a utility ratio.
+However, estimating utility in this way is heavily biased by the selection of supervised learning tasks
+and evaluation models [2]. Fortunately, a strong correlation usually exists between the utility and
+fidelity of synthetic data. High-fidelity data, which captures as much information as possible about
+the original distribution (within privacy constraints), is likely to have high utility, though the inverse
+is not always true [2].
+
+2.5.3
+
+Evaluating privacy
+
+Prior to DP-SGD adoption, researchers used multivariate distance metrics, such as Euclidean Distance
+to the Closest Record, to compare the real and synthetic data for memorised examples [35]. Indeed,
+this was how many of the failure modes of synthetic data were first detected. But these metrics
+fail to account for the effects of regional density on sensitivity (see Section 2.2.2) and are largely
+irrelevant when training under differential privacy. But, whilst DP-SGD allows for the training of
+generative models with formal privacy guarantees, validating the privacy is vital in two specific cases:
+when modifying the core DP-SGD algorithm, or when designing generative models for real-world
+applications, where implementation differences could potentially lead to sensitive data leaks. In
+these cases, it is important to explicitly validate the theory by conducting empirical privacy tests [2].
+This is especially true when the model is being released as opposed to just the synthetic data. To
+validate the privacy of a model, researchers must adopt an adversarial approach and can implement
+three kinds of attack, all based on training a supervised model. Membership inference attacks [36]
+aim to predict whether a specific individual was part of the training data, given the synthetic data.
+Attribute inference attacks [37] aim to recover attributes of a specific individual, given the synthetic
+data and some outside knowledge of their other attributes. Reconstruction attacks [38] aim to extract
+entire records from the original dataset based on the synthetic output of the model.
+
+2.5.4
+
+Ongoing research
+
+Given the complexities and challenges of measuring privacy, utility, and fidelity, evaluating synthetic
+data requires adopting a variety of approaches. This domain is still an active area of research [4, 2],
+with no one-size-fits-all solution currently available. In this work, we favour fidelity metrics for their
+clear measurability, task-agnostic applicability, and general correlation with utility.
+
+Page 16
+
+Chapter 3
+
+Related work
+This chapter examines the most notable prior works on tabular data synthesis and differentially-private
+generative models.
+
+3.1
+
+VAE approaches
+
+Whilst there has been some work [39, 14, 40, 41] applying (variational) autoencoders to tabular
+dataset synthesis, the popularity and performance of GANs on image data has drawn most of the
+research focus to GAN-based synthesis [2]. A number of authors [42, 27, 41] have utilised autoencoders
+as part of their GAN-based methods in an attempt to better represent the data, thus helping to
+stabilise GAN training.
+VAEs are prescribed models, whereby we must explicitly specify a latent distribution and penalise
+the model for drifting from that distribution during training. This affords approximate likelihood
+estimation, stable training, and fast sampling, but limits the extent to which the model can learn
+the true distribution of the data [43]. GANs, on the other hand, are implicit models that learn the
+data distribution internally. This prevents us from being able to perform likelihood estimation and
+compression, but these are not important in the context of data synthesis. Whilst the adversarial
+learning paradigm does make training far less stable [43], an abundance of techniques have been
+developed to mitigate the issue. Overall, this led to GANs winning over VAEs and other generative
+models [43, 2].
+Whilst there is some work [39, 14, 40, 41] highlighting good performance of VAEs for differentiallyprivate dataset synthesis, this has often been done in the context of images or single-type structured
+data. In the case of TVAE [14], which worked well on mixed-type tabular data and outperformed the
+CTGAN model [14] in some cases, the authors still recommend GANs over VAEs for being easier to
+privatise and adapt to different datasets. Indeed, the state-of-the-art mixed-type tabular generators
+are currently GAN-based [14, 2]. For these reasons, this work focuses on GAN-based models that
+have demonstrated the best performance on tabular data synthesis.
+
+17
+
+CHAPTER 3. RELATED WORK
+
+3.2
+
+Gianluca Truda
+
+GAN approaches
+
+An overview of the key information for GAN-based approaches is presented in Table 3.1.
+Model
+MedGAN [44]
+
+Architecture
+Hybrid AE
+and GAN
+
+Privacy
+–
+
+Comparison
+Ablation only
+
+TableGAN
+[35]
+
+DCGAN and
+auxiliary
+classifier
+
+–
+
+Baseline
+DCGAN[45]
+
+DPGAN [46]
+
+(2D convolutional)
+WGAN
+
+DP-SGD
+
+–
+
+PATEGAN [16]
+
+GAN
+(multiple discriminators)
+
+PATE
+
+DPGAN[46]
+and baseline
+GAN
+
+DP-AC-GAN
+[47]
+
+Auxiliary
+classifier
+GAN with 2D
+convolutions
+Conditional
+WGAN (with
+gradient
+penalties)
+
+DP-SGD
+
+Unprivatised
+AC-GAN
+
+–
+
+DP-WGAN
+[17]
+
+WGAN (with
+clipping
+decay)
+
+DP-SGD
+
+Bayesian
+methods,
+TableGAN[35],
+MedGAN[44],
+VeeGAN[48],
+TVAE[14],
+ablation
+Baseline
+GAN and
+ablation
+
+RDP-GAN
+[27]
+
+(Convolutional)
+WGAN
+within AE
+
+RDP-SGD
+
+DP-autoGAN [18]
+
+WGAN
+within AE
+
+RDP-SGD
+
+CTGAN
+[14]
+
+DPGAN[46],
+PATEGAN[16],
+ablation
+DPWGAN[17],
+DP-VAE[39],
+DP-SYN[40]
+
+Datasets
+Discrete
+(binary and
+integer)
+EHRs
+4 real tabular
+datasets
+
+Images
+(MNIST) and
+discrete
+(binary)
+EHRs
+6 datasets of
+binary and
+continuous
+data
+2 EHR
+datasets (one
+mixed-type
+data)
+15
+mixed-type
+datasets (7
+simulated, 8
+real)
+
+Evaluation
+Fidelity (marginal
+comparison, expert
+qualitative evaluation).
+Utility (TSTR).
+Privacy (Euclidean
+distance to closest record,
+membership attacks).
+Fidelity (marginal
+comparison). Utility
+(TSTR).
+Fidelity (dimension-wise
+probability). Utility
+(TSTR).
+
+Utility (TSTR, TRTR,
+TSTS with ranking
+agreement).
+Fidelity (feature
+correlation). Utility
+(TSTR, expert review).
+Fidelity (simulated
+likelihood fitness), Utility
+(TSTR).
+
+3 non-mixed
+tabular
+datasets (1
+simulated, 2
+real)
+6 real
+mixed-type
+datasets
+
+Utility (TSTR). Privacy
+(membership inference
+attacks).
+
+2 real EHR
+datasets (one
+mixed-type)
+
+Fidelity (marginal
+distributions,
+KL-divergence,
+Jenson-Shannon distance,
+PCA scatterplots).
+Utility (TSTR).
+
+Utility (TSTR).
+
+Table 3.1: Overview of GAN methods from related work. Models benchmarked in this study indicated
+in bold.
+
+Page 18
+
+CHAPTER 3. RELATED WORK
+
+Gianluca Truda
+
+MedGAN Choi et al. [44] created MedGAN, which was one of the earliest approaches in this
+domain. The model was a hybrid autoencoder and GAN that was able to produce good synthetic
+electronic health records (EHRs). However, the model did not incorporate any privacy preserving
+techniques and made no privacy guarantees. Moreover, the model was only able to work with discrete
+data types, mainly binary categoricals and integer counts. The model was not benchmarked against
+other techniques, but an ablation study was done to evaluate the effects of pretraining the outer
+autoencoder and performing batch averaging, with fidelity being assessed by marginal distribution
+comparison and expert qualitative evaluation, and utility being assessed by TSTR evaluation on each
+feature, scoring with the F1 metric.
+TableGAN Park et al. [35] produced TableGAN to accommodate mixed-type data. They also
+made use of a more sophisticated architecture, with a primary GAN (based on DCGAN [45]) and an
+auxiliary classifier module. They were able to produce good synthetic data in a variety of domains
+and evaluated privacy leakage using both Euclidean distance to closest records and membership
+inference attacks. However, they still made no use of privacy-preserving mechanisms to train their
+model, meaning there were no formal guarantees. Moreover, they accommodated mixed-type data by
+simply treating categoricals as integers, which is unprincipled as it implies ordering and arithmetic
+relationships that are not present in categorical data. TableGAN was benchmarked against DCGAN
+[45] on 4 real tabular datasets, with fidelity being evaluated through statistical comparisons of
+marginals and utility being evaluated with the TSTR compared to TRTR for each feature, using F1
+scores and mean relative error for discrete and continuous features respectively.
+DPGAN Xie et al. [46] presented DPGAN, one of the first generative models trained under
+differential privacy constraints. They used a 2D-convolutional WGAN architecture for image synthesis
+and a simple multilayer WGAN for synthesising binary electronic health records (EHRs). However,
+they did not accommodate mixed-type data, compare to other approaches, or use an ablation study
+to evaluate which implementation choices affected their results. Instead, they made use of marginal
+comparisons (for fidelity) and TSTR comparison with area under the curve (for utility) to evaluate
+DPGAN performance at varying privacy budgets, demonstrating a quality-privacy trade-off.
+PATE-GAN Jordon et al. [16] presented a model called PATE-GAN, which refines the Private
+Aggregation of Teacher Ensembles (PATE) [49] framework and applies it to GANs. The authors
+were able to show that their formulation of PATE-based training of GANs can be mapped back to
+(ϵ, δ)-DP for consistency and comparison with other approaches. Indeed, they were able to show
+that using PATE allowed them to outperform DPGAN and a baseline GAN. The approach made
+use of multiple teacher discriminators trained on disjoint partitions of the data, which are noisily
+aggregated to train the student discriminator. The PATE-GAN model was evaluated against earlier
+approaches on 6 datasets of binary and continuous data, 4 of which were electronic health records
+(EHRs). They evaluated utility by comparing TRTR, TSTR, and TSTS (train on synthetic test
+on synthetic) and over a range of machine learning algorithms and assessing the relative rankings.
+Whilst PATE-GAN was performant compared to DCGAN [45] and the baseline GAN, determining
+the optimal number of teachers and the noise level to apply is challenging and requires more iterations
+than DP-SGD. Moreover, training multiple teacher models imposes a much higher computational
+cost during training, compared to models trained under DP-SGD, making the technique less helpful
+in real-world use-cases, where computational resources may be severely constrained.
+
+Page 19
+
+CHAPTER 3. RELATED WORK
+
+Gianluca Truda
+
+DP-AC-GAN Beaulieu-Jones et al. [47] produced DP-AC-GAN, an auxiliary classifier GAN that
+made use of 2D convolutions to more efficiently model features that were ordered sequentially. The
+model was trained under DP-SGD and compared to an unprivatised version on two electronic health
+record datasets. Fidelity was assessed via marginal comparison using correlation tests and expert
+clinician review. Utility was assessed via TSTR with AUROC (area under receiver operating curve).
+Whilst fairly performant on the specific datasets chosen, the approach was highly tailored to the
+niche of temporally-ordered health records and was not benchmarked against other models.
+CTGAN Xu et al. [14] introduced CTGAN, a conditional generative adversarial network explicitly
+designed for mixed-type tabular data generation. The model first makes use of novel model-based
+data transformations to better handle non-Gaussian and multimodal distributions. CTGAN uses
+two-layer, fully-connected networks in both the generator and discriminator to capture the correlations
+between features. Wasserstein loss with gradient penalties is used to train the GAN with higher
+stability. The authors made use of packing (as per the PacGAN [50] framework) to further prevent
+mode collapse by modifying the discriminator to make decisions based on multiple samples from
+the same class, either real or artificially generated. In comprehensive benchmarking, the CTGAN
+model showed superior performance in generating realistic synthetic data in comparison to Bayesian
+methods, prior GAN-based approaches (TableGAN [35], MedGAN [44], VeeGAN [48]), and a VAE
+method, TVAE, implemented by the same authors. The authors also used simulated datasets (with
+known distributions) to assess fidelity in terms of likelihood fitness. On the real datasets, utility was
+evaluated using the TSTR paradigm, with R2 and F1 metrics for continuous and discrete features
+respectively. Unfortunately, both the GAN itself and the data transformation steps are difficult to
+privatise using DP-SGD, as the gradient penalties are incompatible with DP-SGD weight clipping
+and the preprocessing steps are not gradient based.
+Whilst the model does not implement differential privacy or make any formal privacy guarantees, it
+represents state-of-the-art performance in mixed-type tabular data synthesis. It is also available as an
+easy-to-use Python library that automatically infers the correct hyperparameters given the dataset.
+This makes CTGAN a great benchmark of ideal GAN performance on mixed-type tabular data when
+no privacy constrains are applied to training. Because CTGAN is used as the main reference model
+in this work, we discuss how it works in greater detail.
+Mode-specific normalisation (Figure 3.1) works by fitting a variational Gaussian mixture model to
+each continuous feature to estimate the number of modes (k) and represent them with a k-way
+weighted mixture of Gaussians. This is then represented as a concatenation of one-hot vectors
+(indicating which of the modes) and scalars (representing the normalised values of the mode). This is
+concatenated with the one-hot representation of the discrete (categorical) features. Next, a conditional
+GAN is trained with a train-by-sampling approach that better handles imbalanced discrete columns
+and avoids mode collapse (Figure 3.1). At each step, a category is selected from one of the discrete
+features. The one-hot vector indicating this is fed to the generator as the condition along with the
+standard Gaussian noise z. The generator is penalised for producing synthetic examples that do
+not come from the sampled condition using the mean cross-entropy between the synthetic categories
+and the sampled conditions in each batch. This forces the generator to adhere to the condition and
+reduces mode collapse. The discriminator is given real data sampled from the condition and synthetic
+data from the generator (with the same condition).
+
+Page 20
+
+CHAPTER 3. RELATED WORK
+
+Gianluca Truda
+
+Figure 3.1: Illustrations of CTGAN conditional sampling (top) and mode-specific normalisation
+(bottom) from the CTGAN paper by Xu et al. [14].
+DP-WGAN Frigerio et al. [17] proposed DP-WGAN, which trains a modified Wasserstein GAN
+under DP-SGD. The authors varied the architecture between an LSTM or an MLP for timeseries
+or tabular data respectively. They introduced an optimisation called clipping decay that is both
+compatible with DP-SGD and aims to help stabilise GAN training similarly to gradient penalties.
+However, the authors did not make special efforts to accommodate arbitrary mixed-typed tabular
+data, focussing instead on improvements to WGAN training that apply across data modalities.
+They compared DP-WGAN (with and without clipping decay) to a baseline GAN on three singletype tabular datasets (1 simulated, 2 real), evaluating utility with the TSTR approach measuring
+classification accuracy and AUROC. They also evaluated privacy with membership inference attacks.
+Overall, the authors concluded that clipping decay helped stabilise DP-WGAN and resulted in better
+data utility.
+RDP-GAN Torfi et al. [27] presented RDP-GAN, one of the first mixed-type tabular GANs trained
+under Rényi differential privacy using a modified privacy accountant. In recent years, it has become
+standard practice to use Rényi DP instead of ordinary DP due to the tighter privacy bound estimation.
+This is then mapped back to (ϵ, δ)-DP for consistency and comparison. The architecture involved
+wrapping a WGAN within a pretrained autoencoder, with the aim of having the autoencoder learn a
+helpful representation of the data that simplifies and stabilises the GAN training. The drawback is
+that this requires multiple optimisers to share the privacy budget and needs careful hyperparameter
+tuning for each different dataset. RDP-GAN also made use of one-dimensional convolutions to try
+capture correlations between adjacent features more effectively. Though it appeared to improve
+performance, this was likely due to more parameter-efficient training, and the use of convolutions on
+tabular data makes little sense from first principles. RDP-GAN was compared with DPGAN [46],
+Page 21
+
+CHAPTER 3. RELATED WORK
+
+Gianluca Truda
+
+PATE-GAN [16], and variants of itself (in an ablation study) on 6 real-world mixed-type tabular
+datasets, using the TSTR paradigm to measure AUROC and AUPRC (area under precision-recall
+curve). Whilst RDP-GAN outperformed DPGAN and PATE-GAN at all privacy levels, this was
+most likely due to its exclusive use of Rényi DP, which is far more efficient at composition than the
+original DP formulation [26] and is now the recommended approach for all models [25].
+DP-auto-GAN Tantipongpipat et al. [18] took a similar approach to RDP-GAN by making use of
+both Rényi DP and by wrapping a Wasserstein GAN in an autoencoder for better representation
+learning. The authors focused on two electronic health record datasets (one being mixed-type) and
+compared DP-auto-GAN with DP-WGAN [17], DP-VAE [39], and DP-SYN [40]. Fidelity was assessed
+on marginal distributions, KL-divergence, Jenson-Shannon distance, and PCA latent projections,
+whilst utility was assessed with AUROC under the TSTR paradigm. Whilst DP-auto-GAN handily
+outperformed the other models, this is likely exacerbated by its exclusive use of Rényi DP, as in the
+case of RDP-GAN above.
+
+Page 22
+
+Chapter 4
+
+Learning tabular representations with
+end-to-end attention models
+4.1
+
+Motivation
+
+One of the major limitations of previous works on tabular dataset synthesis is that neural networks
+struggle to generate heterogeneous, mixed-type, non-Gaussian data found in tables [3, 14]. This
+requires a reversible transformation of the tabular datasets into a continuous and homogeneous
+representation, that is typically implemented with pre- and post- processing. Unfortunately, the
+majority of techniques rely on independently transforming each feature and thus do not take the
+join distribution into account. They also require domain knowledge to be hard-coded into the data
+transformation step. Moreover, the pre-processing of categorical data results in problems of sparsity
+and varying implied importance depending on the cardinality of the categorical features. For example,
+a feature like “country of birth” can have hundreds of possible values, many of which occur rarely.
+Conversely, a standard “sex” feature is typically binary and often more uniform. In the transformed
+representation, the “country of birth” would result in dozens or hundreds of sparse features for the
+model to consider, whereas “sex” would have only one or two. This mix of sparse and dense features
+and the explosion in the feature space due to the transformation further exacerbates the challenges
+of synthesising tabular data.
+One approach to remedy this is to have the model learn its own representation of the features to replace
+the pre-processing step. This allows the model to learn a dense and proportional representation that
+takes all features into account simultaneously and best enables the model to capture the underlying
+joint distribution. Indeed, there has been some success in representation learning for tabular data [3].
+However, the problem of synthesising tabular data requires the data transformation to be reversible
+so that the model can produce synthetic data in the original tabular feature space. Unfortunately, it
+is much more challenging for neural networks to learn to reverse the representations and there has
+been almost no research in this direction [3]. We therefore investigated the use of attention-based
+neural networks for reversible, end-to-end representation learning for tabular data, with the hope of
+improving tabular synthesis performance.
+
+23
+
+CHAPTER 4. LEARNING TABULAR REPRESENTATIONS WITH END-TO-END
+ATTENTION MODELS
+Gianluca Truda
+
+4.2
+
+Background
+
+4.2.1
+
+Attention mechanisms
+
+Attention encourages the model to focus selectively on disparate segments of the input data when
+generating an output. It was originally introduced for sequence-to-sequence models, and significantly
+bolstered the efficacy of machine translation systems by enabling the model to dynamically modulate
+the emphasis placed on individual input elements based on their relevance to the task. This was
+further refined with the introduction of the Transformer model [51]. Transformers deviate from the
+conventional sequential processing paradigm of prior sequential models like Recurrent Neural Networks
+(RNNs), and instead opts for a wholly parallelisable methodology known as the self-attention (scaled
+dot-product) mechanism.
+For each input vector, the self-attention mechanism permits interactions with every other vector in
+the sequence, irrespective of their relative positions. This interaction is modelled mathematically as:
+
+Attention(Q, K, V) = softmax
+
+QKT
+√
+dk
+
+!
+V
+
+(4.1)
+
+where Q is a matrix of queries, K is a matrix of keys, V is a matrix of values, and dk is the
+dimensionality of the queries and keys.
+Each element in the sequence generates a query Q, a key K, and a value V by multiplying the input
+with learned weight matrices. The dot product between the query of one element and the key of
+another produces a relevance score. The scores are normalised before applying a softmax function to
+yield a distribution of positive values that sum to 1. The values V are scaled by this corresponding
+softmax output. The Transformer model applies this self-attention mechanism h times in parallel
+across all inputs, culminating in a construct known as multi-head attention.
+Since their introduction, attention mechanisms have been applied to most branches of deep learning,
+dramatically increasing model performance across domains and forming the backbone of state-of-theart models like GPT-4 and Stable Diffusion.
+
+4.2.2
+
+Attention mechanisms for tabular data
+
+Three notable works to apply attention mechanisms to tabular data are TabNet [22], TabTransformer
+[23], and SAINT [24]. Whilst none of these are designed for the generative paradigm, and thus all
+focus on only the forward representation, they serve as a solid foundation for building reversible
+tabular representations. TabNet operates much like decision trees, but leverages attention to prioritise
+salient features at each decision step. TabTransformer, on the other hand, applies self-attention
+layers to embed each row of the categorical features and then concatenates them with the continuous
+features.
+SAINT (self-attention and inter-sample attention transformer) builds on TabTransformer in two
+major ways: (1) It projects the continuous and categorical features into the same embedding space,
+then passes the embeddings through transformer blocks that apply (2) both self-attention (row-wise)
+and inter-sample attention (column-wise) to produce the final embeddings. In the context of tabular
+records of individuals, this allows the model to incorporate information across the features of each
+individual (row) and across all individuals for a feature (column), which affords a better representation
+of the joint feature distributions across individuals. Somepalli et al. [24] show that SAINT’s improved
+representations enable it to outperform XGBoost as well as other neural network approaches on
+supervised tabular tasks.
+
+Page 24
+
+CHAPTER 4. LEARNING TABULAR REPRESENTATIONS WITH END-TO-END
+ATTENTION MODELS
+Gianluca Truda
+
+4.3
+
+Implementation
+
+Building on the state-of-the-art SAINT architecture, we implemented an end-to-end attention model
+for synthesising tabular data. This was performed iteratively as a series of modules.
+
+4.3.1
+
+Attention-AE: attention-based tabular autoencoder
+
+First, a tabular encoder module based on the SAINT architecture was used to transform the original
+m × n tabular dataset X into an embedded dataset T (X). We used a 4-head, single-layer transformer
+with self-attention across the features and inter-sample attention across the samples in each input
+batch, producing a 32-dimensional embedding.
+Second, a fully-connected decoder module with n multi-layer perceptrons (MLPs), one for each of
+the n original features of the dataset, took in the 32-dimensional embedding and reconstructed the
+tabular dataset X̂. For features that were originally discrete, the MLPs had one output for each
+class in their feature, with a softmax activation function applied. The argmax of the activation was
+used to determine which class to reconstruct. For features that were originally continuous, we tried
+two approaches: using the raw activations, or using mixture-density networks (MDNs). This design
+is illustrated in Figure 4.1.
+
+Figure 4.1: Illustration of the attention-AE with mixture density networks to reconstruct multimodal
+continuous features.
+Mixture Density Networks (MDNs) are a method for modelling complex multi-modal probability
+distributions with neural networks. Instead of predicting a single output value, MDNs predict the
+parameters of a mixture model, capturing a probabilistic distribution over possible outputs [52].
+Formally, given an input vector x and a target vector y, an MDN models the conditional density
+function p(y|x) as a mixture of k Gaussian distributions, each characterised by its mean µi , standard
+deviation σi , and a mixing coefficient πi , where i = 1, . . . , k:
+
+p(y|x) =
+
+k
+X
+
+πi (x)N (y|µi (x), σi2 (x))
+
+(4.2)
+
+i=1
+
+Here, N denotes the Gaussian distribution. The coefficients πi are non-negative and sum to one,
+ensuring that p(y|x) is a valid probability distribution. In the context of reconstructing continuous
+features for tabular data, MDNs offer the advantage of being able to capture and reproduce the
+multi-modality of real-world distributions. In our implementation, each of the MDNs had 3 × k nodes
+in the final layer, predicting the parameter tuples (µi , σi , πi ) that parameterise the i-th distribution
+of a k-way Gaussian mixture approximating the original continuous feature, where µ and σ are the
+mean and standard deviation and π is the weighting in the mixture.
+Page 25
+
+CHAPTER 4. LEARNING TABULAR REPRESENTATIONS WITH END-TO-END
+ATTENTION MODELS
+Gianluca Truda
+
+Combining the encoder and decoder modules produced a transformer-based autoencoder (attentionAE). The attenion-AE was trained by minimising reconstruction loss, the weighted sum of crossentropy loss on the categorical features and root mean squared error (RMSE) loss on the continuous
+features.
+v
+u d
+c
+u1 X
+−1 X
+xi log(x̂i ) + β t
+(x̂j − xj )2
+(4.3)
+Lrecon. = α
+c i=1
+d j=1
+where c is the number of categorical features, d is the number of continuous features, and α and β are
+the weights for the cross-entropy and RMSE losses respectively. These weights can be tuned based on
+the importance of each feature type, or to balance the magnitudes of the two losses during training.
+
+4.3.2
+
+Attention-VAE and Attention-GAN
+
+Figure 4.2: Illustration of attention-VAE implementation.
+Finally, variational autoencoder (VAE) and generative adversarial network (GAN) inner modules were
+added between the encoder and decoder of the attention-AE to allow for sampling of synthetic data.
+For the attention-VAE (illustrated in Figure 4.2), the SAINT-based tabular encoder fed the embedded
+data into a multi-layer encoder that produced the multivariate mean µ and standard deviation
+σ for a multivariate Gaussian z that was fed to a multi-layer inner decoder, which attempted to
+reproduce the embedded data. The reconstructed embedding was fed to the n MLPs of the original
+attention-AE decoder to reproduce the tabular data.
+The attention-VAE was trained to minimise the weighted sum of the reconstruction loss and the
+regularisation term (computed as the KL-divergence between the z distribution and a standard
+multivariate Gaussian). For the attention-GAN, a generator module and discriminator module were
+adversarially trained on the embedded space using Wasserstein loss. This required the outer attention
+encoder and decoder to first be pre-trained using reconstruction loss and then frozen for training the
+inner GAN modules.
+
+Page 26
+
+CHAPTER 4. LEARNING TABULAR REPRESENTATIONS WITH END-TO-END
+ATTENTION MODELS
+Gianluca Truda
+
+4.4
+
+Tuning and evaluation
+
+First, the hyperparameters of the attention-AE were tuned using Bayesian hyperparameter search in
+Optuna [53]. We tuned the embedding dimension, number of attention heads (h), MDN mixture size
+(k), loss weighting constants (for the continuous and categorical loss terms), and learning rate, all
+to minimise reconstruction loss. Next, the attention-VAE and attention-GAN variants were tuned
+in a similar fashion to find the optimal learning rates and hidden dimension sizes. Finally, the
+attention-VAE and attention-GAN were repeatedly trained and used to synthesise synthetic versions
+of two different datasets. The results were compared to those of CTGAN in terms of estimated joint
+distribution fidelity and marginal distribution reconstruction with a number of performance metrics.
+To preserve the flow of reading, we present the results in Appendix A.
+Whilst the attention-AE performed well at embedding and then reconstructing tabular data in an
+end-to-end fashion (see Figures A.1, A.2, and A.3), the inner VAE and GAN modules were not able
+to make use of the dense representation to produce good synthetic samples. The Wasserstein GAN
+was able to converge if the attention-AE was pre-trained, but the results were poor compared to
+CTGAN, and the VAE variant failed to converge reliably, resulting in poor performance (see Tables
+A.1 and A.2).
+Furthermore, the complexity and scale of the attention-AE (both from the massive number of
+parameters needed for the attention mechanisms and the large number of MLPs needed to reconstruct
+the original tabular features) made the approach untenable for the differentially-private version
+of training. The rapid depletion of the privacy budget and the added instability of training with
+DP-SGD massively affected the quality of the synthetic data and varying the privacy levels required
+intricate rebalancing of the hyperparameters for each dataset, which is too impractical for real-world
+use. Whilst we made some initial progress towards end-to-end tabular representation learning, there
+remains much work to be done to fully realise the potential of this approach. We hope future work
+can build on our findings.
+
+Page 27
+
+Chapter 5
+
+Novel diffusion models for tabular
+data
+We propose a differentially-private diffusion model, TableDiffusion, specifically designed for tabular
+data, which we believe to be the first of its kind1 . The training process operates under differentiallyprivate stochastic gradient descent (DP-SGD), providing provable privacy guarantees, whilst allowing
+arbitrary quantities of data to be synthesised from the same distribution as the training data.
+
+5.1
+
+Motivation
+
+As we have seen, generative adversarial networks (GANs) generate data through a competitive
+framework involving a generator and a discriminator network. They are known to be challenging
+to optimise due to their instability and are susceptible to mode collapse [56], especially during
+differentially private stochastic gradient descent (DP-SGD) training [14, 17, 27, 18].
+Diffusion models (DMs), on the other hand, are an emerging paradigm in generative modelling. DMs
+are a family of probabilistic generative models that progressively destruct data by injecting noise,
+then learn to reverse this process for sample generation. They have come to dominate image synthesis
+applications and are recognised for their high quality, sample diversity, and robust training objective
+[57, 13].
+Unlike traditional generative models (GANs and VAEs) that learn the sampling function end-to-end,
+DMs define the sampling function through a sequential denoising process, which divides the task into
+many smaller and simpler steps, resulting in smoother and more stable training and simpler neural
+networks. But diffusion models remain unexplored in the domain of tabular data [13].
+
+1 Although there is some recent work applying DP-SGD to diffusion models for image synthesis [54], we believe
+our TableDiffusion model to be the first differentially-private diffusion model for tabular data. We are aware of only
+one other attempt to apply diffusion models to tabular data synthesis, in a very recent paper [55]. However, the
+authors did not incorporate differential privacy guarantees and only implemented a direct denoising model. Our
+TableDiffusion model is implemented in two variants – one denoising, and one that directly predicts noise, which
+bypasses the challenges of reconstructing tabular data – and is trained under DP-SGD, making it more relevant for
+real world applications.
+
+28
+
+CHAPTER 5. NOVEL DIFFUSION MODELS FOR TABULAR DATA
+
+Gianluca Truda
+
+Notably, DMs can be implemented to predict the added Gaussian noise instead of directly denoising
+data. Outputting standard Gaussian noise is much easier for neural networks than outputting
+sparse, heterogeneous data with varying non-Gaussian distributions [3]. This, along with the
+training robustness and parameter efficiency of diffusion models, makes them an ideal candidate for
+differentially-private tabular dataset synthesis.
+
+5.2
+
+Background
+
+Current research on diffusion models is mostly based on three predominant formulations [13]: denoising
+diffusion probabilistic models (DDPMs), score-based generative models, and stochastic differential
+equations. It has been shown that the training objectives of DDPMs and score-based DMs are
+mathematically equivalent, and DMs based on stochastic differential equations are a generalisation of
+the other formulations to the case of infinite time steps or noise levels [13].
+We base our tabular diffusion models on the widely-validated and flexible formulation of DDPMs
+[11, 12], which is based on two Markov chains: a forward chain that perturbs data to noise, and a
+reverse chain that converts noise back to data. We begin with a simplified overview of how such DMs
+work to provide strong intuitions for the reader.
+Forward process In the forward process, we start with a batch of real data x and iteratively add
+increasing amounts of noise according to a scheduler. The√simplest version of this would be sampling
+standard Gaussian noise ξ ∼ N (0, I) and scaling it by βt according to a linear schedule βt = Tt ,
+where T is the total number of time steps and t is the current step. In this case, the forward diffusion
+process can be expressed as:
+xt+1 = xt + z t
+
+(5.1)
+
+√
+where xt is the batch of data at time step t and z t ∼ N (0, I) βt is scaled Gaussian noise.
+Reverse process In the reverse process, we aim to denoise the data by going from the final time
+step xT , which is pure noise, back to the initial step x0 , which approximates the real batch of data x.
+We achieve this by training the parameters θ of a neural network Mθ . But we have three choices for
+designing the model’s objective function: predict the original data from the noised data (denoising),
+predict the added noise from the noised data (noise prediction), or predicting some score function
+of the noised data [33]. In our work, we implement both denoising and noise-predicting DMs. The
+latter is more instructive, as it is unique to the diffusion paradigm. The model learns to predict the
+noise z t added at each step:
+z t ≈ Mθ (xt )
+
+(5.2)
+
+Given a prediction for z t , we can compute a prediction for xt−1 :
+xt−1 ← xt − Mθ (xt )
+
+(5.3)
+
+By training the neural network in this way, we essentially learn to reverse the diffusion process and
+recover the original data from the noisy data. After training, the neural network can be used to
+generate new samples by applying the reverse process to a sample of pure noise.
+
+Page 29
+
+CHAPTER 5. NOVEL DIFFUSION MODELS FOR TABULAR DATA
+
+Gianluca Truda
+
+This kind of diffusion model can be thought of as a hierarchical Markovian VAE, but with a fixed
+encoder. Specifically, the forward process functions as the unparameterised encoder (a linear Gaussian
+model). The reverse process corresponds to the parameterised decoder, which is shared across multiple
+decoding steps. The latent variables within the decoder are all the same size as the sample data.
+And optimising the diffusion model can be seen as training an infinitely-deep hierarchical VAE [13].
+
+5.3
+
+Applying DMs to tabular data
+
+The majority of work on diffusion models has been done in the context of image data [13]. In those
+contexts, autoencoders are often used to learn a compressed latent representation of the images and
+diffusion is performed in the latent space. In applying the diffusion paradigm to sensitive tabular
+data, we depart from prior work in a few notable ways.
+Firstly, instead of compressing an image to a latent space using an encoder network, we use a
+custom preprocessing approach 2 to convert the mixed-type tabular data into a homogeneous vector
+representation and perform diffusion in that space. We can visualise the forward (Figure 5.1a) and
+reverse (Figure 5.1b) processes in this space, noting the sparsity of features.
+
+(a) Steps for forward diffusion process for a batch of tabular data.
+
+(b) Steps for reverse diffusion process (sampling from model) for a batch of tabular data.
+
+Figure 5.1: Forward and reverse diffusion processes for a batch of tabular data. Each image shows
+a heatmap of the values in a b × n batch of data, where b is the (variable) batch size and n is the
+number of features in the transformed representation. Each row thus represents an individual and
+each column a latent feature. Note the sparsity of the latent features (most are zero) due to the
+one-hot encoding of categoricals.
+
+2 In future work, it would be preferable to mimic the image modality and use an end-to-end autoencoder to learn a
+robust representation of the tabular data. We explored this approach in Chapter 4, but found that considerable work
+is required to make this approach viable under differential privacy constraints. For the purposes of this work, we opt
+to use the more conventional pre- and post- processing approach to transform mixed-type tabular data into a latent
+space for the diffusion model.
+
+Page 30
+
+CHAPTER 5. NOVEL DIFFUSION MODELS FOR TABULAR DATA
+
+Gianluca Truda
+
+Secondly, we simplify both diffusion processes by using only a few diffusion steps and by omitting
+the addition of noise between diffusion steps in the reverse process. These modifications adapt the
+diffusion paradigm to the lower-dimensional manifolds of tabular data and performed better in our
+initial experiments, compared to the standard diffusion approaches for the image modality [11]. Many
+aspects of standard diffusion implementations are unnecessary when training under DP-SGD, as the
+gradient clipping and noising serves to regularise the model and prevent overfitting [10].
+The cost of sampling increases proportionally with the number of diffusion steps, so many researchers
+have focused on developing approximations and schemes to speed the sampling process up in the
+compute-heavy modality of images [13]. But tabular data is lower dimensional and our diffusion
+models are much smaller and more efficient (because they are optimised for the privacy-preserving
+context), so full sampling is fast. This allows us to simplify away many of these sophisticated
+techniques for our context.
+The noise at each diffusion step t is scaled by a variable βt , which we draw from a cosine schedule:
+
+1 − cos πt
+T
+βt =
+,
+(5.4)
+2
+where T is the total number of diffusion steps and t ∈ {1, 2, . . . , T } is the current step. The noise
+schedule, through the scaling variable βt , determines the magnitude of noise that is added at each
+step. At each step t, the noised data x̃t is generated by adding Gaussian noise ξ ∼ N (0, I) to the
+real data x. The noise is scaled by βt as determined by the noise schedule:
+x̃t = x +
+
+p
+
+βt · ξ,
+
+(5.5)
+
+Compared to earlier diffusion model work by Ho et al. [11] that used a linear noise schedule, Nichol
+and Dhariwal [58] demonstrated that adding noise more gradually through a cosine schedule reduced
+the number of forward process steps T needed by an order of magnitude, whilst achieving similar
+sample quality.
+We implemented two variants of the model, one which predicts the added noise and one which
+predicts the denoised data. This allowed for an ablation analysis of which diffusion properties affect
+synthetic data fidelity.
+
+Page 31
+
+CHAPTER 5. NOVEL DIFFUSION MODELS FOR TABULAR DATA
+
+5.4
+
+Gianluca Truda
+
+Noise predictor variant
+
+The noise predictor variant (TableDiffusion) is trained to estimate the noise added to the data at
+step t of the diffusion process. The loss function for this model is defined as the Mean Squared Error
+(MSE) between the predicted noise ẑ t and the actual noise z t .
+For a preprocessed dataset X with N data points, and a neural network M parameterised by weights
+θ, we can describe the (ϵtarget , δ)-DP training process with target batch size B as follows:
+Algorithm 1 Training noise-predicting tabular diffusion model under DP
+1: procedure Train(X, θ, T , epochs, ϵtarget )
+2:
+for epoch in epochs do
+▷ Iterate through each epoch
+3:
+for batch xb ∼ Poisson(|X|, B/N ) do
+▷ Sample mini-batch from dataset
+4:
+for step t ∈ {1, . . . , T } do
+▷ Iterate through diffusion steps
+5:
+Get (ϵ, δ) spent from RDP accountant
+▷ Check privacy budget
+6:
+if ϵ ≥ ϵtarget then return Mθ
+πt
+▷ Compute scale parameter from schedule
+7:
+βt ← 21 (1 − cos
+√ T)
+8:
+z t ∼ N (0, I) βt
+▷ Sample and scale Gaussian noise
+9:
+x̃b,t ← xb + z t
+▷ Add scaled noise to data
+10:
+ẑ t ← Mθ (x̃b,t )
+▷ Model predicts noise
+2
+11:
+Lt ← ∥ẑ t − z t ∥
+▷ Compute step loss with MSE
+P
+12:
+L ← T1 t∈T Lt
+▷ Average loss over diffusion steps
+
+˜ θ L ← CLIP (∇θ L, C) + N 0, C 2 σ 2 I
+13:
+∇
+▷ DP-SGD: Clip and noise gradients
+14:
+θ ← θ − η · Adam( ˜
+∇θ L)
+▷ Update model weights
+return Mθ
+▷ Return trained model
+
+We can see that this algorithm is broadly similar to training a supervised neural network. We
+observe the same nested loops over epochs and batches of data (lines 2-3). Instead of sampling
+fixed-sized batches of data, we use Poisson sampling to get batches approximately B in size (line 3).
+This sampling-based technique consumes the privacy budget slower than the deterministic batching
+commonly seen in gradient descent [25]. In the diffusion model, we also have an additional inner
+loop (line 4) over the steps t ∈ {1, . . . , T } in the forward diffusion process. This means that each
+batch of data is used T times, augmented by varying levels of added noise. Unlike GAN-based and
+VAE-based models, this effectively gives the diffusion model T times more data to learn from, without
+affecting the privacy budget. For each diffusion step t, the data is noised, the model predicts the
+noise, and the loss between the predicted and true noise is calculated (lines 9-11). At the end of the
+diffusion loop, the losses for each step are aggregated (line 12). This is the point at which DP-SGD is
+implemented, clipping the gradients of the aggregated loss and adding further noise (line 13). Finally,
+the privatised gradients are used to update the model parameters with the Adam optimiser (line 14).
+This is repeated for each batch sample and each epoch, until either the epoch limit (line 2) or the
+target privacy value ϵtarget is reached (line 6).
+
+Page 32
+
+CHAPTER 5. NOVEL DIFFUSION MODELS FOR TABULAR DATA
+
+Gianluca Truda
+
+Once trained, we can sample synthetic data x̂ by sampling pure noise from a standard multivariate
+Gaussian of the same shape as the transformed data, then iteratively feeding it through the model in
+the reverse diffusion process, subtracting the (scaled) predicted noise at each step t.
+Algorithm 2 Sampling synthetic data from noise-predicting tabular diffusion model
+1: procedure Synthesise(Mθ , T )
+2:
+x̂T ∼ N (0, I)
+▷ Initialise process from Gaussian noise
+3:
+for t = T downto 1 do
+▷ Reverse diffusion process
+4:
+βt ← 21 (1 − cos πt
+)
+▷
+Compute
+scale
+parameter from schedule
+T
+5:
+ẑ t ← Mθ (x̂t ) √
+▷ Predict noise
+▷ Estimate previous diffusion step
+6:
+x̂t−1 ← x̂t − ẑ t βt
+return x̂0
+▷ Return synthetic data
+
+5.5
+
+Mixed-type denoiser variant
+
+The mixed-type denoiser variant (TableDiffusionDenoiser) is trained to reconstruct the original
+data x from the noised data x̃. The loss function for this model is a combination of Mean Squared
+Error (MSE) for numerical features and normalised Kullback-Leibler (KL) divergence for categorical
+features:
+Ldenoising = MSE(x̂t , x) + KLDnorm. (x̂t , x)
+
+(5.6)
+
+where MSE is the Mean Squared Error loss for numerical features, calculated similarly to the
+MSE formula in the diffusion noise predictor model and KLDnorm. is the average Kullback-Leibler
+divergence loss over all categorical features, defined as:
+KLDnorm. (x̂t , x) =
+
+1 X
+DKL (P̂c ||Pc )
+K
+
+(5.7)
+
+c∈C
+
+P
+where K =
+c∈C |c| is the total number of categories across all categorical features, P̂c is the
+probability distribution predicted by the model for the categorical feature c, and Pc is the true
+probability distribution of c.
+Once trained, we can sample synthetic data x̂ by performing a reverse diffusion process similarly to
+the noise predictor variant. However, in this case, the model estimates the original data at each step
+(denoising) instead of the noise itself:
+x̂t−1 ← Mθ (x̂t ),
+
+(5.8)
+
+where Mθ is the trained denoiser model.
+
+Page 33
+
+Chapter 6
+
+Benchmarking GANs and diffusion
+models
+This section describes the experimental setup for benchmarking state-of-the-art models against our
+novel tabular diffusion models and evaluating the synthetic dataset fidelity using a robust suite of
+metrics and visualisations.
+
+6.1
+
+Implementing prior work
+
+For a comprehensive comparison, we implemented three leading GAN-based models from the literature
+(see Section 3.2), namely PATE-GAN [16], DP-WGAN [17], and DP-auto-GAN [18], based on the
+methodologies described by the authors and any source code they made available. PATE-GAN uses
+a variant of the PATE mechanism [49] instead of DP-SGD for privacy guarantees and has been
+shown to outperform older GAN implementations like DPGAN [16]. DP-WGAN is a good baseline
+GAN method, with only the enhancement of Wasserstein loss1 . DP-auto-GAN wraps a Wasserstein
+GAN in an autoencoder for better latent space construction and is known to outperform VAE-based
+approaches [18].
+For a baseline of state-of-the-art unprivatised performance (i.e. no differential privacy constraints), we
+used the official CTGAN [14] library. CTGAN is one of the state-of-the-art approaches for synthesising
+tabular data without privacy guarantees. It makes use of extensive model-based preprocessing and
+conditional sampling to enhance the fidelity and diversity of the synthesised data, but is unsuitable
+for sensitive data and is difficult to privatise. We thus used CTGAN as a best-case baseline of
+performance against which to evaluate the privatised models. With this collection of techniques,
+we have a good variety of exemplary and popular models with a range of different privacy schemes,
+GAN modifications, and architectural augmentations, allowing for a nuanced and representative
+comparison to our novel tabular diffusion models.
+
+1 Although the DP-WGAN authors found that clipping decay improved performance in their study, we omit this
+technique from the implementation used in our benchmarking, as we used a fixed clipping constant (C = 1) and privacy
+engine for all models (except PATE-GAN) to make for a fair comparison of the overarching generative paradigms.
+
+34
+
+CHAPTER 6. BENCHMARKING GANS AND DIFFUSION MODELS
+
+Gianluca Truda
+
+The goal of this work was to evaluate different high-level approaches to differentially-private tabular
+data synthesis. To this end, the models used the same pre-processing methods, privacy accountant,
+and optimiser where possible, with some exceptions due to the properties of the models. In the
+original works, the models all base the underlying network on similar WGAN architectures. We
+therefore make use of shared neural architectures for the closest comparison between the approaches
+in our benchmark, using hyperparameter optimisation to ensure all models had their optimal setup.
+
+6.2
+
+Model architectures
+
+We make use of the same multilayer residual networks used in the implementation of the state-ofthe-art CTGAN [14] model to implement the core of each benchmark model, as well as for our
+novel tabular diffusion models. This architecture has been shown to perform exceptionally well on
+mixed-type tabular datasets.
+Generator The Generator module was the core of all models, as it was used by all the GAN-based
+methods and as the sole network in both variants of the diffusion model. It consists of two 128dimensional residual layers and a final linear layer to scale to the target dimension. Each residual
+layer consists of a fully-connected layer followed by a GroupNorm and ReLU activation. Group
+normalisation was used instead of batch normalisation for better privacy preservation [25]. The
+output of each residual block was concatenated with the input to the residual block.
+Discriminator The Discriminator module of the GANs was built upon a three-layer feedforward
+neural network with 0.2-LeakyReLU activation functions and p = 0.5 dropout layers for regularisation.
+The output passes through a sigmoid activation function, producing a value between 0 and 1, indicating
+the probability of the input data being real. LeakyReLU was chosen for its ability to handle the
+vanishing gradient problem, while dropout helps to prevent overfitting.
+Encoder and Decoder The architecture for the wrapper autoencoder was inspired by the
+high-performing TVAE model from Xu et al. [14], the same authors as CTGAN. The Encoder
+was specifically used in the DP-auto-GAN model for encoding the real data into a latent space
+representation to be used by the GAN. The Encoder takes the preprocessed data as input and passes
+it through several fully-connected layers with ReLU activations. Like the Encoder, the Decoder was
+also used exclusively in the DP-auto-GAN model. It takes the latent space representation as input
+and outputs the reconstructed data. Similar to the Encoder, it consisted of fully-connected layers
+with ReLU activations.
+
+6.3
+
+Datasets
+
+For ease of comparison with previous works, we use two popular open-source mixed-type tabular
+datasets in our experiments. Both are known to be challenging instances of real-world, mixed-type
+tabular data that exhibit all the challenges of the modality (see Section 2.1).
+UCI Adult [59] is derived from the 1994 U.S. Census database and includes information from
+approximately 48,000 working adults. It comprises nine categorical and five continuous features. The
+dataset has been used in numerous related studies [18, 41, 14, 17] and is renowned for its complexity,
+with several challenges that make it an invaluable benchmark. These challenges include highly
+non-Gaussian continuous distributions and a combination of high-and-low cardinality categorical
+features exhibiting non-uniform distributions. It also reflects a real-world scenario, given its Census
+
+Page 35
+
+CHAPTER 6. BENCHMARKING GANS AND DIFFUSION MODELS
+
+Gianluca Truda
+
+origin, which makes it a suitable dataset for assessing the capability of models in handling mixed-type
+data in the real world. Similar to previous work [18, 41], we exclude the ‘education’ and ‘fnlwgt’
+features to maintain consistency in preprocessing steps.
+Kaggle Cardio is an open-source dataset pertaining to cardiovascular disease patients, available on
+Kaggle and featured in previous works in this domain [27]. It contains 70,000 records and 12 features,
+with 5 being continuous and 7 being categorical (5 of which are binary). The continuous features are
+a mix of near-Gaussian and extreme power-law distributions. We selected this dataset because of its
+highly multi-modal nature, with dozens of disjoint clusters of individuals that prove challenging for
+generative models to capture without mode collapsing [60].
+
+6.4
+
+Data preprocessing
+
+Neural networks operate best on normally-distributed floating-point numbers, making preprocessing
+of skewed, mixed-type tabular data essential. Similar to Tantipongpipat et al. [18], we preprocessed
+each feature separately, using the Scikit-learn [61] preprocessing module, with LabelBinarizer for
+categorical features and MinMaxScaler for continuous features. The same processing objects were
+used to reverse transform the synthesised data back into the same tabular features. Hardcoded
+rounding and clipping was used to ensure values could be cast back to their original data-types. All
+models shared the same pre- and post- processing to allow for direct comparison of the results. In the
+case of the CTGAN benchmark and the two variants of the diffusion model, the raw tabular data (as
+a dataframe object) was passed into the models in lieu of preprocessed data. This was because these
+models use bespoke preprocessing to actively handle continuous and categorical features instead of
+operating on a fully-continuous transformed space.
+
+6.5
+
+Hyperparameter tuning
+
+Our implementations of PATE-GAN, DP-auto-GAN, DP-WGAN, and both diffusion model variants
+(TableDiffusion and TableDiffusionDenoiser) were subjected to hyperparameter tuning using the
+Optuna library [53] to ensure that each model was in an optimal (but generalisable) configuration
+for the mixed-type datasets used in the benchmarking.
+Each model was given 50 Optuna trials to find the best hyperparameter combinations. Each trial
+trained two instances of the model, one for each dataset, for 5 epochs and a privacy budget of
+ϵ = 5.0, δ = 10−5 . The models were then evaluated in terms of marginal distance and AUPRC (for
+α-precision and β-recall) metrics (see Section 6.8). Each trial thus had 4 score values, which were
+used in a multi-object optimisation with the NSGA-II algorithm as the sampler. All learning rates
+(for generators, autoencoders, and discriminators) were tuned on the interval [10−6 , 10−1 ] and batch
+sizes B ∈ [26 , 27 , . . . , 211 ]. Any other essential hyperparameters (such as the number of teachers in
+PATE-GAN or the pretraining fraction in DP-auto-GAN) were also tuned for their respective models.
+Wherever authors had provided suggested hyperparameter values in their papers or code, these were
+used as queued trials in Optuna. For the purposes of benchmarking techniques in this study, we
+used the entirety of each dataset and did not include the privacy budgets of the hyperparameter
+optimisation in the final privacy accounting 2 .
+
+2 In sensitive real-world deployments, the hyperparameter tuning should be done under the same privacy budget
+as the final model training. Because of the post-processing guarantee of differential privacy (see Section 2.2.1), the
+hyperparameter tuning runs can then be safely excluded from the final privacy accounting.
+
+Page 36
+
+CHAPTER 6. BENCHMARKING GANS AND DIFFUSION MODELS
+
+Gianluca Truda
+
+The Pareto-optimal hyperparameter configurations from the Optuna trials were selected for each
+model and used in the final comparison runs. The same hyperparameters were used across datasets
+and privacy budgets, meaning there was very low risk that the configurations were overfit to the
+specific datasets. Regardless, all models were tuned with an identical protocol, enabling direct
+comparison of the underlying techniques used.
+
+6.6
+
+Privacy accounting
+
+Except for PATE-GAN (which uses the PATE [49] paradigm to enforce differential privacy) and the
+unprivatised CTGAN baseline, all models used the Opacus library [25] to manage privacy accounting.
+Opacus allows for Poisson sampling of training batches, automatic Rényi-DP-SGD, and automatic
+conversion between (α, ϵ)-RDP and (ϵ, δ)-DP bounds when using PyTorch models. Rényi Differential
+Privacy was used for tighter privacy bound estimates during training and the gradient clipping factor
+C was set to 1 for all models, as per recommendations [25].
+In the case of GANs, only the Discriminator module is trained under differential privacy, because
+information only flows between the sensitive data and the Generator module via the Discriminator.
+The post-processing property of differential privacy guarantees that the Generator will match
+the privacy level of the Discriminator. In the case of DP-auto-GAN, the Decoder module of the
+autoencoder was also trained under DP-SGD, summing the ϵ-values for the Decoder and Discriminator
+to get the total ϵ used by the model, as per the composability property of DP. Similarly to the GAN
+case, the post-processing property means the Encoder module inherits the privacy guarantees of the
+Decoder.
+
+6.7
+
+Experiment configuration
+
+All models were trained from initialisation and sampled 10 times (using different, but shared, random
+seeds for each run) for each dataset and privacy budgets ϵ ∈ [0.5, 1, 5, . . . , 500, 1000], with δ = 10−5 .
+Each repeat, we also trained the unprivatised CTGAN baseline for 30 epochs on each dataset and
+recorded the samples. This resulted in 800 synthetic datasets, 400 for UCI Adult and 400 for
+Kaggle Cardio, to be evaluated against the real datasets for fidelity and diversity. As the goal of the
+benchmarking experiments was to compare the techniques, the entirety of each dataset was used for
+training, with synthetic data being evaluated against the entire real datasets.
+
+6.8
+
+Data fidelity metrics
+
+In this section, we detail the evaluation metrics used to assess the fidelity of the generated synthetic
+data. To quantify joint-distribution fidelity, we used probabilistic mean squared error (pMSE)
+ratio, and the α-precision and β-recall metrics proposed by Alaa et al. [34]. To quantify marginal distribution fidelity, we used two statistical tests aggregated across features to compute an overall
+distance score. Collectively, these metrics provide a comprehensive evaluation of the fidelity of
+synthetic data on both marginal and joint distributions.
+
+Page 37
+
+CHAPTER 6. BENCHMARKING GANS AND DIFFUSION MODELS
+
+6.8.1
+
+Gianluca Truda
+
+Probabilistic mean squared error (pMSE) ratio
+
+The pMSE ratio was proposed by Snoke et al. [62] and implemented by Arnold and Neunhoeffer [63].
+It is a model-based measure of joint-distribution fidelity that quantifies the similarity between real
+and synthetic datasets by training a logistic regression discriminator to distinguish between them.
+Mathematically, the pMSE ratio is defined as:
+pMSE =
+
+Observed Utility
+.
+Expected Utility
+
+(6.1)
+
+The Observed Utility is computed as:
+2
+n1
++n2 
+X
+1
+n2
+Observed Utility =
+si −
+,
+n1 + n2 i=1
+n1 + n2
+
+(6.2)
+
+where n1 is the size of the original dataset, n2 is the size of the synthetic dataset, and si represents
+the predicted probability for each data point i belonging to the synthetic dataset, as output by the
+discriminator. The Expected Utility is given by:
+Expected Utility = p × (1 − p) ×
+
+d
+,
+n1 + n2
+
+(6.3)
+
+1
+where d is the number of features in the dataset and p = n1n+n
+is the proportion of real data points.
+2
+
+The intuition behind this metric is that a well-trained discriminator would accurately distinguish
+between real and synthetic datasets if they are notably different. However, a high-quality synthetic
+dataset would confound the discriminator, leading to poor performance. Consequently, the closer the
+pMSE ratio is to zero, the better the synthetic data mirrors the original data in terms of general
+structure and feature distributions.
+
+6.8.2
+
+One-way marginal distribution metrics
+
+To assess the fidelity of synthetic data in terms of the marginal distributions, we use two frequentist
+statistical tests, which we can then aggregate into a single distance score. For discrete features, the
+similarity between the synthetic and real datasets is measured using the inverted chi-squared test
+[64]. Let fobs and fexp denote the observed frequencies in the synthetic dataset and the expected
+frequencies from the real dataset, respectively, for each categorical value. The test statistic is
+computed as:
+X (fobs − fexp )2
+χ2 =
+.
+(6.4)
+fexp
+The p-value derived from this test statistic provides a measure of the divergence between the datasets.
+Given that a p-value close to 1 indicates that the datasets likely derive from the same distribution,
+the similarity measure is taken as 1 − p-value, ensuring a result within the range of [0.0, 1.0], which
+can be interpreted as a distance measure.
+For continuous features, the Kolmogorov-Smirnov (KS) distance [65] is used. The KS test gauges
+the maximum difference between the cumulative distribution functions (CDFs) of the two datasets.
+Formally, if Freal (x) and Fsynth (x) represent the CDFs of the real and synthetic datasets, respectively,
+the KS statistic is:
+D = max |Freal (x) − Fsynth (x)|.
+(6.5)
+x
+
+A smaller value of D indicates greater similarity between the two datasets.
+
+Page 38
+
+CHAPTER 6. BENCHMARKING GANS AND DIFFUSION MODELS
+
+Gianluca Truda
+
+Both the inverted chi-squared test and the KS distance are appropriate for one-way marginal
+distribution comparison due to their sensitivity to changes in location, dispersion, and shape of the
+distribution. We adapted the implementations of KS distance and inverted-chi-squared from the
+Synthetic Data Vault Project [66], combining them over the features into a single marginal distance
+metric by taking the mean. This gives us a distance measure on the interval [0.0, 1.0] that captures
+the average distance between the real marginal distributions and the synthetic ones, for a given
+dataset, with scores closer to zero indicating higher-fidelity synthetic data.
+
+6.8.3
+
+α-precision and β-recall
+
+To further evaluate the fidelity of the synthetic data, we used the rigorous α-Precision and β-Recall
+metrics from Alaa et al. [34]. For a visual intuition of these metrics, see Figure 6.1. α-Precision is
+the fraction of synthetic samples that resemble the most typical fraction of real samples, whereas
+β-Recall is the fraction of real samples covered by the most typical fraction of synthetic samples.
+The metrics are first calculated on a per-sample basis, then aggregated.
+
+Figure 6.1: 2D illustration of α-precision and β-recall metrics being calculated on toy synthetic data.
+α-Precision (Pα ) measures synthetic data fidelity by quantifying the probability that a synthetic
+sample falls within the α-support of the real distribution. Formally,
+α
+Pα ≜ P (x̂ ∈ Sreal
+) , for α ∈ [0, 1]
+
+(6.6)
+
+α
+where x̂ is a synthetic data point and Sreal
+is the α-support of the real data distribution – the smallest
+volume (the most compact set) that has a cumulative probability mass of at least α. We can get a
+visual intuition for this by considering the left panel of Figure 6.1, where the synthetic data points
+that fall within the (α = 0.85)-support of all the real data points are indicated with an x.
+
+Intuitively, we can think of the α-support as a series of hyperspheres centred around the mean of
+the real data points, with their size increasing with larger values of α. α-Precision is computed
+as the proportion of synthetic points inside the hypersphere with radius α. Higher values indicate
+that synthetic data points are more concentrated around regions where real data points are densely
+packed, meaning the generated samples resemble real samples, thus indicating high joint distribution
+fidelity.
+Page 39
+
+CHAPTER 6. BENCHMARKING GANS AND DIFFUSION MODELS
+
+Gianluca Truda
+
+β-Recall (Rβ ) measures synthetic data fidelity by assessing the coverage of the real data by the
+synthetic data. It uses the same concept of hyperspheres as in α-Precision but inverts the calculation
+to quantify the real data points that fall within the β-support of the synthetic data. Formally,
+
+
+β
+Rβ ≜ P x ∈ Ssynth
+, for β ∈ [0, 1]
+
+(6.7)
+
+β
+where x is a real data point and Ssynth
+is the β-support of the synthetic data distribution – the
+smallest volume (the most compact set) that has a cumulative probability mass of at least β. Again,
+we can get a visual intuition for this by considering the right panel of Figure 6.1, where the real data
+points that fall within the (β = 0.85)-support of all the synthetic data points are indicated with an
+x. High β-Recall for a given β implies that the generated samples are diverse enough to cover the
+variability of the real data, and the model should be able to generate a wide variety of high-fidelity
+samples.
+
+Aggregating over all the synthetic data points for each α allows us to construct the precision curve,
+whilst aggregating over all the real data points for each β allows us to construct the recall curve.
+Following the recommendations of Alaa et al. [34], we take the integral over all α and β values to
+reduce the curves to scalar values that capture the overall realism and diversity of the synthetic values
+on the interval [0.0, 1.0]. Multiplying these together gives as the area under the precision-recall curve
+(AUPRC), which represents data fidelity in a single metric on the interval [0.0, 1.0]. High-fidelity
+synthetic datasets have AUPRC values closer to 1, whilst low-fidelity synthetic datasets have AUPRC
+values closer to 0.
+
+Page 40
+
+Chapter 7
+
+Results and discussion
+Overall, the diffusion models consistently outperformed the GAN-based methods in terms of fidelity and robustness across datasets and privacy levels (Figure 7.1). The noise-predicting variant,
+TableDiffusion, excelled and often outperformed the unprivatised CTGAN benchmark, even under
+the strictest privacy constraints (Tables 7.1 and 7.2). We assessed the loss curves (Figure 7.6) and
+privacy curves (Figure 7.7) during model training, finding that the diffusion paradigm results in
+vastly more stable and privacy-efficient training. The diffusion models also avoided common issues
+seen in the GAN models, such as mode collapse, and accurately sampled rare classes at the correct
+frequencies, all contributing to synthetic datasets that replicate the structure of the original data
+in both its joint and marginal distributions. We confirm this visually by comparing the feature
+histograms (Figures 7.4 and 7.5) and PCA projections (Figure 7.8) of the synthetic and real datasets,
+showing nearly identical reconstructions with the TableDiffusion model. The rest of the chapter
+explores and discusses these results in more detail.
+
+Figure 7.1: Comparison of area under α-precision and β-recall curves (higher is better) of models
+across datasets and privacy budgets (ϵ ∈ [0.5, 103 ], δ = 10−5 ). Points show the mean performance
+over 10 runs and error bars show ±1σ of standard deviation. Dashed line shows mean CTGAN
+baseline score over 10 runs with no privatisation.
+
+41
+
+CHAPTER 7. RESULTS AND DISCUSSION
+
+7.1
+
+Gianluca Truda
+
+Performance on joint distributions
+
+Across datasets and privacy levels, the two variants of diffusion model consistently outperformed the
+GAN-based models on both α-precision and β-recall metrics (Figure 7.2), indicating superior fidelity
+and diversity of synthetic data. Moreover, the logistic-regression discriminator found the diffusionsynthesised data far more difficult to discriminate from the real data than the GAN-synthesised
+data (see top of Figure 7.3), indicating a superior reconstruction of the distribution with diffusion
+models. In particular, the noise-predicting variant was almost always the top performer across
+different metrics. In most cases, it outperformed even the CTGAN baseline (which had no privacy
+constraints), even under strict privacy budgets (Tables 7.1 and 7.2).
+Model
+DP-WGAN
+DP-auto-GAN
+PATE-GAN
+TableDiffusion
+TableDiffusionDenoiser
+CTGAN (benchmark)
+
+ϵ
+1
+1
+1
+1
+1
+–
+
+pMSE
+15164
+17162
+15448
+2461
+9543
+1518
+
+MD
+0.591
+0.401
+0.749
+0.467
+0.331
+0.421
+
+α-Precision
+0.639
+0.716
+0.021
+0.881
+0.599
+0.778
+
+β-Recall
+0.001
+0.001
+0.001
+0.286
+0.032
+0.291
+
+AUPRC
+0.001
+0.001
+0.000
+0.253
+0.019
+0.227
+
+Table 7.1: Mean performance (over 10 runs) on Kaggle Cardio under (1.0,10−5 )-DP. Best results in
+bold.
+Model
+DP-WGAN
+DP-auto-GAN
+PATE-GAN
+TableDiffusion
+TableDiffusionDenoiser
+CTGAN (benchmark)
+
+ϵ
+1
+1
+1
+1
+1
+–
+
+pMSE
+1689
+1991
+2031
+590
+1088
+353
+
+MD
+0.355
+0.291
+0.692
+0.122
+0.089
+0.242
+
+α-Precision
+0.513
+0.742
+0.007
+0.667
+0.833
+0.733
+
+β-Recall
+0.009
+0.001
+0.001
+0.170
+0.161
+0.143
+
+AUPRC
+0.005
+0.001
+0.000
+0.115
+0.134
+0.106
+
+Table 7.2: Mean performance (over 10 runs) on UCI Adult under (1.0,10−5 )-DP. Best results in bold.
+To assess the significance of the results, we performed the Friedman test to compare the result
+distributions (for 10 runs) across all the models by one-way repeated measures analysis of variance by
+ranks. For both datasets, all models had significantly different performance on each metric (Friedman
+statistic > 35, p < 10−6 ). In post-hoc analysis, the Wilcoxon signed-rank test was used to assess the
+significance of each privatised GAN model’s performance compared with the diffusion models. At
+(1.0, 10−5 )-DP, the TableDiffusion model significantly outperformed the GAN-based models across
+all metrics (p < 0.01), except DP-auto-GAN in the α-precision metric on the UCI Adult dataset
+(p = 0.32), and TableDiffusionDenoiser outperformed the GAN-based models across all metrics
+(p < 0.01), with three exceptions 1 .
+Notably, the diffusion-based models (particularly the noise-predictor) also varied much less than the
+GAN based models in their performance across training runs. We can see this in the much tighter
+error bars for TableDiffusion compared to the GAN-based models in Figures 7.1, 7.2, and 7.3. The
+greater consistency of the diffusion model results (across datasets, privacy-levels, and fidelity metrics)
+suggests that diffusion models would be more reliable in real-world applications.
+1 DP-WGAN in α-precision on Kaggle Cardio (p = 0.38), DP-auto-GAN in MD on Kaggle Cardio (p = 0.02), and
+DP-auto-GAN in α-precision on UCI Adult (p = 0.56).
+
+Page 42
+
+CHAPTER 7. RESULTS AND DISCUSSION
+
+Gianluca Truda
+
+Figure 7.2: Comparison of α-precision and β-recall scores (higher is better) of models across datasets
+and privacy budgets (ϵ ∈ [0.5, 103 ], δ = 10−5 ). Points show the mean performance over 10 runs and
+error bars show ±1σ of standard deviation. Dashed line shows mean CTGAN baseline score over 10
+runs with no privatisation.
+
+Figure 7.3: Comparison of pMSE ratio and marginal distance scores (lower is better) of models across
+datasets and privacy budgets (ϵ ∈ [0.5, 103 ], δ = 10−5 ). Points show the mean performance over 10
+runs and error bars show ±1σ of standard deviation. Dashed line shows mean CTGAN baseline
+score over 10 runs with no privatisation.
+
+Page 43
+
+CHAPTER 7. RESULTS AND DISCUSSION
+
+7.2
+
+Gianluca Truda
+
+Performance on marginal distributions
+
+Over all marginal distributions, the diffusion models dramatically outperformed most GAN-based
+models and matched or outperformed even the unprivatised CTGAN baseline (Figure 7.3). The
+DP-WGAN model also performed quite well in terms of the aggregated marginal scores. Interestingly,
+both diffusion-based and GAN-based models appeared insensitive to the privacy constraints on
+marginal distribution performance, showing similar scores at both very low (ϵ = 0.5) and very high
+(ϵ = 1000) privacy budgets.
+When examining the individual marginal distributions, we can see that diffusion models produce
+excellent reproductions of the original data distributions, despite strict privacy budgets (Figures 7.4
+and 7.5).
+
+(a) DP-WGAN (ϵ = 1.0)
+
+(b) CTGAN benchmark (unprivatised)
+
+(c) TableDiffusion (ϵ = 1.0)
+
+Figure 7.4: Comparison of real (top row) and synthetic (bottom row) marginal distributions of
+DP-WGAN (top), unprivatised CTGAN benchmark (middle), and TableDiffusion (bottom) models
+on the Kaggle Cardio dataset. Categorical features are coloured green and continuous features are
+coloured blue, with both bins and overlaid kernel density estimates (black) for clarity. For easy
+comparison, all subfigures are histograms sharing the same vertical axes (y ∈ [0, 1]). Real and
+synthetic features in the same column share the same horizontal axes.
+
+Page 44
+
+CHAPTER 7. RESULTS AND DISCUSSION
+
+Gianluca Truda
+
+Compared to GAN-based models, like DP-WGAN, the diffusion models appear much less likely to
+suffer mode collapse or oversampling on categorical features and are much more robust to non-Gaussian
+distributions for continuous features. Even compared to the unprivatised CTGAN benchmark, which
+makes extensive use of pre-processing and conditional sampling and was trained for six times the
+number of epochs, the diffusion models produce comparable or better synthetic distributions in
+almost all cases. This is remarkable, considering they do not perform conditional sampling or make
+use of any explicit mode analyses. In the case of categorical features, the diffusion models were
+not only less prone to mode collapse, but are notably better than CTGAN at sampling rare and
+non-modal classes at the correct frequencies.
+
+(a) DP-WGAN (ϵ = 1.0)
+
+(b) CTGAN benchmark (unprivatised)
+
+(c) TableDiffusion (ϵ = 1.0)
+
+Figure 7.5: Comparison of real (top row) and synthetic (bottom row) marginal distributions of
+DP-WGAN (top), unprivatised CTGAN benchmark (middle), and TableDiffusion (bottom) models on
+the UCI Adult dataset. Categorical features are coloured green and continuous features are coloured
+blue, with both bins and overlaid kernel density estimates (black) for clarity. For easy comparison,
+all subfigures are histograms sharing the same vertical axes (y ∈ [0, 1]). Real and synthetic features
+in the same column share the same horizontal axes.
+
+Page 45
+
+CHAPTER 7. RESULTS AND DISCUSSION
+
+Gianluca Truda
+
+One failure mode of the diffusion models occurs in multi-modal, long-tailed continuous distributions,
+where unrealistic or unrepresentative outlier values were sometimes invented. This appears to happen
+in a tiny minority of samples and most commonly found in the denoising variant and at strict privacy
+budgets. Given the extremity of the values and the shapes of the distributions, it is likely that this
+was an artefact of either numerical instability in the model output or of the post-processing method
+used to transform the ranges. It would make sense that the denoising variant was more prone to these
+issues, as synthesising non-Gaussian distributions is far more challenging for neural networks than
+predicting Gaussian noise [3], concurring with the reconstruction issues of end-to-end attention-based
+models (see Chapter 4).
+
+7.3
+
+Stability and privacy consumption
+
+Not only were the diffusion models more consistent in their results, they converged faster and more
+reliably than the GAN-based models, showing smoother loss curves that consistently plateau earlier
+(Figure 7.6). This more stable and convergent training process, along with making repeated use of
+each batch of data (with varying augmentation by the diffusion noise), combined to give the diffusion
+models vastly improved data efficiency and training efficiency. This is illustrated by smoother and
+more consistent privacy curves (Figure 7.7).
+
+Figure 7.6: Comparison of the training loss during training of our TableDiffusion models and DPWGAN (Generator loss) for a target of ϵ = 1.0. Note the different scales on the horizontal axes,
+which show that the diffusion models also trained faster.
+
+Page 46
+
+CHAPTER 7. RESULTS AND DISCUSSION
+
+Gianluca Truda
+
+Figure 7.7: Comparison of the privacy consumption during training of our TableDiffusion model and
+DP-WGAN for a target of ϵ = 1.0. Note: Both variants of the diffusion model have nearly identical
+curves, which would overlap in the figure, so we omit the denoising variant for visual clarity.
+
+7.4
+
+Visual analysis of 2D projections
+
+To get a visual intuition of multimodal distributions, we preprocessed the real and synthetic datasets,
+then rendered a heatmap of samples projected on the axes of the first two principal components of
+the real datasets (Figure 7.8). We see that the Kaggle Cardio dataset had much more distinct mode
+clusters than the UCI Adult dataset. This corresponds with the higher (and thus worse) pMSE ratio
+and marginal distance scores produced by all models on the Kaggle Cardio dataset (Table 7.1). When
+visualised as heatmaps, we see that training generative models under differential privacy exacerbates
+the blurring effect. At strict privacy levels, the denoising variant of the diffusion models produces
+much more discrete and scattered representations of the original datasets than the noise-predicting
+variant, highlighting a propensity for mode collapse. We can also see that the noise-predicting
+diffusion model produces excellent representations of the original data – on par with, or exceeding
+those of the CTGAN baseline, even at strict privacy budgets. The GAN-based models suffer from
+extreme mode collapse, showing fewer clusters with much higher density, often missing out entire
+superclusters altogether. Interestingly, PATE-GAN seems to suffer less extreme mode collapse, but
+much more of the blurring effect around each cluster. This makes sense, given its teacher-student
+paradigm, and corresponds with its low α-precision and β-recall scores.
+
+Page 47
+
+CHAPTER 7. RESULTS AND DISCUSSION
+
+Gianluca Truda
+
+Figure 7.8: Projection heatmaps of real (top row) and synthetic datasets for Kaggle Cardio (left
+column) and UCI Adult (right column) datasets. The second row shows an unprivatised CTGAN
+benchmark for reference. Rows 3 through 7 are from the GAN and Diffusion models, trained under
+(1, 10−5 )-DP. Darker regions have a lower density of points, whilst lighter regions indicate higher
+density. The plot axes are the first and second principal components of the transformer and normalised
+real datasets. The same projection eigenvalues and eigenvectors are shared across all subfigures in
+each column, allowing direct comparisons.
+Page 48
+
+CHAPTER 7. RESULTS AND DISCUSSION
+
+7.5
+
+Gianluca Truda
+
+Discussion
+
+The superior performance of our diffusion-based models over GAN-based models across privacy levels
+and metrics is the most notable result of our work. Not only were the diffusers better at learning the
+joint and marginal distributions of the original data, but they were also more consistent across runs,
+showing much lower variance and more stable training loss curves. This suggests that the diffusion
+approach is vastly more stable and effective than the adversarial approach employed by GANs.
+This concurs with other findings in the diffusion literature and the recent explosion in generative
+performance since diffusion models have become widespread. Where GANs rely on training two
+neural networks in tandem (using two optimisers in the privacy-preserving context) and involve a
+delicate balancing act to converge, the diffusion approach trains only one network with one optimiser.
+Additionally, the iterative approach of varying noise levels in diffusion training makes for a more
+manageable and forgiving learning scenario than the all-or-nothing challenge posed to the Generator
+module of a GAN.
+Moreover, in the context of differentially-private gradient descent, the diffusion paradigm has a
+number of advantages over the adversarial one. The gradient clipping and noise addition appear
+to destabilise GANs easily, but act almost like a regularisation constraint for the diffusion models.
+DP-SGD, in its essence, uses noise to obfuscate sensitive information. Diffusers are models designed
+to model added noise as their information bottleneck, making the additional (gradient) noise of
+DP-SGD a less aggressive perturbation to their training. This also appears to make varying the
+privacy budget (and thus the added noise) less disruptive to the tuning of diffusion models than
+to delicately-balanced GANs, making off-the-shelf diffusers a much more reliable starting point for
+real-world applications.
+In almost all cases, the noise-predicting diffusion model outperformed the denoising variant in terms
+of both raw performance and consistency across runs. This was likely due to the mixed-type tabular
+modality, which neural networks find very challenging. Whilst the denoiser attempted to reconstruct
+the original data (in the preprocessed space), the noise predictor simply had to predict multivariate
+Gaussian noise – a vastly easier modality for neural networks. This may also explain the lower
+occurrence of invented modes in the noise predictor, as generating a Gaussian distribution is far
+less likely to result in numerical instability within the neural network than generating transformed
+tabular distributions. Additionally, the loss function of the denoiser was the sum of the MSE loss on
+the continuous features and the normalised KL-divergence loss on the categorical features, whilst
+the noise predictor only had an MSE loss term. Balancing the continuous and categorical loss terms
+would involve tuning additional weight parameters and is specific to each dataset. Particularly in the
+case of high-cardinality categoricals, like those in the UCI Adult dataset, the categorical loss can
+potentially overwhelm the continuous loss.
+This difference between the two variants of the diffusion model highlights one of the key strengths of
+the diffusion paradigm. By iteratively predicting the Gaussian noise added to the data instead of
+directly denoising and reconstructing the data, we are able to leverage the strengths of the neural
+network in ways that GANs and VAEs cannot, leaving the task of constructing the synthetic data
+up to simple vector arithmetic. Whilst the denoising variant still outperformed the GAN-based
+models in most cases – a testament to the data efficiency and stability of the diffusion paradigm –
+our ablation analysis highlights the numerous advantages and versatility of diffusion models.
+Crucially, the diffusion approach appears to avoid the biggest issue that plagues GANs across data
+modalities, mode collapse. While many techniques have been developed to mitigate the issue in
+GANs, the off-the-shelf performance of the diffusion models still outperformed highly-engineered
+GAN variants. This is particularly useful for the kinds of high-cardinality categorical features often
+seen in tabular data.
+
+Page 49
+
+Chapter 8
+
+Limitations and future work
+Whilst all efforts were made in this work to conduct rigorous and representative evaluations, there
+are many areas to explore in future work. Although the diffusion models outperformed the GAN
+approaches on all measures, they were simplified proof-of-concept models. There have been an
+overwhelming number of advances in diffusion techniques in recent research that could be evaluated
+in the sensitive tabular data setting. A single, fixed cosine noise schedule was used for all the diffusion
+implementations across all datasets. The evaluation of more sophisticated schedulers, and even
+DP-optimised schedulers, is an interesting area for future work.
+Our experiments focussed on evaluating synthetic data fidelity, which is more quantifiable and
+application-agnostic than utility, whilst being strongly correlated. Naturally, our analysis could be
+extended to also evaluate synthetic data utility on a set of downstream use-cases in specific fields.
+Moreover, it would be of immense value for future work to formally validate the privacy of our novel
+diffusion models with various privacy attacks, especially in preparation for real-world deployment.
+To allow for direct comparisons, many experimental variables were fixed, such as the neural network
+architecture, privacy accountant, hyperparameter tuning protocol, and preprocessing techniques.
+Future work could naturally explore the effects of different configurations and optimisations. However,
+there were also some unavoidable differences across models which should be considered along with the
+results of this work: The CTGAN baseline and the diffusion models were exposed to the raw tabular
+data and internally manage their own pre- and post- processing of the features due to the ways in
+which they handle continuous versus categorical features, whereas the other models used a shared
+pre- and post- processing configuration that provides the models a single, continuous latent space.
+To constrain the scope and compute budget, this work fixed the neural network architecture and many
+of the hyperparameters. The variable hyperparameters were only tuned for general performance, not
+for specific privacy budgets and datasets. In practice, model performance could increase significantly
+if tuned for a specific dataset and privacy level.
+Whilst two widely-available, challenging, and representative datasets were selected for this study,
+future work could expand these comparisons to a greater variety of datasets. In particular, the
+relative model performance under different dataset dimensionality, data type composition, and
+distributions would be a fascinating direction to explore. Two of the biggest opportunities for future
+work are the evaluation of different approaches to tabular diffusion models – with different schedulers,
+loss functions, and sampling mechanisms – and reconciling the end-to-end representation learning
+approach with diffusion models.
+
+50
+
+Chapter 9
+
+Conclusions
+The goal of this study was to improve the fidelity-privacy trade-off of generative models, with the
+goal of synthesising higher-quality tabular datasets without compromising individual privacy. Our
+research questions (Section 1.1) explored:
+1. Increased data efficiency: Can we make better use of the sensitive training data and thus
+produce a higher-fidelity synthetic dataset with the same privacy budget?
+(a) Improved tabular representation: Can we improve the way mixed-type tabular data
+is represented to the models and thus learn with higher-fidelity under the same privacy
+budget?
+(b) Sample augmentation: Can we augment the sensitive data samples such that the
+models can learn more at each training step under the same privacy budget?
+2. Increased training efficiency: Can we implement generative models that produce high-fidelity
+data in fewer training steps and thus use less privacy budget?
+We implemented the first differentially-private diffusion models for tabular data and comprehensively
+benchmarked them against the state-of-the-art GAN-based models. Our findings demonstrate that
+diffusion models significantly outperformed GAN-based models across different datasets and privacy
+levels in terms of fidelity, diversity, and stability.
+By implementing two variants of the tabular diffusion model, we could perform ablation to understand
+which mechanisms resulted in improved performance relative to the GANs. The noise-predicting
+diffusion model was extremely successful at replicating the original data’s marginal and joint distributions whilst operating under strict privacy constraints. Moreover, the diffusion models avoided the
+well-documented issues of mode collapse and oversampling of secondary modes, which are common
+drawbacks of GAN-based models. This suggests that latent diffusion models hold greater promise
+for practical applications where synthetic data generation must be both high-fidelity and compliant
+with data privacy regulations. Another key finding is the stable performance of diffusion models
+in contrast to the variability of GAN-based models. The stability of the diffusion models can be
+attributed to their training process, which is not only less complex compared to the adversarial
+nature of GANs but also seems to be inherently more compatible with differentially-private training
+regimes.
+One of the biggest challenges is learning robust representations of the tabular format that are
+conducive to neural networks and other ML architectures. We implemented end-to-end tabular
+data generators (using self-attention and inter-sample attention mechanisms) to learn their own
+
+51
+
+CHAPTER 9. CONCLUSIONS
+
+Gianluca Truda
+
+representations of tabular data (RQ1a). Unfortunately, the additional parameters and training steps
+involved drained the privacy budget quickly and destabilised the inner generative models. However,
+the use of noise-predicting diffusion models enabled us to bypass the representation challenges of
+mixed-type tabular data, as outputting Gaussian noise is far more achievable with neural networks.
+Overall, the diffusion paradigm is far more data-efficient (RQ1) and training-efficient (RQ2) than the
+adversarial paradigm. By re-using the same training data multiple times in each batch, augmented by
+varying degrees of noise, the diffusion models were able to leverage higher data efficiency to produced
+higher synthetic data fidelity (RQ1b). The smoother gradient updates and increased resilience to
+sparsity reduced the rate at which the privacy budget was consumed in the diffusion models, making
+the models more training efficient (RQ2).
+This work contributes to the ongoing literature on synthetic data generation under differential privacy.
+The superiority of noise-predicting diffusion models in terms of performance and stability offers a
+new avenue for researchers and practitioners who are seeking reliable and privacy-compliant ways
+of generating synthetic data. Future research should focus on incorporating advanced diffusion
+techniques, exploring more sophisticated noise schedules, and expanding the analysis to a wider
+variety of datasets and architectures.
+In conclusion, diffusion models are a powerful new tool for generating high-quality synthetic tabular
+data, even when adhering to differential privacy constraints. It is our hope that these contributions
+unlock new avenues for research and enable real-world progress on sensitive tabular data.
+
+Page 52
+
+Bibliography
+[1] Arlind Kadra, Marius Lindauer, Frank Hutter, and Josif Grabocka. Well-tuned simple nets excel
+on tabular datasets. Advances in neural information processing systems, 34:23928–23941, 2021.
+[2] James Jordon, Lukasz Szpruch, Florimond Houssiau, Mirko Bottarelli, Giovanni Cherubin,
+Carsten Maple, Samuel N Cohen, and Adrian Weller. Synthetic data–what, why and how?
+arXiv preprint arXiv:2205.03257, 2022.
+[3] Vadim Borisov, Tobias Leemann, Kathrin Seßler, Johannes Haug, Martin Pawelczyk, and Gjergji
+Kasneci. Deep neural networks and tabular data: A survey. IEEE Transactions on Neural
+Networks and Learning Systems, 2022.
+[4] James Jordon, Alan Wilson, and Mihaela van der Schaar. Synthetic data: Opening the data
+floodgates to enable faster, more directed development of machine learning methods. arXiv
+preprint arXiv:2012.04580, 2020.
+[5] Arvind Narayanan and Vitaly Shmatikov. Robust de-anonymization of large sparse datasets. In
+2008 IEEE Symposium on Security and Privacy (sp 2008), pages 111–125. IEEE, 2008.
+[6] Anne-Sophie Charest. How can we analyze differentially-private synthetic datasets? Journal of
+Privacy and Confidentiality, 2(2), 2011.
+[7] Jamie Hayes, Luca Melis, George Danezis, and Emiliano De Cristofaro. Logan: Membership
+inference attacks against generative models. arXiv preprint arXiv:1705.07663, 2017.
+[8] Cynthia Dwork, Aaron Roth, et al. The algorithmic foundations of differential privacy. Found.
+Trends Theor. Comput. Sci., 9(3-4):211–407, 2014.
+[9] Shuang Song, Kamalika Chaudhuri, and Anand D Sarwate. Stochastic gradient descent with
+differentially private updates. In 2013 IEEE Global Conference on Signal and Information
+Processing, pages 245–248. IEEE, 2013.
+[10] Martin Abadi, Andy Chu, Ian Goodfellow, H Brendan McMahan, Ilya Mironov, Kunal Talwar,
+and Li Zhang. Deep learning with differential privacy. In Proceedings of the 2016 ACM SIGSAC
+conference on computer and communications security, pages 308–318, 2016.
+[11] Jonathan Ho, Ajay Jain, and Pieter Abbeel. Denoising diffusion probabilistic models. Advances
+in neural information processing systems, 33:6840–6851, 2020.
+[12] Jascha Sohl-Dickstein, Eric Weiss, Niru Maheswaranathan, and Surya Ganguli. Deep unsupervised learning using nonequilibrium thermodynamics. In International conference on machine
+learning, pages 2256–2265. PMLR, 2015.
+[13] Ling Yang, Zhilong Zhang, Yang Song, Shenda Hong, Runsheng Xu, Yue Zhao, Yingxia Shao,
+Wentao Zhang, Bin Cui, and Ming-Hsuan Yang. Diffusion models: A comprehensive survey of
+methods and applications. arXiv preprint arXiv:2209.00796, 2022.
+53
+
+BIBLIOGRAPHY
+
+Gianluca Truda
+
+[14] Lei Xu, Maria Skoularidou, Alfredo Cuesta-Infante, and Kalyan Veeramachaneni. Modeling
+tabular data using conditional gan. arXiv preprint arXiv:1907.00503, 2019.
+[15] Ravid Shwartz-Ziv and Amitai Armon. Tabular data: Deep learning is not all you need.
+Information Fusion, 81:84–90, 2022.
+[16] James Jordon, Jinsung Yoon, and Mihaela Van Der Schaar. Pate-gan: Generating synthetic data
+with differential privacy guarantees. In International Conference on Learning Representations,
+2018.
+[17] Lorenzo Frigerio, Anderson Santana de Oliveira, Laurent Gomez, and Patrick Duverger. Differentially private generative adversarial networks for time series, continuous, and discrete open
+data. In IFIP International Conference on ICT Systems Security and Privacy Protection, pages
+151–164. Springer, 2019.
+[18] Uthaipon Tantipongpipat, Chris Waites, Digvijay Boob, Amaresh Ankit Siva, and Rachel
+Cummings. Differentially private mixed-type data generation for unsupervised learning. arXiv
+preprint arXiv:1912.03250, 2019.
+[19] Dennis Ulmer, Lotta Meijerink, and Giovanni Cinà. Trust issues: Uncertainty estimation does
+not enable reliable ood detection on medical tabular data. In Machine Learning for Health,
+pages 341–354. PMLR, 2020.
+[20] Sulaiman Somani, Adam J Russak, Felix Richter, Shan Zhao, Akhil Vaid, Fayzan Chaudhry,
+Jessica K De Freitas, Nidhi Naik, Riccardo Miotto, Girish N Nadkarni, et al. Deep learning and
+the electrocardiogram: review of the current state-of-the-art. EP Europace, 23(8):1179–1191,
+2021.
+[21] Vadim Borisov, Enkelejda Kasneci, and Gjergji Kasneci. Robust cognitive load detection from
+wrist-band sensors. Computers in Human Behavior Reports, 4:100116, 2021.
+[22] Sercan Ö Arik and Tomas Pfister. Tabnet: Attentive interpretable tabular learning. In
+Proceedings of the AAAI conference on artificial intelligence, volume 35, pages 6679–6687, 2021.
+[23] Xin Huang, Ashish Khetan, Milan Cvitkovic, and Zohar Karnin. Tabtransformer: Tabular data
+modeling using contextual embeddings. arXiv preprint arXiv:2012.06678, 2020.
+[24] Gowthami Somepalli, Micah Goldblum, Avi Schwarzschild, C Bayan Bruss, and Tom Goldstein.
+Saint: Improved neural networks for tabular data via row attention and contrastive pre-training.
+arXiv preprint arXiv:2106.01342, 2021.
+[25] Ashkan Yousefpour, Igor Shilov, Alexandre Sablayrolles, Davide Testuggine, Karthik Prasad,
+Mani Malek, John Nguyen, Sayan Ghosh, Akash Bharadwaj, Jessica Zhao, Graham Cormode,
+and Ilya Mironov. Opacus: User-friendly differential privacy library in PyTorch. arXiv preprint
+arXiv:2109.12298, 2021.
+[26] Ilya Mironov. Rényi differential privacy. In 2017 IEEE 30th Computer Security Foundations
+Symposium (CSF), pages 263–275. IEEE, 2017.
+[27] Amirsina Torfi, Edward A Fox, and Chandan K Reddy. Differentially private synthetic medical
+data generation using convolutional gans. arXiv preprint arXiv:2012.11774, 2020.
+[28] Diederik P Kingma and Max Welling. Auto-encoding variational bayes. arXiv preprint
+arXiv:1312.6114, 2013.
+
+Page 54
+
+BIBLIOGRAPHY
+
+Gianluca Truda
+
+[29] Ian Goodfellow, Jean Pouget-Abadie, Mehdi Mirza, Bing Xu, David Warde-Farley, Sherjil Ozair,
+Aaron Courville, and Yoshua Bengio. Generative adversarial networks. Communications of the
+ACM, 63(11):139–144, 2020.
+[30] Martin Arjovsky, Soumith Chintala, and Léon Bottou. Wasserstein generative adversarial
+networks. In International conference on machine learning, pages 214–223. PMLR, 2017.
+[31] Ishaan Gulrajani, Faruk Ahmed, Martin Arjovsky, Vincent Dumoulin, and Aaron C Courville.
+Improved training of wasserstein gans. Advances in neural information processing systems, 30,
+2017.
+[32] Jon Gauthier. Conditional generative adversarial nets for convolutional face generation. Class
+project for Stanford CS231N: convolutional neural networks for visual recognition, Winter
+semester, 2014(5):2, 2014.
+[33] Calvin Luo. Understanding diffusion models:
+arXiv:2208.11970, 2022.
+
+A unified perspective.
+
+arXiv preprint
+
+[34] Ahmed Alaa, Boris Van Breugel, Evgeny S Saveliev, and Mihaela van der Schaar. How faithful
+is your synthetic data? sample-level metrics for evaluating and auditing generative models. In
+International Conference on Machine Learning, pages 290–306. PMLR, 2022.
+[35] Noseong Park, Mahmoud Mohammadi, Kshitij Gorde, Sushil Jajodia, Hongkyu Park, and
+Youngmin Kim. Data synthesis based on generative adversarial networks. arXiv preprint
+arXiv:1806.03384, 2018.
+[36] Reza Shokri, Marco Stronati, Congzheng Song, and Vitaly Shmatikov. Membership inference
+attacks against machine learning models. In 2017 IEEE symposium on security and privacy
+(SP), pages 3–18. IEEE, 2017.
+[37] Michal Kosinski, David Stillwell, and Thore Graepel. Private traits and attributes are predictable
+from digital records of human behavior. Proceedings of the national academy of sciences, 110
+(15):5802–5805, 2013.
+[38] Irit Dinur and Kobbi Nissim. Revealing information while preserving privacy. In Proceedings
+of the twenty-second ACM SIGMOD-SIGACT-SIGART symposium on Principles of database
+systems, pages 202–210, 2003.
+[39] Gergely Acs, Luca Melis, Claude Castelluccia, and Emiliano De Cristofaro. Differentially private
+mixture of generative neural networks. IEEE Transactions on Knowledge and Data Engineering,
+31(6):1109–1121, 2018.
+[40] Nazmiye Ceren Abay, Yan Zhou, Murat Kantarcioglu, Bhavani Thuraisingham, and Latanya
+Sweeney. Privacy preserving synthetic data release using deep learning. In Joint European
+Conference on Machine Learning and Knowledge Discovery in Databases, pages 510–526. Springer,
+2018.
+[41] Qingrong Chen, Chong Xiang, Minhui Xue, Bo Li, Nikita Borisov, Dali Kaarfar, and Haojin
+Zhu. Differentially private data generative models. arXiv preprint arXiv:1812.02274, 2018.
+[42] Amirsina Torfi and Edward A Fox. Corgan: Correlation-capturing convolutional generative adversarial networks for generating synthetic healthcare records. In The Thirty-Third International
+Flairs Conference, 2020.
+[43] Sam Bond-Taylor, Adam Leach, Yang Long, and Chris G. Willcocks. Deep generative modelling:
+A comparative review of vaes, gans, normalizing flows, energy-based and autoregressive models.
+IEEE Transactions on Pattern Analysis and Machine Intelligence, 44:7327–7347, 2021.
+Page 55
+
+BIBLIOGRAPHY
+
+Gianluca Truda
+
+[44] Edward Choi, Siddharth Biswal, Bradley Malin, Jon Duke, Walter F Stewart, and Jimeng
+Sun. Generating multi-label discrete patient records using generative adversarial networks. In
+Machine learning for healthcare conference, pages 286–305. PMLR, 2017.
+[45] Alec Radford, Luke Metz, and Soumith Chintala. Unsupervised representation learning with
+deep convolutional generative adversarial networks. arXiv preprint arXiv:1511.06434, 2015.
+[46] Liyang Xie, Kaixiang Lin, Shu Wang, Fei Wang, and Jiayu Zhou. Differentially private generative
+adversarial network. arXiv preprint arXiv:1802.06739, 2018.
+[47] Brett K Beaulieu-Jones, Zhiwei Steven Wu, Chris Williams, Ran Lee, Sanjeev P Bhavnani,
+James Brian Byrd, and Casey S Greene. Privacy-preserving generative deep neural networks
+support clinical data sharing. Circulation: Cardiovascular Quality and Outcomes, 12(7):e005122,
+2019.
+[48] Akash Srivastava, Lazar Valkov, Chris Russell, Michael U Gutmann, and Charles Sutton.
+Veegan: Reducing mode collapse in gans using implicit variational learning. Advances in neural
+information processing systems, 30, 2017.
+[49] Nicolas Papernot, Martín Abadi, Ulfar Erlingsson, Ian Goodfellow, and Kunal Talwar. Semisupervised knowledge transfer for deep learning from private training data. arXiv preprint
+arXiv:1610.05755, 2016.
+[50] Zinan Lin, Ashish Khetan, Giulia Fanti, and Sewoong Oh. Pacgan: The power of two samples in
+generative adversarial networks. Advances in neural information processing systems, 31, 2018.
+[51] Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N Gomez,
+Łukasz Kaiser, and Illia Polosukhin. Attention is all you need. Advances in neural information
+processing systems, 30, 2017.
+[52] Christopher M Bishop and Nasser M Nasrabadi. Pattern recognition and machine learning,
+volume 4. Springer, 2006.
+[53] Takuya Akiba, Shotaro Sano, Toshihiko Yanase, Takeru Ohta, and Masanori Koyama. Optuna:
+A next-generation hyperparameter optimization framework. In Proceedings of the 25th ACM
+SIGKDD international conference on knowledge discovery & data mining, pages 2623–2631,
+2019.
+[54] Tim Dockhorn, Tianshi Cao, Arash Vahdat, and Karsten Kreis. Differentially private diffusion
+models. arXiv preprint arXiv:2210.09929, 2022.
+[55] Akim Kotelnikov, Dmitry Baranchuk, Ivan Rubachev, and Artem Babenko. Tabddpm: Modelling
+tabular data with diffusion models. In International Conference on Machine Learning, pages
+17564–17579. PMLR, 2023.
+[56] Naveen Kodali, Jacob Abernethy, James Hays, and Zsolt Kira. On convergence and stability of
+gans. arXiv preprint arXiv:1705.07215, 2017.
+[57] Florinel-Alin Croitoru, Vlad Hondru, Radu Tudor Ionescu, and Mubarak Shah. Diffusion models
+in vision: A survey. IEEE Transactions on Pattern Analysis and Machine Intelligence, 2023.
+[58] Alexander Quinn Nichol and Prafulla Dhariwal. Improved denoising diffusion probabilistic
+models. In International Conference on Machine Learning, pages 8162–8171. PMLR, 2021.
+[59] Barry Becker and Ronny Kohavi. Adult. UCI Machine Learning Repository, 1996. DOI:
+https://doi.org/10.24432/C5XW20.
+
+Page 56
+
+BIBLIOGRAPHY
+
+Gianluca Truda
+
+[60] Amirsina Torfi. Privacy-Preserving Synthetic Medical Data Generation with Deep Learning.
+PhD thesis, Virginia Tech, 2020.
+[61] F. Pedregosa, G. Varoquaux, A. Gramfort, V. Michel, B. Thirion, O. Grisel, M. Blondel,
+P. Prettenhofer, R. Weiss, V. Dubourg, J. Vanderplas, A. Passos, D. Cournapeau, M. Brucher,
+M. Perrot, and E. Duchesnay. Scikit-learn: Machine learning in Python. Journal of Machine
+Learning Research, 12:2825–2830, 2011.
+[62] Joshua Snoke, Gillian M Raab, Beata Nowok, Chris Dibben, and Aleksandra Slavkovic. General
+and specific utility measures for synthetic data. Journal of the Royal Statistical Society Series
+A: Statistics in Society, 181(3):663–688, 2018.
+[63] Christian Arnold and Marcel Neunhoeffer. Really useful synthetic data–a framework to evaluate
+the quality of differentially private synthetic data. arXiv preprint arXiv:2004.07740, 2020.
+[64] Robin L Plackett. Karl pearson and the chi-squared test. International statistical review/revue
+internationale de statistique, pages 59–72, 1983.
+[65] Frank J Massey Jr. The kolmogorov-smirnov test for goodness of fit. Journal of the American
+statistical Association, 46(253):68–78, 1951.
+[66] The Synthetic Data Vault Project. sdv-dev/SDMetrics: Metrics to evaluate quality and efficacy
+of synthetic datasets. https://github.com/sdv-dev/SDMetrics, 2020. [Accessed 09-08-2023].
+
+Page 57
+
+Appendix A
+
+Results of end-to-end attention-based
+models
+Model
+DP-WGAN
+DP-auto-GAN
+PATE-GAN
+TableDiffusion
+TableDiffusionDenoiser
+AttentionAE
+AttentionGAN
+AttentionVAE
+CTGAN (benchmark)
+
+ϵ
+1
+1
+1
+1
+1
+1
+–
+–
+–
+
+pMSE
+15164
+17162
+15448
+2461
+9543
+13419
+12162
+17493
+1518
+
+MD
+0.591
+0.401
+0.749
+0.467
+0.331
+0.456
+0.683
+0.653
+0.421
+
+α-Precision
+0.639
+0.716
+0.021
+0.881
+0.599
+0.150
+0.001
+0.067
+0.778
+
+β-Recall
+0.001
+0.001
+0.001
+0.286
+0.032
+0.001
+0.001
+0.001
+0.291
+
+AUPRC
+0.001
+0.001
+0.000
+0.253
+0.019
+0.000
+0.000
+0.000
+0.227
+
+Table A.1: Mean performance (over 10 runs) on Kaggle Cardio under (1.0,10−5 )-DP.
+Model
+DP-WGAN
+DP-auto-GAN
+PATE-GAN
+TableDiffusion
+TableDiffusionDenoiser
+AttentionAE
+AttentionGAN
+AttentionVAE
+CTGAN (benchmark)
+
+ϵ
+1
+1
+1
+1
+1
+1
+–
+–
+–
+
+pMSE
+1689
+1991
+2031
+590
+1088
+1716
+829
+2078
+353
+
+MD
+0.355
+0.291
+0.692
+0.122
+0.089
+0.318
+0.671
+0.777
+0.242
+
+α-Precision
+0.513
+0.742
+0.007
+0.667
+0.833
+0.748
+0.001
+0.001
+0.733
+
+β-Recall
+0.009
+0.001
+0.001
+0.170
+0.161
+0.001
+0.001
+0.001
+0.143
+
+AUPRC
+0.005
+0.001
+0.000
+0.115
+0.134
+0.001
+0.000
+0.000
+0.106
+
+Table A.2: Mean performance (over 10 runs) on UCI Adult under (1.0,10−5 )-DP.
+
+58
+
+APPENDIX A. RESULTS OF END-TO-END ATTENTION-BASED MODELS Gianluca Truda
+
+Figure A.1: Comparison of pMSE ratio (lower is better) of AttentionAE reconstructions against other
+models across datasets and privacy budgets (ϵ). Points show the mean performance over repeated
+runs and error bars show ±1σ of standard deviation. Dashed line shows mean CTGAN baseline
+score over 10 runs with no privatisation.
+
+Figure A.2: Comparison of real (top row) and reconstructed (bottom row) marginal distributions of
+AttentionAE on the Kaggle Cardio dataset. Categorical features are coloured green and continuous
+features are coloured blue. For easy comparison, all subfigures are histograms sharing the same
+vertical axes (y ∈ [0, 1]). Real and synthetic features in the same column share the same horizontal
+axes.
+
+Figure A.3: Comparison of real (top row) and reconstructed (bottom row) marginal distributions
+of AttentionAE on the UCI Adult dataset. Categorical features are coloured green and continuous
+features are coloured blue. For easy comparison, all subfigures are histograms sharing the same
+vertical axes (y ∈ [0, 1]). Real and synthetic features in the same column share the same horizontal
+axes.
+
+Page 59
+
+APPENDIX A. RESULTS OF END-TO-END ATTENTION-BASED MODELS Gianluca Truda
+
+Figure A.4: Projection heatmaps of real (top row) and AttentionAE-reconstructed datasets for Kaggle
+Cardio (left column) and UCI Adult (right column) datasets. The second row shows the reconstructed
+dataset from AttentionAE, trained under (1, 10−5 )-DP. Darker regions have a lower density of points,
+whilst lighter regions indicate higher density. The plot axes are the first and second principal
+components of the transformer and normalised real datasets. The same projection eigenvalues and
+eigenvectors are shared across all subfigures in each column, allowing direct comparisons.
+
+Page 60
+
+

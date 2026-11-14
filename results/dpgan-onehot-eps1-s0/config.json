@@ -1,0 +1,21 @@
+{
+  "run_id": "dpgan-onehot-eps1-s0",
+  "model": "dpgan",
+  "encoding": "onehot",
+  "epsilon": 1.0,
+  "seed": 0,
+  "n_train": 35759,
+  "delta": 2.796498783523029e-05,
+  "threads": 4,
+  "synthcity_settings": {
+    "n_iter": 30,
+    "batch_size": 500,
+    "dp_max_grad_norm": 1.0,
+    "random_state": 0,
+    "epsilon": 1.0,
+    "delta": 2.796498783523029e-05,
+    "patience": 10000
+  },
+  "epsilon_target": 1.0,
+  "note": "privacy accounting is synthcity's own (Opacus / PATE moments)"
+}

@@ -1,0 +1,1286 @@
+key,exact,description,code
+001,False,[mean of 3 codes] Cholera due to vibrio cholerae,001
+002,False,[mean of 5 codes] Typhoid fever,002
+003,False,[mean of 10 codes] Salmonella gastroenteritis,003
+004,False,[mean of 6 codes] Shigella dysenteriae,004
+005,False,[mean of 8 codes] Staphylococcal food poisoning,005
+006,False,[mean of 9 codes] Acute amebic dysentery without mention of abscess,006
+007,False,[mean of 8 codes] Balantidiasis,007
+008,False,"[mean of 27 codes] Intestinal infection due to E. coli, unspecified",008
+009,False,"[mean of 4 codes] Infectious colitis, enteritis, and gastroenteritis",009
+010,False,"[mean of 28 codes] Primary tuberculous infection, unspecified",010
+011,False,"[mean of 70 codes] Tuberculosis of lung, infiltrative, unspecified",011
+012,False,"[mean of 35 codes] Tuberculous pleurisy, unspecified",012
+013,False,"[mean of 63 codes] Tuberculous meningitis, unspecified",013
+014,False,"[mean of 14 codes] Tuberculous peritonitis, unspecified",014
+015,False,"[mean of 56 codes] Tuberculosis of vertebral column, unspecified",015
+016,False,"[mean of 63 codes] Tuberculosis of kidney, unspecified",016
+017,False,"[mean of 70 codes] Tuberculosis of skin and subcutaneous cellular tissue, unspecified",017
+018,False,"[mean of 21 codes] Acute miliary tuberculosis, unspecified",018
+020,False,[mean of 8 codes] Bubonic plague,020
+021,False,[mean of 6 codes] Ulceroglandular tularemia,021
+022,False,[mean of 6 codes] Cutaneous anthrax,022
+023,False,[mean of 6 codes] Brucella melitensis,023
+024,True,Glanders,024
+025,True,Melioidosis,025
+026,False,[mean of 3 codes] Spirillary fever,026
+027,False,[mean of 5 codes] Listeriosis,027
+030,False,[mean of 6 codes] Lepromatous leprosy [type L],030
+031,False,[mean of 5 codes] Pulmonary diseases due to other mycobacteria,031
+032,False,[mean of 11 codes] Faucial diphtheria,032
+033,False,[mean of 4 codes] Whooping cough due to bordetella pertussis [B. pertussis],033
+034,False,[mean of 2 codes] Streptococcal sore throat,034
+035,True,Erysipelas,035
+036,False,[mean of 12 codes] Meningococcal meningitis,036
+037,True,Tetanus,037
+038,False,[mean of 15 codes] Streptococcal septicemia,038
+039,False,[mean of 7 codes] Cutaneous actinomycotic infection,039
+040,False,[mean of 9 codes] Gas gangrene,040
+041,False,"[mean of 28 codes] Streptococcus infection in conditions classified elsewhere and of unspecified site, streptococcus, unspecified",041
+042,True,Human immunodeficiency virus [HIV] disease,042
+045,False,"[mean of 16 codes] Acute paralytic poliomyelitis specified as bulbar, poliovirus, unspecified type",045
+046,False,[mean of 10 codes] Kuru,046
+047,False,[mean of 4 codes] Meningitis due to coxsackie virus,047
+048,True,Other enterovirus diseases of central nervous system,048
+049,False,[mean of 4 codes] Lymphocytic choriomeningitis,049
+050,False,[mean of 4 codes] Variola major,050
+051,False,[mean of 5 codes] Cowpox,051
+052,False,[mean of 6 codes] Postvaricella encephalitis,052
+053,False,[mean of 15 codes] Herpes zoster with meningitis,053
+054,False,[mean of 23 codes] Eczema herpeticum,054
+055,False,[mean of 7 codes] Postmeasles encephalitis,055
+056,False,[mean of 7 codes] Rubella with unspecified neurological complication,056
+057,False,[mean of 3 codes] Erythema infectiosum (fifth disease),057
+058,False,"[mean of 8 codes] Roseola infantum, unspecified",058
+059,False,"[mean of 12 codes] Orthopoxvirus infection, unspecified",059
+060,False,[mean of 3 codes] Sylvatic yellow fever,060
+061,True,Dengue,061
+062,False,[mean of 8 codes] Japanese encephalitis,062
+063,False,[mean of 5 codes] Russian spring-summer [taiga] encephalitis,063
+064,True,Viral encephalitis transmitted by other and unspecified arthropods,064
+065,False,[mean of 7 codes] Crimean hemorrhagic fever [CHF Congo virus],065
+066,False,[mean of 10 codes] Phlebotomus fever,066
+070,False,[mean of 24 codes] Viral hepatitis A with hepatic coma,070
+071,True,Rabies,071
+072,False,[mean of 9 codes] Mumps orchitis,072
+073,False,[mean of 4 codes] Ornithosis with pneumonia,073
+074,False,[mean of 8 codes] Herpangina,074
+075,True,Infectious mononucleosis,075
+076,False,"[mean of 3 codes] Trachoma, initial stage",076
+077,False,[mean of 8 codes] Inclusion conjunctivitis,077
+078,False,[mean of 15 codes] Molluscum contagiosum,078
+079,False,[mean of 18 codes] Adenovirus infection in conditions classified elsewhere and of unspecified site,079
+080,True,Louse-borne (epidemic) typhus,080
+081,False,[mean of 4 codes] Murine (endemic) typhus,081
+082,False,[mean of 9 codes] Spotted fevers,082
+083,False,[mean of 5 codes] Q fever,083
+084,False,[mean of 10 codes] Falciparum malaria [malignant tertian],084
+085,False,[mean of 7 codes] Visceral [kala-azar] leishmaniasis,085
+086,False,[mean of 7 codes] Chagas' disease with heart involvement,086
+087,False,"[mean of 3 codes] Relapsing fever, louse-borne",087
+088,False,[mean of 5 codes] Bartonellosis,088
+090,False,"[mean of 12 codes] Early congenital syphilis, symptomatic",090
+091,False,[mean of 16 codes] Genital syphilis (primary),091
+092,False,"[mean of 2 codes] Early syphilis, latent, serological relapse after treatment",092
+093,False,"[mean of 11 codes] Aneurysm of aorta, specified as syphilitic",093
+094,False,[mean of 13 codes] Tabes dorsalis,094
+095,False,[mean of 10 codes] Syphilitic episcleritis,095
+096,True,"Late syphilis, latent",096
+097,False,"[mean of 3 codes] Late syphilis, unspecified",097
+098,False,[mean of 39 codes] Gonococcal infection (acute) of lower genitourinary tract,098
+099,False,[mean of 17 codes] Chancroid,099
+100,False,[mean of 4 codes] Leptospirosis icterohemorrhagica,100
+101,True,Vincent's angina,101
+102,False,[mean of 10 codes] Initial lesions of yaws,102
+103,False,[mean of 5 codes] Primary lesions of pinta,103
+104,False,[mean of 3 codes] Nonvenereal endemic syphilis,104
+110,False,[mean of 9 codes] Dermatophytosis of scalp and beard,110
+111,False,[mean of 6 codes] Pityriasis versicolor,111
+112,False,[mean of 13 codes] Candidiasis of mouth,112
+114,False,[mean of 7 codes] Primary coccidioidomycosis (pulmonary),114
+115,False,"[mean of 21 codes] Infection by Histoplasma capsulatum, without mention of manifestation",115
+116,False,[mean of 3 codes] Blastomycosis,116
+117,False,[mean of 10 codes] Rhinosporidiosis,117
+118,True,Opportunistic mycoses,118
+120,False,[mean of 6 codes] Schistosomiasis due to schistosoma haematobium,120
+121,False,[mean of 9 codes] Opisthorchiasis,121
+122,False,[mean of 10 codes] Echinococcus granulosus infection of liver,122
+123,False,"[mean of 9 codes] Taenia solium infection, intestinal form",123
+124,True,Trichinosis,124
+125,False,[mean of 9 codes] Bancroftian filariasis,125
+126,False,[mean of 6 codes] Ancylostomiasis due to ancylostoma duodenale,126
+127,False,[mean of 10 codes] Ascariasis,127
+128,False,[mean of 4 codes] Toxocariasis,128
+129,True,"Intestinal parasitism, unspecified",129
+130,False,[mean of 9 codes] Meningoencephalitis due to toxoplasmosis,130
+131,False,"[mean of 7 codes] Urogenital trichomoniasis, unspecified",131
+132,False,[mean of 5 codes] Pediculus capitis [head louse],132
+133,False,[mean of 3 codes] Scabies,133
+134,False,[mean of 5 codes] Myiasis,134
+135,True,Sarcoidosis,135
+136,False,[mean of 9 codes] Ainhum,136
+137,False,[mean of 5 codes] Late effects of respiratory or unspecified tuberculosis,137
+138,True,Late effects of acute poliomyelitis,138
+139,False,[mean of 3 codes] Late effects of viral encephalitis,139
+140,False,"[mean of 8 codes] Malignant neoplasm of upper lip, vermilion border",140
+141,False,[mean of 9 codes] Malignant neoplasm of base of tongue,141
+142,False,[mean of 5 codes] Malignant neoplasm of parotid gland,142
+143,False,[mean of 4 codes] Malignant neoplasm of upper gum,143
+144,False,[mean of 4 codes] Malignant neoplasm of anterior portion of floor of mouth,144
+145,False,[mean of 9 codes] Malignant neoplasm of cheek mucosa,145
+146,False,[mean of 10 codes] Malignant neoplasm of tonsil,146
+147,False,[mean of 6 codes] Malignant neoplasm of superior wall of nasopharynx,147
+148,False,[mean of 6 codes] Malignant neoplasm of postcricoid region of hypopharynx,148
+149,False,"[mean of 4 codes] Malignant neoplasm of pharynx, unspecified",149
+150,False,[mean of 8 codes] Malignant neoplasm of cervical esophagus,150
+151,False,[mean of 9 codes] Malignant neoplasm of cardia,151
+152,False,[mean of 6 codes] Malignant neoplasm of duodenum,152
+153,False,[mean of 10 codes] Malignant neoplasm of hepatic flexure,153
+154,False,[mean of 5 codes] Malignant neoplasm of rectosigmoid junction,154
+155,False,"[mean of 3 codes] Malignant neoplasm of liver, primary",155
+156,False,[mean of 5 codes] Malignant neoplasm of gallbladder,156
+157,False,[mean of 7 codes] Malignant neoplasm of head of pancreas,157
+158,False,[mean of 3 codes] Malignant neoplasm of retroperitoneum,158
+159,False,"[mean of 4 codes] Malignant neoplasm of intestinal tract, part unspecified",159
+160,False,[mean of 8 codes] Malignant neoplasm of nasal cavities,160
+161,False,[mean of 6 codes] Malignant neoplasm of glottis,161
+162,False,[mean of 7 codes] Malignant neoplasm of trachea,162
+163,False,[mean of 4 codes] Malignant neoplasm of parietal pleura,163
+164,False,[mean of 6 codes] Malignant neoplasm of thymus,164
+165,False,"[mean of 3 codes] Malignant neoplasm of upper respiratory tract, part unspecified",165
+170,False,"[mean of 10 codes] Malignant neoplasm of bones of skull and face, except mandible",170
+171,False,"[mean of 9 codes] Malignant neoplasm of connective and other soft tissue of head, face, and neck",171
+172,False,[mean of 10 codes] Malignant melanoma of skin of lip,172
+173,False,[mean of 40 codes] Unspecified malignant neoplasm of skin of lip,173
+174,False,[mean of 9 codes] Malignant neoplasm of nipple and areola of female breast,174
+175,False,[mean of 2 codes] Malignant neoplasm of nipple and areola of male breast,175
+176,False,"[mean of 8 codes] Kaposi's sarcoma, skin",176
+179,True,"Malignant neoplasm of uterus, part unspecified",179
+180,False,[mean of 4 codes] Malignant neoplasm of endocervix,180
+181,True,Malignant neoplasm of placenta,181
+182,False,"[mean of 3 codes] Malignant neoplasm of corpus uteri, except isthmus",182
+183,False,[mean of 7 codes] Malignant neoplasm of ovary,183
+184,False,[mean of 7 codes] Malignant neoplasm of vagina,184
+185,True,Malignant neoplasm of prostate,185
+186,False,[mean of 2 codes] Malignant neoplasm of undescended testis,186
+187,False,[mean of 9 codes] Malignant neoplasm of prepuce,187
+188,False,[mean of 10 codes] Malignant neoplasm of trigone of urinary bladder,188
+189,False,"[mean of 7 codes] Malignant neoplasm of kidney, except pelvis",189
+190,False,"[mean of 10 codes] Malignant neoplasm of eyeball, except conjunctiva, cornea, retina, and choroid",190
+191,False,"[mean of 10 codes] Malignant neoplasm of cerebrum, except lobes and ventricles",191
+192,False,[mean of 6 codes] Malignant neoplasm of cranial nerves,192
+193,True,Malignant neoplasm of thyroid gland,193
+194,False,[mean of 8 codes] Malignant neoplasm of adrenal gland,194
+195,False,"[mean of 7 codes] Malignant neoplasm of head, face, and neck",195
+196,False,"[mean of 8 codes] Secondary and unspecified malignant neoplasm of lymph nodes of head, face, and neck",196
+197,False,[mean of 9 codes] Secondary malignant neoplasm of lung,197
+198,False,[mean of 11 codes] Secondary malignant neoplasm of kidney,198
+199,False,[mean of 3 codes] Disseminated malignant neoplasm without specification of site,199
+200,False,"[mean of 81 codes] Reticulosarcoma, unspecified site, extranodal and solid organ sites",200
+201,False,"[mean of 72 codes] Hodgkin's paragranuloma, unspecified site, extranodal and solid organ sites",201
+202,False,"[mean of 90 codes] Nodular lymphoma, unspecified site, extranodal and solid organ sites",202
+203,False,"[mean of 9 codes] Multiple myeloma, without mention of having achieved remission",203
+204,False,"[mean of 15 codes] Acute lymphoid leukemia, without mention of having achieved remission",204
+205,False,"[mean of 18 codes] Acute myeloid leukemia, without mention of having achieved remission",205
+206,False,"[mean of 15 codes] Acute monocytic leukemia, without mention of having achieved remission",206
+207,False,"[mean of 12 codes] Acute erythremia and erythroleukemia, without mention of having achieved remission",207
+208,False,"[mean of 15 codes] Acute leukemia of unspecified cell type, without mention of having achieved remission",208
+209,False,"[mean of 56 codes] Malignant carcinoid tumor of the small intestine, unspecified portion",209
+210,False,[mean of 10 codes] Benign neoplasm of lip,210
+211,False,[mean of 10 codes] Benign neoplasm of esophagus,211
+212,False,"[mean of 10 codes] Benign neoplasm of nasal cavities, middle ear, and accessory sinuses",212
+213,False,[mean of 10 codes] Benign neoplasm of bones of skull and face,213
+214,False,[mean of 7 codes] Lipoma of skin and subcutaneous tissue of face,214
+215,False,"[mean of 9 codes] Other benign neoplasm of connective and other soft tissue of head, face, and neck",215
+216,False,[mean of 10 codes] Benign neoplasm of skin of lip,216
+217,True,Benign neoplasm of breast,217
+218,False,[mean of 4 codes] Submucous leiomyoma of uterus,218
+219,False,[mean of 4 codes] Benign neoplasm of cervix uteri,219
+220,True,Benign neoplasm of ovary,220
+221,False,[mean of 5 codes] Benign neoplasm of fallopian tube and uterine ligaments,221
+222,False,[mean of 7 codes] Benign neoplasm of testis,222
+223,False,"[mean of 7 codes] Benign neoplasm of kidney, except pelvis",223
+224,False,"[mean of 10 codes] Benign neoplasm of eyeball, except conjunctiva, cornea, retina, and choroid",224
+225,False,[mean of 7 codes] Benign neoplasm of brain,225
+226,True,Benign neoplasm of thyroid glands,226
+227,False,[mean of 8 codes] Benign neoplasm of adrenal gland,227
+228,False,[mean of 7 codes] Hemangioma of unspecified site,228
+229,False,[mean of 3 codes] Benign neoplasm of lymph nodes,229
+230,False,"[mean of 10 codes] Carcinoma in situ of lip, oral cavity, and pharynx",230
+231,False,[mean of 5 codes] Carcinoma in situ of larynx,231
+232,False,[mean of 10 codes] Carcinoma in situ of skin of lip,232
+233,False,[mean of 12 codes] Carcinoma in situ of breast,233
+234,False,[mean of 3 codes] Carcinoma in situ of eye,234
+235,False,[mean of 10 codes] Neoplasm of uncertain behavior of major salivary glands,235
+236,False,[mean of 11 codes] Neoplasm of uncertain behavior of uterus,236
+237,False,[mean of 13 codes] Neoplasm of uncertain behavior of pituitary gland and craniopharyngeal duct,237
+238,False,[mean of 17 codes] Neoplasm of uncertain behavior of bone and articular cartilage,238
+239,False,[mean of 11 codes] Neoplasm of unspecified nature of digestive system,239
+240,False,"[mean of 2 codes] Goiter, specified as simple",240
+241,False,[mean of 3 codes] Nontoxic uninodular goiter,241
+242,False,[mean of 14 codes] Toxic diffuse goiter without mention of thyrotoxic crisis or storm,242
+243,True,Congenital hypothyroidism,243
+244,False,[mean of 6 codes] Postsurgical hypothyroidism,244
+245,False,[mean of 7 codes] Acute thyroiditis,245
+246,False,[mean of 6 codes] Disorders of thyrocalcitonin secretion,246
+249,False,"[mean of 20 codes] Secondary diabetes mellitus without mention of complication, not stated as uncontrolled, or unspecified",249
+250,False,"[mean of 40 codes] Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled",250
+2500,False,"[mean of 4 codes] Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled",250.0
+25000,True,"Diabetes mellitus without mention of complication, type II or unspecified type, not stated as uncontrolled",250.00
+25001,True,"Diabetes mellitus without mention of complication, type I [juvenile type], not stated as uncontrolled",250.01
+25002,True,"Diabetes mellitus without mention of complication, type II or unspecified type, uncontrolled",250.02
+25003,True,"Diabetes mellitus without mention of complication, type I [juvenile type], uncontrolled",250.03
+2501,False,"[mean of 4 codes] Diabetes with ketoacidosis, type II or unspecified type, not stated as uncontrolled",250.1
+25010,True,"Diabetes with ketoacidosis, type II or unspecified type, not stated as uncontrolled",250.10
+25011,True,"Diabetes with ketoacidosis, type I [juvenile type], not stated as uncontrolled",250.11
+25012,True,"Diabetes with ketoacidosis, type II or unspecified type, uncontrolled",250.12
+25013,True,"Diabetes with ketoacidosis, type I [juvenile type], uncontrolled",250.13
+2502,False,"[mean of 4 codes] Diabetes with hyperosmolarity, type II or unspecified type, not stated as uncontrolled",250.2
+25020,True,"Diabetes with hyperosmolarity, type II or unspecified type, not stated as uncontrolled",250.20
+25021,True,"Diabetes with hyperosmolarity, type I [juvenile type], not stated as uncontrolled",250.21
+25022,True,"Diabetes with hyperosmolarity, type II or unspecified type, uncontrolled",250.22
+25023,True,"Diabetes with hyperosmolarity, type I [juvenile type], uncontrolled",250.23
+2503,False,"[mean of 4 codes] Diabetes with other coma, type II or unspecified type, not stated as uncontrolled",250.3
+25030,True,"Diabetes with other coma, type II or unspecified type, not stated as uncontrolled",250.30
+25031,True,"Diabetes with other coma, type I [juvenile type], not stated as uncontrolled",250.31
+25032,True,"Diabetes with other coma, type II or unspecified type, uncontrolled",250.32
+25033,True,"Diabetes with other coma, type I [juvenile type], uncontrolled",250.33
+2504,False,"[mean of 4 codes] Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled",250.4
+25040,True,"Diabetes with renal manifestations, type II or unspecified type, not stated as uncontrolled",250.40
+25041,True,"Diabetes with renal manifestations, type I [juvenile type], not stated as uncontrolled",250.41
+25042,True,"Diabetes with renal manifestations, type II or unspecified type, uncontrolled",250.42
+25043,True,"Diabetes with renal manifestations, type I [juvenile type], uncontrolled",250.43
+2505,False,"[mean of 4 codes] Diabetes with ophthalmic manifestations, type II or unspecified type, not stated as uncontrolled",250.5
+25050,True,"Diabetes with ophthalmic manifestations, type II or unspecified type, not stated as uncontrolled",250.50
+25051,True,"Diabetes with ophthalmic manifestations, type I [juvenile type], not stated as uncontrolled",250.51
+25052,True,"Diabetes with ophthalmic manifestations, type II or unspecified type, uncontrolled",250.52
+25053,True,"Diabetes with ophthalmic manifestations, type I [juvenile type], uncontrolled",250.53
+2506,False,"[mean of 4 codes] Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled",250.6
+25060,True,"Diabetes with neurological manifestations, type II or unspecified type, not stated as uncontrolled",250.60
+25061,True,"Diabetes with neurological manifestations, type I [juvenile type], not stated as uncontrolled",250.61
+25062,True,"Diabetes with neurological manifestations, type II or unspecified type, uncontrolled",250.62
+25063,True,"Diabetes with neurological manifestations, type I [juvenile type], uncontrolled",250.63
+2507,False,"[mean of 4 codes] Diabetes with peripheral circulatory disorders, type II or unspecified type, not stated as uncontrolled",250.7
+25070,True,"Diabetes with peripheral circulatory disorders, type II or unspecified type, not stated as uncontrolled",250.70
+25071,True,"Diabetes with peripheral circulatory disorders, type I [juvenile type], not stated as uncontrolled",250.71
+25072,True,"Diabetes with peripheral circulatory disorders, type II or unspecified type, uncontrolled",250.72
+25073,True,"Diabetes with peripheral circulatory disorders, type I [juvenile type], uncontrolled",250.73
+2508,False,"[mean of 4 codes] Diabetes with other specified manifestations, type II or unspecified type, not stated as uncontrolled",250.8
+25080,True,"Diabetes with other specified manifestations, type II or unspecified type, not stated as uncontrolled",250.80
+25081,True,"Diabetes with other specified manifestations, type I [juvenile type], not stated as uncontrolled",250.81
+25082,True,"Diabetes with other specified manifestations, type II or unspecified type, uncontrolled",250.82
+25083,True,"Diabetes with other specified manifestations, type I [juvenile type], uncontrolled",250.83
+2509,False,"[mean of 4 codes] Diabetes with unspecified complication, type II or unspecified type, not stated as uncontrolled",250.9
+25090,True,"Diabetes with unspecified complication, type II or unspecified type, not stated as uncontrolled",250.90
+25091,True,"Diabetes with unspecified complication, type I [juvenile type], not stated as uncontrolled",250.91
+25092,True,"Diabetes with unspecified complication, type II or unspecified type, uncontrolled",250.92
+25093,True,"Diabetes with unspecified complication, type I [juvenile type], uncontrolled",250.93
+251,False,[mean of 8 codes] Hypoglycemic coma,251
+252,False,"[mean of 7 codes] Hyperparathyroidism, unspecified",252
+253,False,[mean of 10 codes] Acromegaly and gigantism,253
+254,False,[mean of 4 codes] Persistent hyperplasia of thymus,254
+255,False,[mean of 14 codes] Cushing's syndrome,255
+256,False,[mean of 8 codes] Hyperestrogenism,256
+257,False,[mean of 5 codes] Testicular hyperfunction,257
+258,False,[mean of 6 codes] Multiple endocrine neoplasia [MEN] type I,258
+259,False,"[mean of 10 codes] Delay in sexual development and puberty, not elsewhere classified",259
+260,True,Kwashiorkor,260
+261,True,Nutritional marasmus,261
+262,True,Other severe protein-calorie malnutrition,262
+263,False,[mean of 5 codes] Malnutrition of moderate degree,263
+264,False,[mean of 10 codes] Vitamin A deficiency with conjunctival xerosis,264
+265,False,[mean of 3 codes] Beriberi,265
+266,False,[mean of 4 codes] Ariboflavinosis,266
+267,True,Ascorbic acid deficiency,267
+268,False,"[mean of 4 codes] Rickets, active",268
+269,False,[mean of 6 codes] Deficiency of vitamin K,269
+270,False,[mean of 10 codes] Disturbances of amino-acid transport,270
+271,False,[mean of 7 codes] Glycogenosis,271
+272,False,[mean of 10 codes] Pure hypercholesterolemia,272
+273,False,[mean of 7 codes] Polyclonal hypergammaglobulinemia,273
+274,False,"[mean of 11 codes] Gouty arthropathy, unspecified",274
+275,False,[mean of 14 codes] Hereditary hemochromatosis,275
+276,False,[mean of 13 codes] Hyperosmolality and/or hypernatremia,276
+277,False,[mean of 24 codes] Cystic fibrosis without mention of meconium ileus,277
+278,False,"[mean of 9 codes] Obesity, unspecified",278
+279,False,"[mean of 23 codes] Hypogammaglobulinemia, unspecified",279
+280,False,[mean of 4 codes] Iron deficiency anemia secondary to blood loss (chronic),280
+281,False,[mean of 7 codes] Pernicious anemia,281
+282,False,[mean of 24 codes] Hereditary spherocytosis,282
+283,False,[mean of 6 codes] Autoimmune hemolytic anemias,283
+284,False,[mean of 9 codes] Constitutional red blood cell aplasia,284
+285,False,[mean of 8 codes] Sideroblastic anemia,285
+286,False,[mean of 11 codes] Congenital factor VIII disorder,286
+287,False,[mean of 13 codes] Allergic purpura,287
+288,False,"[mean of 23 codes] Neutropenia, unspecified",288
+289,False,"[mean of 18 codes] Polycythemia, secondary",289
+290,False,"[mean of 14 codes] Senile dementia, uncomplicated",290
+291,False,[mean of 10 codes] Alcohol withdrawal delirium,291
+292,False,[mean of 11 codes] Drug withdrawal,292
+293,False,[mean of 8 codes] Delirium due to conditions classified elsewhere,293
+294,False,[mean of 7 codes] Amnestic disorder in conditions classified elsewhere,294
+295,False,"[mean of 60 codes] Simple type schizophrenia, unspecified",295
+296,False,"[mean of 56 codes] Bipolar I disorder, single manic episode, unspecified",296
+297,False,"[mean of 6 codes] Paranoid state, simple",297
+298,False,[mean of 7 codes] Depressive type psychosis,298
+299,False,"[mean of 8 codes] Autistic disorder, current or active state",299
+300,False,"[mean of 26 codes] Anxiety state, unspecified",300
+301,False,[mean of 21 codes] Paranoid personality disorder,301
+302,False,[mean of 25 codes] Ego-dystonic sexual orientation,302
+303,False,"[mean of 8 codes] Acute alcoholic intoxication in alcoholism, unspecified",303
+304,False,"[mean of 40 codes] Opioid type dependence, unspecified",304
+305,False,"[mean of 37 codes] Alcohol abuse, unspecified",305
+306,False,[mean of 14 codes] Musculoskeletal malfunction arising from mental factors,306
+307,False,[mean of 29 codes] Adult onset fluency disorder,307
+308,False,[mean of 6 codes] Predominant disturbance of emotions,308
+309,False,[mean of 15 codes] Adjustment disorder with depressed mood,309
+310,False,[mean of 6 codes] Frontal lobe syndrome,310
+311,True,"Depressive disorder, not elsewhere classified",311
+312,False,"[mean of 24 codes] Undersocialized conduct disorder, aggressive type, unspecified",312
+313,False,[mean of 11 codes] Overanxious disorder specific to childhood and adolescence,313
+314,False,[mean of 6 codes] Attention deficit disorder without mention of hyperactivity,314
+315,False,"[mean of 15 codes] Developmental reading disorder, unspecified",315
+316,True,Psychic factors associated with diseases classified elsewhere,316
+317,True,Mild intellectual disabilities,317
+318,False,[mean of 3 codes] Moderate intellectual disabilities,318
+319,True,Unspecified intellectual disabilities,319
+320,False,[mean of 9 codes] Hemophilus meningitis,320
+321,False,[mean of 6 codes] Cryptococcal meningitis,321
+322,False,[mean of 4 codes] Nonpyogenic meningitis,322
+323,False,[mean of 16 codes] Encephalitis and encephalomyelitis in viral diseases classified elsewhere,323
+324,False,[mean of 3 codes] Intracranial abscess,324
+325,True,Phlebitis and thrombophlebitis of intracranial venous sinuses,325
+326,True,Late effects of intracranial abscess or pyogenic infection,326
+327,False,"[mean of 40 codes] Organic insomnia, unspecified",327
+330,False,[mean of 6 codes] Leukodystrophy,330
+331,False,[mean of 14 codes] Alzheimer's disease,331
+332,False,[mean of 2 codes] Paralysis agitans,332
+333,False,[mean of 22 codes] Other degenerative diseases of the basal ganglia,333
+334,False,[mean of 7 codes] Friedreich's ataxia,334
+335,False,[mean of 12 codes] Werdnig-Hoffmann disease,335
+336,False,[mean of 6 codes] Syringomyelia and syringobulbia,336
+337,False,"[mean of 10 codes] Idiopathic peripheral autonomic neuropathy, unspecified",337
+338,False,[mean of 11 codes] Central pain syndrome,338
+339,False,"[mean of 24 codes] Cluster headache syndrome, unspecified",339
+340,True,Multiple sclerosis,340
+341,False,[mean of 7 codes] Neuromyelitis optica,341
+342,False,[mean of 12 codes] Flaccid hemiplegia and hemiparesis affecting unspecified side,342
+343,False,[mean of 7 codes] Congenital diplegia,343
+344,False,"[mean of 20 codes] Quadriplegia, unspecified",344
+345,False,"[mean of 18 codes] Generalized nonconvulsive epilepsy, without mention of intractable epilepsy",345
+346,False,"[mean of 40 codes] Migraine with aura, without mention of intractable migraine without mention of status migrainosus",346
+347,False,"[mean of 4 codes] Narcolepsy, without cataplexy",347
+348,False,[mean of 12 codes] Cerebral cysts,348
+349,False,[mean of 9 codes] Reaction to spinal or lumbar puncture,349
+350,False,[mean of 4 codes] Trigeminal neuralgia,350
+351,False,[mean of 4 codes] Bell's palsy,351
+352,False,[mean of 8 codes] Disorders of olfactory (1st) nerve,352
+353,False,[mean of 9 codes] Brachial plexus lesions,353
+354,False,[mean of 8 codes] Carpal tunnel syndrome,354
+355,False,[mean of 11 codes] Lesion of sciatic nerve,355
+356,False,[mean of 7 codes] Hereditary peripheral neuropathy,356
+357,False,[mean of 12 codes] Acute infective polyneuritis,357
+358,False,[mean of 9 codes] Myasthenia gravis without (acute) exacerbation,358
+359,False,[mean of 16 codes] Congenital hereditary muscular dystrophy,359
+360,False,"[mean of 42 codes] Purulent endophthalmitis, unspecified",360
+361,False,"[mean of 22 codes] Retinal detachment with retinal defect, unspecified",361
+362,False,[mean of 67 codes] Background diabetic retinopathy,362
+363,False,"[mean of 43 codes] Focal chorioretinitis, unspecified",363
+364,False,"[mean of 40 codes] Acute and subacute iridocyclitis, unspecified",364
+365,False,"[mean of 43 codes] Preglaucoma, unspecified",365
+366,False,"[mean of 37 codes] Nonsenile cataract, unspecified",366
+367,False,[mean of 14 codes] Hypermetropia,367
+368,False,"[mean of 38 codes] Amblyopia, unspecified",368
+369,False,"[mean of 45 codes] Profound impairment, both eyes, impairment level not further specified",369
+370,False,"[mean of 33 codes] Corneal ulcer, unspecified",370
+371,False,"[mean of 51 codes] Corneal opacity, unspecified",371
+372,False,"[mean of 46 codes] Acute conjunctivitis, unspecified",372
+373,False,"[mean of 16 codes] Blepharitis, unspecified",373
+374,False,"[mean of 41 codes] Entropion, unspecified",374
+375,False,"[mean of 32 codes] Dacryoadenitis, unspecified",375
+376,False,"[mean of 34 codes] Acute inflammation of orbit, unspecified",376
+377,False,"[mean of 38 codes] Papilledema, unspecified",377
+378,False,"[mean of 57 codes] Esotropia, unspecified",378
+379,False,"[mean of 56 codes] Scleritis, unspecified",379
+380,False,"[mean of 26 codes] Perichondritis of pinna, unspecified",380
+381,False,"[mean of 24 codes] Acute nonsuppurative otitis media, unspecified",381
+382,False,[mean of 8 codes] Acute suppurative otitis media without spontaneous rupture of eardrum,382
+383,False,[mean of 14 codes] Acute mastoiditis without complications,383
+384,False,"[mean of 13 codes] Acute myringitis, unspecified",384
+385,False,"[mean of 23 codes] Tympanosclerosis, unspecified as to involvement",385
+386,False,"[mean of 31 codes] Ménière's disease, unspecified",386
+387,False,"[mean of 5 codes] Otosclerosis involving oval window, nonobliterative",387
+388,False,"[mean of 25 codes] Degenerative and vascular disorders, unspecified",388
+389,False,"[mean of 23 codes] Conductive hearing loss, unspecified",389
+390,True,Rheumatic fever without mention of heart involvement,390
+391,False,[mean of 5 codes] Acute rheumatic pericarditis,391
+392,False,[mean of 2 codes] Rheumatic chorea with heart involvement,392
+393,True,Chronic rheumatic pericarditis,393
+394,False,[mean of 4 codes] Mitral stenosis,394
+395,False,[mean of 4 codes] Rheumatic aortic stenosis,395
+396,False,[mean of 6 codes] Mitral valve stenosis and aortic valve stenosis,396
+397,False,[mean of 3 codes] Diseases of tricuspid valve,397
+398,False,[mean of 4 codes] Rheumatic myocarditis,398
+401,False,[mean of 3 codes] Malignant essential hypertension,401
+402,False,[mean of 6 codes] Malignant hypertensive heart disease without heart failure,402
+403,False,"[mean of 6 codes] Hypertensive chronic kidney disease, malignant, with chronic kidney disease stage I through stage IV, or unspecified",403
+404,False,"[mean of 12 codes] Hypertensive heart and chronic kidney disease, malignant, without heart failure and with chronic kidney disease stage I through stage IV, or unspecified",404
+405,False,[mean of 6 codes] Malignant renovascular hypertension,405
+410,False,"[mean of 30 codes] Acute myocardial infarction of anterolateral wall, episode of care unspecified",410
+411,False,[mean of 4 codes] Postmyocardial infarction syndrome,411
+412,True,Old myocardial infarction,412
+413,False,[mean of 3 codes] Angina decubitus,413
+414,False,"[mean of 17 codes] Coronary atherosclerosis of unspecified type of vessel, native or graft",414
+415,False,[mean of 5 codes] Acute cor pulmonale,415
+416,False,[mean of 5 codes] Primary pulmonary hypertension,416
+417,False,[mean of 4 codes] Arteriovenous fistula of pulmonary vessels,417
+420,False,[mean of 4 codes] Acute pericarditis in diseases classified elsewhere,420
+421,False,[mean of 3 codes] Acute and subacute bacterial endocarditis,421
+422,False,[mean of 6 codes] Acute myocarditis in diseases classified elsewhere,422
+423,False,[mean of 6 codes] Hemopericardium,423
+424,False,[mean of 7 codes] Mitral valve disorders,424
+425,False,[mean of 10 codes] Endomyocardial fibrosis,425
+426,False,"[mean of 19 codes] Atrioventricular block, complete",426
+427,False,[mean of 14 codes] Paroxysmal supraventricular tachycardia,427
+428,False,"[mean of 15 codes] Congestive heart failure, unspecified",428
+429,False,"[mean of 14 codes] Myocarditis, unspecified",429
+430,True,Subarachnoid hemorrhage,430
+431,True,Intracerebral hemorrhage,431
+432,False,[mean of 3 codes] Nontraumatic extradural hemorrhage,432
+433,False,[mean of 12 codes] Occlusion and stenosis of basilar artery without mention of cerebral infarction,433
+434,False,[mean of 6 codes] Cerebral thrombosis without mention of cerebral infarction,434
+435,False,[mean of 6 codes] Basilar artery syndrome,435
+436,True,"Acute, but ill-defined, cerebrovascular disease",436
+437,False,[mean of 10 codes] Cerebral atherosclerosis,437
+438,False,"[mean of 29 codes] Late effects of cerebrovascular disease, cognitive deficits",438
+440,False,[mean of 14 codes] Atherosclerosis of aorta,440
+441,False,"[mean of 12 codes] Dissection of aorta, unspecified site",441
+442,False,[mean of 10 codes] Aneurysm of artery of upper extremity,442
+443,False,[mean of 11 codes] Raynaud's syndrome,443
+444,False,[mean of 8 codes] Saddle embolus of abdominal aorta,444
+445,False,[mean of 4 codes] Atheroembolism of upper extremity,445
+446,False,[mean of 10 codes] Polyarteritis nodosa,446
+447,False,"[mean of 13 codes] Arteriovenous fistula, acquired",447
+448,False,[mean of 3 codes] Hereditary hemorrhagic telangiectasia,448
+449,True,Septic arterial embolism,449
+451,False,[mean of 10 codes] Phlebitis and thrombophlebitis of superficial vessels of lower extremities,451
+452,True,Portal vein thrombosis,452
+453,False,[mean of 28 codes] Budd-chiari syndrome,453
+454,False,[mean of 5 codes] Varicose veins of lower extremities with ulcer,454
+455,False,[mean of 10 codes] Internal hemorrhoids without mention of complication,455
+456,False,[mean of 9 codes] Esophageal varices with bleeding,456
+457,False,[mean of 5 codes] Postmastectomy lymphedema syndrome,457
+458,False,[mean of 6 codes] Orthostatic hypotension,458
+459,False,"[mean of 15 codes] Hemorrhage, unspecified",459
+460,True,Acute nasopharyngitis [common cold],460
+461,False,[mean of 6 codes] Acute maxillary sinusitis,461
+462,True,Acute pharyngitis,462
+463,True,Acute tonsillitis,463
+464,False,[mean of 11 codes] Acute laryngitis without mention of obstruction,464
+465,False,[mean of 3 codes] Acute laryngopharyngitis,465
+466,False,[mean of 3 codes] Acute bronchitis,466
+470,True,Deviated nasal septum,470
+471,False,[mean of 4 codes] Polyp of nasal cavity,471
+472,False,[mean of 3 codes] Chronic rhinitis,472
+473,False,[mean of 6 codes] Chronic maxillary sinusitis,473
+474,False,[mean of 9 codes] Chronic tonsillitis,474
+475,True,Peritonsillar abscess,475
+476,False,[mean of 2 codes] Chronic laryngitis,476
+477,False,[mean of 5 codes] Allergic rhinitis due to pollen,477
+478,False,[mean of 25 codes] Hypertrophy of nasal turbinates,478
+480,False,[mean of 6 codes] Pneumonia due to adenovirus,480
+481,True,Pneumococcal pneumonia [Streptococcus pneumoniae pneumonia],481
+482,False,[mean of 17 codes] Pneumonia due to Klebsiella pneumoniae,482
+483,False,[mean of 3 codes] Pneumonia due to mycoplasma pneumoniae,483
+484,False,[mean of 6 codes] Pneumonia in cytomegalic inclusion disease,484
+485,True,"Bronchopneumonia, organism unspecified",485
+486,True,"Pneumonia, organism unspecified",486
+487,False,[mean of 3 codes] Influenza with pneumonia,487
+488,False,[mean of 9 codes] Influenza due to identified avian influenza virus with pneumonia,488
+490,True,"Bronchitis, not specified as acute or chronic",490
+491,False,[mean of 7 codes] Simple chronic bronchitis,491
+492,False,[mean of 2 codes] Emphysematous bleb,492
+493,False,"[mean of 14 codes] Extrinsic asthma, unspecified",493
+494,False,[mean of 2 codes] Bronchiectasis without acute exacerbation,494
+495,False,[mean of 10 codes] Farmers' lung,495
+496,True,"Chronic airway obstruction, not elsewhere classified",496
+500,True,Coal workers' pneumoconiosis,500
+501,True,Asbestosis,501
+502,True,Pneumoconiosis due to other silica or silicates,502
+503,True,Pneumoconiosis due to other inorganic dust,503
+504,True,Pneumonopathy due to inhalation of other dust,504
+505,True,"Pneumoconiosis, unspecified",505
+506,False,[mean of 6 codes] Bronchitis and pneumonitis due to fumes and vapors,506
+507,False,[mean of 3 codes] Pneumonitis due to inhalation of food or vomitus,507
+508,False,[mean of 5 codes] Acute pulmonary manifestations due to radiation,508
+510,False,[mean of 2 codes] Empyema with fistula,510
+511,False,[mean of 5 codes] Pleurisy without mention of effusion or current tuberculosis,511
+512,False,[mean of 8 codes] Spontaneous tension pneumothorax,512
+513,False,[mean of 2 codes] Abscess of lung,513
+514,True,Pulmonary congestion and hypostasis,514
+515,True,Postinflammatory pulmonary fibrosis,515
+516,False,[mean of 20 codes] Pulmonary alveolar proteinosis,516
+517,False,[mean of 4 codes] Rheumatic pneumonia,517
+518,False,[mean of 15 codes] Pulmonary collapse,518
+519,False,"[mean of 11 codes] Tracheostomy complication, unspecified",519
+520,False,[mean of 10 codes] Anodontia,520
+521,False,"[mean of 38 codes] Dental caries, unspecified",521
+522,False,[mean of 10 codes] Pulpitis,522
+523,False,"[mean of 21 codes] Acute gingivitis, plaque induced",523
+524,False,"[mean of 60 codes] Major anomalies of jaw size, unspecified anomaly",524
+525,False,[mean of 39 codes] Exfoliation of teeth due to systemic causes,525
+526,False,[mean of 13 codes] Developmental odontogenic cysts,526
+527,False,[mean of 10 codes] Atrophy of salivary gland,527
+528,False,"[mean of 15 codes] Stomatitis and mucositis, unspecified",528
+529,False,[mean of 9 codes] Glossitis,529
+530,False,[mean of 22 codes] Achalasia and cardiospasm,530
+531,False,"[mean of 18 codes] Acute gastric ulcer with hemorrhage, without mention of obstruction",531
+532,False,"[mean of 18 codes] Acute duodenal ulcer with hemorrhage, without mention of obstruction",532
+533,False,"[mean of 18 codes] Acute peptic ulcer of unspecified site with hemorrhage, without mention of obstruction",533
+534,False,"[mean of 18 codes] Acute gastrojejunal ulcer with hemorrhage, without mention of obstruction",534
+535,False,"[mean of 16 codes] Acute gastritis, without mention of hemorrhage",535
+536,False,[mean of 10 codes] Achlorhydria,536
+537,False,[mean of 13 codes] Acquired hypertrophic pyloric stenosis,537
+538,True,Gastrointestinal mucositis (ulcerative),538
+539,False,[mean of 4 codes] Infection due to gastric band procedure,539
+540,False,[mean of 3 codes] Acute appendicitis with generalized peritonitis,540
+541,True,"Appendicitis, unqualified",541
+542,True,Other appendicitis,542
+543,False,[mean of 2 codes] Hyperplasia of appendix (lymphoid),543
+550,False,"[mean of 12 codes] Inguinal hernia, with gangrene, unilateral or unspecified (not specified as recurrent)",550
+551,False,"[mean of 11 codes] Femoral hernia with gangrene, unilateral or unspecified (not specified as recurrent)",551
+552,False,"[mean of 11 codes] Femoral hernia with obstruction, unilateral or unspecified (not specified as recurrent)",552
+553,False,"[mean of 11 codes] Femoral hernia without mention of obstruction of gangrene, unilateral or unspecified(not specified as recurrent)",553
+555,False,[mean of 4 codes] Regional enteritis of small intestine,555
+556,False,[mean of 9 codes] Ulcerative (chronic) enterocolitis,556
+557,False,[mean of 3 codes] Acute vascular insufficiency of intestine,557
+558,False,[mean of 6 codes] Gastroenteritis and colitis due to radiation,558
+560,False,[mean of 10 codes] Intussusception,560
+562,False,[mean of 8 codes] Diverticulosis of small intestine (without mention of hemorrhage),562
+564,False,"[mean of 14 codes] Constipation, unspecified",564
+565,False,[mean of 2 codes] Anal fissure,565
+566,True,Abscess of anal and rectal regions,566
+567,False,[mean of 13 codes] Peritonitis in infectious diseases classified elsewhere,567
+568,False,[mean of 5 codes] Peritoneal adhesions (postoperative) (postinfection),568
+569,False,[mean of 25 codes] Anal and rectal polyp,569
+570,True,Acute and subacute necrosis of liver,570
+571,False,[mean of 12 codes] Alcoholic fatty liver,571
+572,False,[mean of 6 codes] Abscess of liver,572
+573,False,[mean of 8 codes] Chronic passive congestion of liver,573
+574,False,"[mean of 20 codes] Calculus of gallbladder with acute cholecystitis, without mention of obstruction",574
+575,False,[mean of 11 codes] Acute cholecystitis,575
+576,False,[mean of 8 codes] Postcholecystectomy syndrome,576
+577,False,[mean of 5 codes] Acute pancreatitis,577
+578,False,[mean of 3 codes] Hematemesis,578
+579,False,[mean of 7 codes] Celiac disease,579
+580,False,[mean of 5 codes] Acute glomerulonephritis with lesion of proliferative glomerulonephritis,580
+581,False,[mean of 7 codes] Nephrotic syndrome with lesion of proliferative glomerulonephritis,581
+582,False,[mean of 7 codes] Chronic glomerulonephritis with lesion of proliferative glomerulonephritis,582
+583,False,"[mean of 9 codes] Nephritis and nephropathy, not specified as acute or chronic, with lesion of proliferative glomerulonephritis",583
+584,False,[mean of 5 codes] Acute kidney failure with lesion of tubular necrosis,584
+585,False,"[mean of 7 codes] Chronic kidney disease, Stage I",585
+586,True,"Renal failure, unspecified",586
+587,True,"Renal sclerosis, unspecified",587
+588,False,[mean of 5 codes] Renal osteodystrophy,588
+589,False,[mean of 3 codes] Unilateral small kidney,589
+590,False,[mean of 9 codes] Chronic pyelonephritis without lesion of renal medullary necrosis,590
+591,True,Hydronephrosis,591
+592,False,[mean of 3 codes] Calculus of kidney,592
+593,False,[mean of 15 codes] Nephroptosis,593
+594,False,[mean of 5 codes] Calculus in diverticulum of bladder,594
+595,False,[mean of 9 codes] Acute cystitis,595
+596,False,[mean of 18 codes] Bladder neck obstruction,596
+597,False,[mean of 4 codes] Urethral abscess,597
+598,False,[mean of 6 codes] Urethral stricture due to unspecified infection,598
+599,False,"[mean of 17 codes] Urinary tract infection, site not specified",599
+600,False,[mean of 9 codes] Hypertrophy (benign) of prostate without urinary obstruction and other lower urinary tract symptom (LUTS),600
+601,False,[mean of 7 codes] Acute prostatitis,601
+602,False,[mean of 6 codes] Calculus of prostate,602
+603,False,[mean of 4 codes] Encysted hydrocele,603
+604,False,"[mean of 4 codes] Orchitis, epididymitis, and epididymo-orchitis, with abscess",604
+605,True,Redundant prepuce and phimosis,605
+606,False,[mean of 4 codes] Azoospermia,606
+607,False,[mean of 11 codes] Leukoplakia of penis,607
+608,False,[mean of 18 codes] Seminal vesiculitis,608
+610,False,[mean of 7 codes] Solitary cyst of breast,610
+611,False,[mean of 15 codes] Inflammatory disease of breast,611
+612,False,[mean of 2 codes] Deformity of reconstructed breast,612
+614,False,[mean of 10 codes] Acute salpingitis and oophoritis,614
+615,False,"[mean of 3 codes] Acute inflammatory diseases of uterus, except cervix",615
+616,False,[mean of 11 codes] Cervicitis and endocervicitis,616
+617,False,[mean of 9 codes] Endometriosis of uterus,617
+618,False,[mean of 20 codes] Unspecified prolapse of vaginal walls,618
+619,False,"[mean of 5 codes] Urinary-genital tract fistula, female",619
+620,False,[mean of 10 codes] Follicular cyst of ovary,620
+621,False,[mean of 15 codes] Polyp of corpus uteri,621
+622,False,[mean of 12 codes] Erosion and ectropion of cervix,622
+623,False,[mean of 10 codes] Dysplasia of vagina,623
+624,False,[mean of 11 codes] Vulvar intraepithelial neoplasia I [VIN I],624
+625,False,[mean of 12 codes] Dyspareunia,625
+626,False,[mean of 10 codes] Absence of menstruation,626
+627,False,[mean of 7 codes] Premenopausal menorrhagia,627
+628,False,"[mean of 7 codes] Infertility, female, associated with anovulation",628
+629,False,"[mean of 12 codes] Hematocele, female, not elsewhere classified",629
+630,True,Hydatidiform mole,630
+631,False,[mean of 2 codes] Inappropriate change in quantitative human chorionic gonadotropin (hCG) in early pregnancy,631
+632,True,Missed abortion,632
+633,False,[mean of 10 codes] Abdominal pregnancy without intrauterine pregnancy,633
+634,False,"[mean of 30 codes] Spontaneous abortion, complicated by genital tract and pelvic infection, unspecified",634
+635,False,"[mean of 30 codes] Legally induced abortion, complicated by genital tract and pelvic infection, unspecified",635
+636,False,"[mean of 30 codes] Illegally induced abortion, complicated by genital tract and pelvic infection, unspecified",636
+637,False,"[mean of 30 codes] Unspecified abortion, complicated by genital tract and pelvic infection, unspecified",637
+638,False,[mean of 10 codes] Failed attempted abortion complicated by genital tract and pelvic infection,638
+639,False,[mean of 9 codes] Genital tract and pelvic infection following abortion or ectopic and molar pregnancies,639
+640,False,"[mean of 9 codes] Threatened abortion, unspecified as to episode of care or not applicable",640
+641,False,"[mean of 18 codes] Placenta previa without hemorrhage, unspecified as to episode of care or not applicable",641
+642,False,"[mean of 45 codes] Benign essential hypertension complicating pregnancy, childbirth, and the puerperium, unspecified as to episode of care or not applicable",642
+643,False,"[mean of 15 codes] Mild hyperemesis gravidarum, unspecified as to episode of care or not applicable",643
+644,False,"[mean of 6 codes] Threatened premature labor, unspecified as to episode of care or not applicable",644
+645,False,"[mean of 6 codes] Post term pregnancy, unspecified as to episode of care or not applicable",645
+646,False,"[mean of 42 codes] Papyraceous fetus, unspecified as to episode of care or not applicable",646
+647,False,"[mean of 45 codes] Syphilis of mother, complicating pregnancy, childbirth, or the puerperium, unspecified as to episode of care or not applicable",647
+648,False,"[mean of 50 codes] Diabetes mellitus of mother, complicating pregnancy, childbirth, or the puerperium, unspecified as to episode of care or not applicable",648
+649,False,"[mean of 38 codes] Tobacco use disorder complicating pregnancy, childbirth, or the puerperium, unspecified as to episode of care or not applicable",649
+650,True,Normal delivery,650
+651,False,"[mean of 30 codes] Twin pregnancy, unspecified as to episode of care or not applicable",651
+652,False,"[mean of 30 codes] Unstable lie, unspecified as to episode of care or not applicable",652
+653,False,"[mean of 30 codes] Major abnormality of bony pelvis, not further specified, unspecified as to episode of care or not applicable",653
+654,False,"[mean of 48 codes] Congenital abnormalities of uterus, unspecified as to episode of care or not applicable",654
+655,False,"[mean of 30 codes] Central nervous system malformation in fetus, unspecified as to episode of care or not applicable",655
+656,False,"[mean of 30 codes] Fetal-maternal hemorrhage, unspecified as to episode of care or not applicable",656
+657,False,"[mean of 3 codes] Polyhydramnios, unspecified as to episode of care or not applicable",657
+658,False,"[mean of 21 codes] Oligohydramnios, unspecified as to episode of care or not applicable",658
+659,False,"[mean of 30 codes] Failed mechanical induction of labor, unspecified as to episode of care or not applicable",659
+660,False,"[mean of 30 codes] Obstruction caused by malposition of fetus at onset of labor, unspecified as to episode of care or not applicable",660
+661,False,"[mean of 18 codes] Primary uterine inertia, unspecified as to episode of care or not applicable",661
+662,False,"[mean of 12 codes] Prolonged first stage of labor, unspecified as to episode of care or not applicable",662
+663,False,"[mean of 27 codes] Prolapse of cord complicating labor and delivery, unspecified as to episode of care or not applicable",663
+664,False,"[mean of 27 codes] First-degree perineal laceration, unspecified as to episode of care or not applicable",664
+665,False,"[mean of 34 codes] Rupture of uterus before onset of labor, unspecified as to episode of care or not applicable",665
+666,False,"[mean of 12 codes] Third-stage postpartum hemorrhage, unspecified as to episode of care or not applicable",666
+667,False,"[mean of 6 codes] Retained placenta without hemorrhage, unspecified as to episode of care or not applicable",667
+668,False,"[mean of 25 codes] Pulmonary complications of anesthesia or other sedation in labor and delivery, unspecified as to episode of care or not applicable",668
+669,False,"[mean of 39 codes] Maternal distress complicating labor and delivery, unspecified as to episode of care or not applicable",669
+670,False,"[mean of 15 codes] Major puerperal infection, unspecified as to episode of care or not applicable",670
+671,False,"[mean of 36 codes] Varicose veins of legs complicating pregnancy and the puerperium, unspecified as to episode of care or not applicable",671
+672,False,"[mean of 3 codes] Pyrexia of unknown origin during the puerperium, unspecified as to episode of care or not applicable",672
+673,False,"[mean of 25 codes] Obstetrical air embolism, unspecified as to episode of care or not applicable",673
+674,False,"[mean of 28 codes] Cerebrovascular disorders in the puerperium, unspecified as to episode of care or not applicable",674
+675,False,"[mean of 25 codes] Infections of nipple associated with childbirth, unspecified as to episode of care or not applicable",675
+676,False,"[mean of 45 codes] Retracted nipple associated with childbirth, unspecified as to episode of care or not applicable",676
+677,True,"Late effect of complication of pregnancy, childbirth, and the puerperium",677
+678,False,"[mean of 6 codes] Fetal hematologic conditions, unspecified as to episode of care or not applicable",678
+679,False,"[mean of 10 codes] Maternal complications from in utero procedure, unspecified as to episode of care or not applicable",679
+680,False,[mean of 10 codes] Carbuncle and furuncle of face,680
+681,False,"[mean of 6 codes] Cellulitis and abscess of finger, unspecified",681
+682,False,[mean of 10 codes] Cellulitis and abscess of face,682
+683,True,Acute lymphadenitis,683
+684,True,Impetigo,684
+685,False,[mean of 2 codes] Pilonidal cyst with abscess,685
+686,False,"[mean of 6 codes] Pyoderma, unspecified",686
+690,False,"[mean of 5 codes] Seborrheic dermatitis, unspecified",690
+691,False,[mean of 2 codes] Diaper or napkin rash,691
+692,False,[mean of 22 codes] Contact dermatitis and other eczema due to detergents,692
+693,False,[mean of 4 codes] Dermatitis due to drugs and medicines taken internally,693
+694,False,[mean of 10 codes] Dermatitis herpetiformis,694
+695,False,[mean of 24 codes] Toxic erythema,695
+696,False,[mean of 7 codes] Psoriatic arthropathy,696
+697,False,[mean of 4 codes] Lichen planus,697
+698,False,[mean of 7 codes] Pruritus ani,698
+700,True,Corns and callosities,700
+701,False,[mean of 8 codes] Circumscribed scleroderma,701
+702,False,[mean of 4 codes] Actinic keratosis,702
+703,False,[mean of 3 codes] Ingrowing nail,703
+704,False,"[mean of 11 codes] Alopecia, unspecified",704
+705,False,[mean of 9 codes] Anhidrosis,705
+706,False,[mean of 6 codes] Acne varioliformis,706
+707,False,"[mean of 24 codes] Pressure ulcer, unspecified site",707
+708,False,[mean of 8 codes] Allergic urticaria,708
+709,False,"[mean of 9 codes] Dyschromia, unspecified",709
+710,False,[mean of 8 codes] Systemic lupus erythematosus,710
+711,False,"[mean of 100 codes] Pyogenic arthritis, site unspecified",711
+712,False,"[mean of 50 codes] Chondrocalcinosis, due to dicalcium phosphate crystals, site unspecified",712
+713,False,[mean of 9 codes] Arthropathy associated with other endocrine and metabolic disorders,713
+714,False,[mean of 11 codes] Rheumatoid arthritis,714
+715,False,"[mean of 41 codes] Osteoarthrosis, generalized, site unspecified",715
+716,False,"[mean of 89 codes] Kaschin-Beck disease, site unspecified",716
+717,False,[mean of 19 codes] Old bucket handle tear of medial meniscus,717
+718,False,"[mean of 88 codes] Articular cartilage disorder, site unspecified",718
+719,False,"[mean of 91 codes] Effusion of joint, site unspecified",719
+720,False,[mean of 6 codes] Ankylosing spondylitis,720
+721,False,[mean of 12 codes] Cervical spondylosis without myelopathy,721
+722,False,[mean of 24 codes] Displacement of cervical intervertebral disc without myelopathy,722
+723,False,[mean of 10 codes] Spinal stenosis in cervical region,723
+724,False,"[mean of 16 codes] Spinal stenosis, unspecified region",724
+725,True,Polymyalgia rheumatica,725
+726,False,[mean of 29 codes] Adhesive capsulitis of shoulder,726
+727,False,"[mean of 34 codes] Synovitis and tenosynovitis, unspecified",727
+728,False,[mean of 23 codes] Infective myositis,728
+729,False,"[mean of 20 codes] Rheumatism, unspecified and fibrositis",729
+730,False,"[mean of 70 codes] Acute osteomyelitis, site unspecified",730
+731,False,[mean of 5 codes] Osteitis deformans without mention of bone tumor,731
+732,False,[mean of 10 codes] Juvenile osteochondrosis of spine,732
+733,False,"[mean of 40 codes] Osteoporosis, unspecified",733
+734,True,Flat foot,734
+735,False,[mean of 8 codes] Hallux valgus (acquired),735
+736,False,"[mean of 33 codes] Unspecified deformity of forearm, excluding fingers",736
+737,False,[mean of 21 codes] Adolescent postural kyphosis,737
+738,False,[mean of 13 codes] Acquired deformity of nose,738
+739,False,"[mean of 10 codes] Nonallopathic lesions, head region",739
+740,False,[mean of 3 codes] Anencephalus,740
+741,False,"[mean of 8 codes] Spina bifida with hydrocephalus, unspecified region",741
+742,False,[mean of 10 codes] Encephalocele,742
+743,False,"[mean of 45 codes] Clinical anophthalmos, unspecified",743
+744,False,[mean of 27 codes] Unspecified anomaly of ear with impairment of hearing,744
+745,False,[mean of 15 codes] Common truncus,745
+746,False,"[mean of 20 codes] Congenital pulmonary valve anomaly, unspecified",746
+747,False,[mean of 26 codes] Patent ductus arteriosus,747
+748,False,[mean of 11 codes] Choanal atresia,748
+749,False,"[mean of 16 codes] Cleft palate, unspecified",749
+750,False,[mean of 23 codes] Tongue tie,750
+751,False,[mean of 13 codes] Meckel's diverticulum,751
+752,False,[mean of 33 codes] Anomalies of ovaries,752
+753,False,[mean of 22 codes] Renal agenesis and dysgenesis,753
+754,False,"[mean of 28 codes] Congenital musculoskeletal deformities of skull, face, and jaw",754
+755,False,"[mean of 50 codes] Polydactyly, unspecified digits",755
+756,False,[mean of 32 codes] Anomalies of skull and face bones,756
+757,False,[mean of 12 codes] Hereditary edema of legs,757
+758,False,[mean of 14 codes] Down's syndrome,758
+759,False,[mean of 13 codes] Anomalies of spleen,759
+760,False,[mean of 22 codes] Maternal hypertensive disorders affecting fetus or newborn,760
+761,False,[mean of 10 codes] Incompetent cervix affecting fetus or newborn,761
+762,False,[mean of 10 codes] Placenta previa affecting fetus or newborn,762
+763,False,[mean of 14 codes] Breech delivery and extraction affecting fetus or newborn,763
+764,False,"[mean of 40 codes] ""Light-for-dates"" without mention of fetal malnutrition, unspecified [weight]",764
+765,False,"[mean of 30 codes] Extreme immaturity, unspecified [weight]",765
+766,False,[mean of 4 codes] Exceptionally large baby,766
+767,False,[mean of 11 codes] Subdural and cerebral hemorrhage,767
+768,False,[mean of 12 codes] Fetal death from asphyxia or anoxia before onset of labor or at unspecified time,768
+769,True,Respiratory distress syndrome in newborn,769
+770,False,[mean of 26 codes] Congenital pneumonia,770
+771,False,[mean of 12 codes] Congenital rubella,771
+772,False,[mean of 13 codes] Fetal blood loss,772
+773,False,[mean of 6 codes] Hemolytic disease of fetus or newborn due to Rh isoimmunization,773
+774,False,[mean of 10 codes] Perinatal jaundice from hereditary hemolytic anemias,774
+775,False,"[mean of 11 codes] Syndrome of ""infant of a diabetic mother""",775
+776,False,[mean of 10 codes] Hemorrhagic disease of newborn,776
+777,False,[mean of 11 codes] Meconium obstruction in fetus or newborn,777
+778,False,[mean of 10 codes] Hydrops fetalis not due to isoimmunization,778
+779,False,[mean of 18 codes] Convulsions in newborn,779
+780,False,[mean of 40 codes] Coma,780
+781,False,[mean of 14 codes] Abnormal involuntary movements,781
+782,False,[mean of 11 codes] Disturbance of skin sensation,782
+783,False,[mean of 13 codes] Anorexia,783
+784,False,[mean of 21 codes] Headache,784
+785,False,"[mean of 11 codes] Tachycardia, unspecified",785
+786,False,"[mean of 23 codes] Respiratory abnormality, unspecified",786
+787,False,[mean of 21 codes] Nausea with vomiting,787
+788,False,[mean of 29 codes] Renal colic,788
+789,False,"[mean of 42 codes] Abdominal pain, unspecified site",789
+790,False,[mean of 18 codes] Precipitous drop in hematocrit,790
+791,False,[mean of 9 codes] Proteinuria,791
+792,False,[mean of 7 codes] Nonspecific abnormal findings in cerebrospinal fluid,792
+793,False,[mean of 15 codes] Nonspecific (abnormal) findings on radiological and other examination of skull and head,793
+794,False,"[mean of 23 codes] Abnormal function study of brain and central nervous system, unspecified",794
+795,False,[mean of 31 codes] Abnormal glandular Papanicolaou smear of cervix,795
+796,False,[mean of 18 codes] Nonspecific abnormal toxicological findings,796
+797,True,Senility without mention of psychosis,797
+798,False,[mean of 4 codes] Sudden infant death syndrome,798
+799,False,[mean of 21 codes] Asphyxia,799
+800,False,"[mean of 80 codes] Closed fracture of vault of skull without mention of intracranial injury, unspecified state of consciousness",800
+801,False,"[mean of 80 codes] Closed fracture of base of skull without mention of intra cranial injury, unspecified state of consciousness",801
+802,False,[mean of 28 codes] Closed fracture of nasal bones,802
+803,False,"[mean of 80 codes] Other closed skull fracture without mention of intracranial injury, unspecified state of consciousness",803
+804,False,"[mean of 80 codes] Closed fractures involving skull or face with other bones, without mention of intracranial injury, unspecified state of consciousness",804
+805,False,"[mean of 26 codes] Closed fracture of cervical vertebra, unspecified level",805
+806,False,[mean of 52 codes] Closed fracture of C1-C4 level with unspecified spinal cord injury,806
+807,False,"[mean of 25 codes] Closed fracture of rib(s), unspecified",807
+808,False,[mean of 16 codes] Closed fracture of acetabulum,808
+809,False,"[mean of 2 codes] Fracture of bones of trunk, closed",809
+810,False,"[mean of 8 codes] Closed fracture of clavicle, unspecified part",810
+811,False,"[mean of 10 codes] Closed fracture of scapula, unspecified part",811
+812,False,[mean of 26 codes] Closed fracture of unspecified part of upper end of humerus,812
+813,False,"[mean of 47 codes] Closed fracture of upper end of forearm, unspecified",813
+814,False,"[mean of 20 codes] Closed fracture of carpal bone, unspecified",814
+815,False,"[mean of 12 codes] Closed fracture of metacarpal bone(s), site unspecified",815
+816,False,"[mean of 8 codes] Closed fracture of phalanx or phalanges of hand, unspecified",816
+817,False,[mean of 2 codes] Multiple closed fractures of hand bones,817
+818,False,[mean of 2 codes] Ill-defined closed fractures of upper limb,818
+819,False,"[mean of 2 codes] Multiple closed fractures involving both upper limbs, and upper limb with rib(s) and sternum",819
+820,False,"[mean of 18 codes] Closed fracture of intracapsular section of neck of femur, unspecified",820
+821,False,[mean of 14 codes] Closed fracture of unspecified part of femur,821
+822,False,[mean of 2 codes] Closed fracture of patella,822
+823,False,[mean of 21 codes] Closed fracture of upper end of tibia alone,823
+824,False,"[mean of 10 codes] Fracture of medial malleolus, closed",824
+825,False,"[mean of 16 codes] Fracture of calcaneus, closed",825
+826,False,[mean of 2 codes] Closed fracture of one or more phalanges of foot,826
+827,False,"[mean of 2 codes] Other, multiple and ill-defined fractures of lower limb, closed",827
+828,False,"[mean of 2 codes] Closed multiple fractures involving both lower limbs, lower with upper limb, and lower limb(s) with rib(s) and sternum",828
+829,False,"[mean of 2 codes] Fracture of unspecified bone, closed",829
+830,False,[mean of 2 codes] Closed dislocation of jaw,830
+831,False,"[mean of 12 codes] Closed dislocation of shoulder, unspecified",831
+832,False,"[mean of 13 codes] Closed dislocation of elbow, unspecified",832
+833,False,"[mean of 14 codes] Closed dislocation of wrist, unspecified part",833
+834,False,"[mean of 6 codes] Closed dislocation of finger, unspecified part",834
+835,False,"[mean of 8 codes] Closed dislocation of hip, unspecified site",835
+836,False,"[mean of 17 codes] Tear of medial cartilage or meniscus of knee, current",836
+837,False,[mean of 2 codes] Closed dislocation of ankle,837
+838,False,"[mean of 16 codes] Closed dislocation of foot, unspecified",838
+839,False,"[mean of 36 codes] Closed dislocation, cervical vertebra, unspecified",839
+840,False,[mean of 10 codes] Acromioclavicular (joint) (ligament) sprain,840
+841,False,[mean of 6 codes] Radial collateral ligament sprain,841
+842,False,"[mean of 9 codes] Sprain of wrist, unspecified site",842
+843,False,[mean of 4 codes] Iliofemoral (ligament) sprain,843
+844,False,[mean of 6 codes] Sprain of lateral collateral ligament of knee,844
+845,False,"[mean of 10 codes] Sprain of ankle, unspecified site",845
+846,False,[mean of 6 codes] Sprain of lumbosacral (joint) (ligament),846
+847,False,[mean of 6 codes] Sprain of neck,847
+848,False,[mean of 11 codes] Sprain of septal cartilage of nose,848
+850,False,[mean of 8 codes] Concussion with no loss of consciousness,850
+851,False,"[mean of 80 codes] Cortex (cerebral) contusion without mention of open intracranial wound, unspecified state of consciousness",851
+852,False,"[mean of 48 codes] Subarachnoid hemorrhage following injury without mention of open intracranial wound, unspecified state of consciousness",852
+853,False,"[mean of 16 codes] Other and unspecified intracranial hemorrhage following injury without mention of open intracranial wound, unspecified state of consciousness",853
+854,False,"[mean of 16 codes] Intracranial injury of other and unspecified nature without mention of open intracranial wound, unspecified state of consciousness",854
+860,False,[mean of 6 codes] Traumatic pneumothorax without mention of open wound into thorax,860
+861,False,[mean of 14 codes] Unspecified injury of heart without mention of open wound into thorax,861
+862,False,"[mean of 10 codes] Injury to diaphragm, without mention of open wound into cavity",862
+863,False,"[mean of 38 codes] Injury to stomach, without mention of open wound into cavity",863
+864,False,"[mean of 14 codes] Injury to liver without mention of open wound into cavity, unspecified injury",864
+865,False,"[mean of 12 codes] Injury to spleen without mention of open wound into cavity, unspecified injury",865
+866,False,"[mean of 8 codes] Injury to kidney without mention of open wound into cavity, unspecified injury",866
+867,False,"[mean of 10 codes] Injury to bladder and urethra, without mention of open wound into cavity",867
+868,False,"[mean of 12 codes] Injury to other intra-abdominal organs without mention of open wound into cavity, unspecified intra-abdominal organ",868
+869,False,[mean of 2 codes] Internal injury to unspecified or ill-defined organs without mention of open wound into cavity,869
+870,False,[mean of 7 codes] Laceration of skin of eyelid and periocular area,870
+871,False,[mean of 9 codes] Ocular laceration without prolapse of intraocular tissue,871
+872,False,"[mean of 18 codes] Open wound of external ear, unspecified site, without mention of complication",872
+873,False,"[mean of 40 codes] Open wound of scalp, without mention of complication",873
+874,False,"[mean of 12 codes] Open wound of larynx with trachea, without mention of complication",874
+875,False,"[mean of 2 codes] Open wound of chest (wall), without mention of complication",875
+876,False,"[mean of 2 codes] Open wound of back, without mention of complication",876
+877,False,"[mean of 2 codes] Open wound of buttock, without mention of complication",877
+878,False,"[mean of 10 codes] Open wound of penis, without mention of complication",878
+879,False,"[mean of 10 codes] Open wound of breast, without mention of complication",879
+880,False,"[mean of 15 codes] Open wound of shoulder region, without mention of complication",880
+881,False,"[mean of 9 codes] Open wound of forearm, without mention of complication",881
+882,False,"[mean of 3 codes] Open wound of hand except finger(s) alone, without mention of complication",882
+883,False,"[mean of 3 codes] Open wound of finger(s), without mention of complication",883
+884,False,"[mean of 3 codes] Multiple and unspecified open wound of upper limb, without mention of complication",884
+885,False,"[mean of 2 codes] Traumatic amputation of thumb (complete)(partial), without mention of complication",885
+886,False,"[mean of 2 codes] Traumatic amputation of other finger(s) (complete) (partial), without mention of complication",886
+887,False,"[mean of 8 codes] Traumatic amputation of arm and hand (complete) (partial), unilateral, below elbow, without mention of complication",887
+890,False,"[mean of 3 codes] Open wound of hip and thigh, without mention of complication",890
+891,False,"[mean of 3 codes] Open wound of knee, leg [except thigh], and ankle, without mention of complication",891
+892,False,"[mean of 3 codes] Open wound of foot except toe(s) alone, without mention of complication",892
+893,False,"[mean of 3 codes] Open wound of toe(s), without mention of complication",893
+894,False,"[mean of 3 codes] Multiple and unspecified open wound of lower limb, without mention of complication",894
+895,False,"[mean of 2 codes] Traumatic amputation of toe(s) (complete) (partial), without mention of complication",895
+896,False,"[mean of 4 codes] Traumatic amputation of foot (complete) (partial), unilateral, without mention of complication",896
+897,False,"[mean of 8 codes] Traumatic amputation of leg(s) (complete) (partial), unilateral, below knee, without mention of complication",897
+900,False,"[mean of 9 codes] Injury to carotid artery, unspecified",900
+901,False,[mean of 12 codes] Injury to thoracic aorta,901
+902,False,[mean of 35 codes] Injury to abdominal aorta,902
+903,False,"[mean of 10 codes] Injury to axillary vessel(s), unspecified",903
+904,False,[mean of 16 codes] Injury to common femoral artery,904
+905,False,[mean of 10 codes] Late effect of fracture of skull and face bones,905
+906,False,"[mean of 10 codes] Late effect of open wound of head, neck, and trunk",906
+907,False,[mean of 7 codes] Late effect of intracranial injury without mention of skull fracture,907
+908,False,[mean of 8 codes] Late effect of internal injury to chest,908
+909,False,"[mean of 7 codes] Late effect of poisoning due to drug, medicinal or biological substance",909
+910,False,"[mean of 10 codes] Abrasion or friction burn of face, neck, and scalp except eye, without mention of infection",910
+911,False,"[mean of 10 codes] Abrasion or friction burn of trunk, without mention of infection",911
+912,False,"[mean of 10 codes] Abrasion or friction burn of shoulder and upper arm, without mention of infection",912
+913,False,"[mean of 10 codes] Abrasion or friction burn of elbow, forearm, and wrist, without mention of infection",913
+914,False,"[mean of 10 codes] Abrasion or friction burn of hand(s) except finger(s) alone, without mention of infection",914
+915,False,"[mean of 10 codes] Abrasion or friction burn of finger(s), without mention of infection",915
+916,False,"[mean of 10 codes] Abrasion or friction burn of hip, thigh, leg, and ankle, without mention of infection",916
+917,False,"[mean of 10 codes] Abrasion or friction burn of foot and toe(s), without mention of infection",917
+918,False,[mean of 4 codes] Superficial injury of eyelids and periocular area,918
+919,False,"[mean of 10 codes] Abrasion or friction burn of other, multiple, and unspecified sites, without mention of infection",919
+920,True,"Contusion of face, scalp, and neck except eye(s)",920
+921,False,"[mean of 5 codes] Black eye, not otherwise specified",921
+922,False,[mean of 9 codes] Contusion of breast,922
+923,False,[mean of 12 codes] Contusion of shoulder region,923
+924,False,[mean of 11 codes] Contusion of thigh,924
+925,False,[mean of 2 codes] Crushing injury of face and scalp,925
+926,False,[mean of 6 codes] Crushing injury of external genitalia,926
+927,False,[mean of 12 codes] Crushing injury of shoulder region,927
+928,False,[mean of 9 codes] Crushing injury of thigh,928
+929,False,"[mean of 2 codes] Crushing injury of multiple sites, not elsewhere classified",929
+930,False,[mean of 5 codes] Corneal foreign body,930
+931,True,Foreign body in ear,931
+932,True,Foreign body in nose,932
+933,False,[mean of 2 codes] Foreign body in pharynx,933
+934,False,[mean of 4 codes] Foreign body in trachea,934
+935,False,[mean of 3 codes] Foreign body in mouth,935
+936,True,Foreign body in intestine and colon,936
+937,True,Foreign body in anus and rectum,937
+938,True,"Foreign body in digestive system, unspecified",938
+939,False,[mean of 5 codes] Foreign body in bladder and urethra,939
+940,False,[mean of 7 codes] Chemical burn of eyelids and periocular area,940
+941,False,"[mean of 60 codes] Burn of unspecified degree of face and head, unspecified site",941
+942,False,"[mean of 42 codes] Burn of unspecified degree of trunk, unspecified site",942
+943,False,"[mean of 48 codes] Burn of unspecified degree of upper limb, except wrist and hand, unspecified site",943
+944,False,"[mean of 54 codes] Burn of unspecified degree of hand, unspecified site",944
+945,False,"[mean of 48 codes] Burn of unspecified degree of lower limb [leg], unspecified site",945
+946,False,"[mean of 6 codes] Burns of multiple specified sites, unspecified degree",946
+947,False,[mean of 7 codes] Burn of mouth and pharynx,947
+948,False,"[mean of 55 codes] Burn [any degree] involving less than 10 percent of body surface with third degree burn, less than 10 percent or unspecified",948
+949,False,"[mean of 6 codes] Burn of unspecified site, unspecified degree",949
+950,False,[mean of 5 codes] Optic nerve injury,950
+951,False,[mean of 10 codes] Injury to oculomotor nerve,951
+952,False,[mean of 25 codes] C1-C4 level with unspecified spinal cord injury,952
+953,False,[mean of 8 codes] Injury to cervical nerve root,953
+954,False,"[mean of 4 codes] Injury to cervical sympathetic nerve, excluding shoulder and pelvic girdles",954
+955,False,[mean of 10 codes] Injury to axillary nerve,955
+956,False,[mean of 8 codes] Injury to sciatic nerve,956
+957,False,[mean of 4 codes] Injury to superficial nerves of head and neck,957
+958,False,[mean of 14 codes] Air embolism,958
+959,False,"[mean of 15 codes] Head injury, unspecified",959
+960,False,[mean of 10 codes] Poisoning by penicillins,960
+961,False,[mean of 10 codes] Poisoning by sulfonamides,961
+962,False,[mean of 10 codes] Poisoning by adrenal cortical steroids,962
+963,False,[mean of 8 codes] Poisoning by antiallergic and antiemetic drugs,963
+964,False,[mean of 10 codes] Poisoning by iron and its compounds,964
+965,False,"[mean of 12 codes] Poisoning by opium (alkaloids), unspecified",965
+966,False,[mean of 5 codes] Poisoning by oxazolidine derivatives,966
+967,False,[mean of 9 codes] Poisoning by barbiturates,967
+968,False,[mean of 9 codes] Poisoning by central nervous system muscle-tone depressants,968
+969,False,"[mean of 20 codes] Poisoning by antidepressant, unspecified",969
+970,False,[mean of 5 codes] Poisoning by analeptics,970
+971,False,[mean of 5 codes] Poisoning by parasympathomimetics (cholinergics),971
+972,False,[mean of 10 codes] Poisoning by cardiac rhythm regulators,972
+973,False,[mean of 9 codes] Poisoning by antacids and antigastric secretion drugs,973
+974,False,[mean of 8 codes] Poisoning by mercurial diuretics,974
+975,False,[mean of 9 codes] Poisoning by oxytocic agents,975
+976,False,[mean of 10 codes] Poisoning by local anti-infectives and anti-inflammatory drugs,976
+977,False,[mean of 7 codes] Poisoning by dietetics,977
+978,False,[mean of 9 codes] Poisoning by BCG vaccine,978
+979,False,[mean of 9 codes] Poisoning by smallpox vaccine,979
+980,False,[mean of 6 codes] Toxic effect of ethyl alcohol,980
+981,True,Toxic effect of petroleum products,981
+982,False,[mean of 6 codes] Toxic effect of benzene and homologues,982
+983,False,[mean of 4 codes] Toxic effect of corrosive aromatics,983
+984,False,[mean of 4 codes] Toxic effect of inorganic lead compounds,984
+985,False,[mean of 9 codes] Toxic effect of mercury and its compounds,985
+986,True,Toxic effect of carbon monoxide,986
+987,False,[mean of 10 codes] Toxic effect of liquefied petroleum gases,987
+988,False,[mean of 5 codes] Toxic effect of fish and shellfish eaten as food,988
+989,False,[mean of 14 codes] Toxic effect of hydrocyanic acid and cyanides,989
+990,True,"Effects of radiation, unspecified",990
+991,False,[mean of 9 codes] Frostbite of face,991
+992,False,[mean of 10 codes] Heat stroke and sunstroke,992
+993,False,"[mean of 7 codes] Barotrauma, otitic",993
+994,False,[mean of 10 codes] Effects of lightning,994
+995,False,[mean of 42 codes] Other anaphylactic reaction,995
+996,False,"[mean of 67 codes] Mechanical complication of unspecified cardiac device, implant, and graft",996
+997,False,"[mean of 21 codes] Nervous system complication, unspecified",997
+998,False,"[mean of 22 codes] Postoperative shock, unspecified",998
+999,False,"[mean of 38 codes] Generalized vaccinia as a complication of medical care, not elsewhere classified",999
+E000,False,[mean of 5 codes] Civilian activity done for income or pay,E000
+E001,False,"[mean of 2 codes] Activities involving walking, marching and hiking",E001
+E002,False,[mean of 10 codes] Activities involving swimming,E002
+E003,False,[mean of 5 codes] Activities involving ice skating,E003
+E004,False,"[mean of 6 codes] Activities involving mountain climbing, rock climbing and wall climbing",E004
+E005,False,[mean of 6 codes] Activities involving dancing,E005
+E006,False,[mean of 8 codes] Activities involving roller skating (inline) and skateboarding,E006
+E007,False,[mean of 10 codes] Activities involving american tackle football,E007
+E008,False,[mean of 6 codes] Activities involving boxing,E008
+E009,False,[mean of 7 codes] Activity involving exercise machines primarily for cardiorespiratory conditioning,E009
+E010,False,[mean of 5 codes] Activity involving exercise machines primarily for muscle strengthening,E010
+E011,False,[mean of 3 codes] Activities involving computer keyboarding,E011
+E012,False,[mean of 4 codes] Activities involving knitting and crocheting,E012
+E013,False,[mean of 8 codes] Activities involving personal bathing and showering,E013
+E014,False,[mean of 3 codes] Caregiving involving bathing,E014
+E015,False,[mean of 4 codes] Activities involving food preparation and clean up,E015
+E016,False,"[mean of 4 codes] Activities involving digging, shoveling and raking",E016
+E017,False,[mean of 2 codes] Roller coaster riding,E017
+E018,False,[mean of 4 codes] Activities involving piano playing,E018
+E019,False,[mean of 4 codes] Activities involving walking an animal,E019
+E029,False,[mean of 4 codes] Refereeing a sports activity,E029
+E030,True,Unspecified activity,E030
+E800,False,[mean of 6 codes] Railway accident involving collision with rolling stock and injuring railway employee,E800
+E801,False,[mean of 6 codes] Railway accident involving collision with other object and injuring railway employee,E801
+E802,False,[mean of 6 codes] Railway accident involving derailment without antecedent collision injuring railway employee,E802
+E803,False,"[mean of 6 codes] Railway accident involving explosion, fire, or burning injuring railway employee",E803
+E804,False,"[mean of 6 codes] Fall in, on, or from railway train injuring railway employee",E804
+E805,False,[mean of 6 codes] Railway employee hit by rolling stock,E805
+E806,False,[mean of 6 codes] Other specified railway accident injuring railway employee,E806
+E807,False,[mean of 6 codes] Railway accident of unspecified nature injuring railway employee,E807
+E810,False,[mean of 10 codes] Motor vehicle traffic accident involving collision with train injuring driver of motor vehicle other than motorcycle,E810
+E811,False,[mean of 10 codes] Motor vehicle traffic accident involving re-entrant collision with another motor vehicle injuring driver of motor vehicle other than motorcycle,E811
+E812,False,[mean of 10 codes] Other motor vehicle traffic accident involving collision with motor vehicle injuring driver of motor vehicle other than motorcycle,E812
+E813,False,[mean of 10 codes] Motor vehicle traffic accident involving collision with other vehicle injuring driver of motor vehicle other than motorcycle,E813
+E814,False,[mean of 10 codes] Motor vehicle traffic accident involving collision with pedestrian injuring driver of motor vehicle other than motorcycle,E814
+E815,False,[mean of 10 codes] Other motor vehicle traffic accident involving collision on the highway injuring driver of motor vehicle other than motorcycle,E815
+E816,False,"[mean of 10 codes] Motor vehicle traffic accident due to loss of control, without collision on the highway, injuring driver of motor vehicle other than motorcycle",E816
+E817,False,[mean of 10 codes] Noncollision motor vehicle traffic accident while boarding or alighting injuring driver of motor vehicle other than motorcycle,E817
+E818,False,[mean of 10 codes] Other noncollision motor vehicle traffic accident injuring driver of motor vehicle other than motorcycle,E818
+E819,False,[mean of 10 codes] Motor vehicle traffic accident of unspecified nature injuring driver of motor vehicle other than motorcycle,E819
+E820,False,[mean of 10 codes] Nontraffic accident involving motor-driven snow vehicle injuring driver of motor vehicle other than motorcycle,E820
+E821,False,[mean of 10 codes] Nontraffic accident involving other off-road motor vehicle injuring driver of motor vehicle other than motorcycle,E821
+E822,False,[mean of 10 codes] Other motor vehicle nontraffic accident involving collision with moving object injuring driver of motor vehicle other than motorcycle,E822
+E823,False,[mean of 10 codes] Other motor vehicle nontraffic accident involving collision with stationary object injuring driver of motor vehicle other than motorcycle,E823
+E824,False,[mean of 10 codes] Other motor vehicle nontraffic accident while boarding and alighting injuring driver of motor vehicle other than motorcycle,E824
+E825,False,[mean of 10 codes] Other motor vehicle nontraffic accident of other and unspecified nature injuring driver of motor vehicle other than motorcycle,E825
+E826,False,[mean of 7 codes] Pedal cycle accident injuring pedestrian,E826
+E827,False,[mean of 6 codes] Animal-drawn vehicle accident injuring pedestrian,E827
+E828,False,[mean of 5 codes] Accident involving animal being ridden injuring pedestrian,E828
+E829,False,[mean of 4 codes] Other road vehicle accidents injuring pedestrian,E829
+E830,False,"[mean of 10 codes] Accident to watercraft causing submersion injuring occupant of small boat, unpowered",E830
+E831,False,"[mean of 10 codes] Accident to watercraft causing other injury to occupant of small boat, unpowered",E831
+E832,False,"[mean of 10 codes] Other accidental submersion or drowning in water transport accident injuring occupant of small boat, unpowered",E832
+E833,False,"[mean of 10 codes] Fall on stairs or ladders in water transport injuring occupant of small boat, unpowered",E833
+E834,False,"[mean of 10 codes] Other fall from one level to another in water transport injuring occupant of small boat, unpowered",E834
+E835,False,"[mean of 10 codes] Other and unspecified fall in water transport injuring occupant of small boat, unpowered",E835
+E836,False,"[mean of 10 codes] Machinery accident in water transport injuring occupant of small boat, unpowered",E836
+E837,False,"[mean of 10 codes] Explosion, fire, or burning in watercraft injuring occupant of small boat, unpowered",E837
+E838,False,"[mean of 10 codes] Other and unspecified water transport accident injuring occupant of small boat, unpowered",E838
+E840,False,[mean of 10 codes] Accident to powered aircraft at takeoff or landing injuring occupant of spacecraft,E840
+E841,False,"[mean of 10 codes] Accident to powered aircraft, other and unspecified, injuring occupant of spacecraft",E841
+E842,False,"[mean of 4 codes] Accident to unpowered aircraft injuring occupant of unpowered aircraft, except parachutist",E842
+E843,False,"[mean of 10 codes] Fall in, on, or from aircraft injuring occupant of spacecraft",E843
+E844,False,[mean of 10 codes] Other specified air transport accidents injuring occupant of spacecraft,E844
+E845,False,[mean of 3 codes] Accident involving spacecraft injuring occupant of spacecraft,E845
+E846,True,Accidents involving powered vehicles used solely within the buildings and premises of industrial or commercial establishment,E846
+E847,True,Accidents involving cable cars not running on rails,E847
+E848,True,"Accidents involving other vehicles, not elsewhere classifiable",E848
+E849,False,[mean of 10 codes] Home accidents,E849
+E850,False,[mean of 10 codes] Accidental poisoning by heroin,E850
+E851,True,Accidental poisoning by barbiturates,E851
+E852,False,[mean of 8 codes] Accidental poisoning by chloral hydrate group,E852
+E853,False,[mean of 5 codes] Accidental poisoning by phenothiazine-based tranquilizers,E853
+E854,False,[mean of 5 codes] Accidental poisoning by antidepressants,E854
+E855,False,[mean of 9 codes] Accidental poisoning by anticonvulsant and anti-parkinsonism drugs,E855
+E856,True,Accidental poisoning by antibiotics,E856
+E857,True,Accidental poisoning by other anti-infectives,E857
+E858,False,[mean of 10 codes] Accidental poisoning by hormones and synthetic substitutes,E858
+E860,False,[mean of 7 codes] Accidental poisoning by alcoholic beverages,E860
+E861,False,[mean of 8 codes] Accidental poisoning by synthetic detergents and shampoos,E861
+E862,False,[mean of 6 codes] Accidental poisoning by petroleum solvents,E862
+E863,False,[mean of 10 codes] Accidental poisoning by insecticides of organochlorine compounds,E863
+E864,False,[mean of 5 codes] Accidental poisoning by corrosive aromatics not elsewhere classified,E864
+E865,False,[mean of 8 codes] Accidental poisoning by meat,E865
+E866,False,[mean of 10 codes] Accidental poisoning by lead and its compounds and fumes,E866
+E867,True,Accidental poisoning by gas distributed by pipeline,E867
+E868,False,[mean of 6 codes] Accidental poisoning by liquefied petroleum gas distributed in mobile containers,E868
+E869,False,[mean of 7 codes] Accidental poisoning by nitrogen oxides,E869
+E870,False,"[mean of 10 codes] Accidental cut, puncture, perforation or hemorrhage during surgical operation",E870
+E871,False,[mean of 10 codes] Foreign object left in body during surgical operation,E871
+E872,False,[mean of 9 codes] Failure of sterile precautions during surgical operation,E872
+E873,False,[mean of 9 codes] Excessive amount of blood or other fluid during transfusion or infusion,E873
+E874,False,[mean of 8 codes] Mechanical failure of instrument or apparatus during surgical operation,E874
+E875,False,[mean of 5 codes] Contaminated substance transfused or infused,E875
+E876,False,[mean of 10 codes] Mismatched blood in transfusion,E876
+E878,False,"[mean of 9 codes] Surgical operation with transplant of whole organ causing abnormal patient reaction, or later complication, without mention of misadventure at time of operation",E878
+E879,False,"[mean of 10 codes] Cardiac catheterization as the cause of abnormal reaction of patient, or of later complication, without mention of misadventure at time of procedure",E879
+E880,False,[mean of 3 codes] Accidental fall on or from escalator,E880
+E881,False,[mean of 2 codes] Accidental fall from ladder,E881
+E882,True,Accidental fall from or out of building or other structure,E882
+E883,False,[mean of 4 codes] Accident from diving or jumping into water [swimming pool],E883
+E884,False,[mean of 8 codes] Accidental fall from playground equipment,E884
+E885,False,[mean of 6 codes] Fall from (nonmotorized) scooter,E885
+E886,False,"[mean of 2 codes] Fall on same level from collision, pushing, or shoving, by or with other person in sports",E886
+E887,True,"Fracture, cause unspecified",E887
+E888,False,[mean of 4 codes] Fall resulting in striking against sharp object,E888
+E890,False,[mean of 6 codes] Explosion caused by conflagration in private dwelling,E890
+E891,False,[mean of 6 codes] Explosion caused by conflagration in other and unspecified building or structure,E891
+E892,True,Conflagration not in building or structure,E892
+E893,False,[mean of 5 codes] Accident caused by ignition of clothing from controlled fire in private dwelling,E893
+E894,True,Ignition of highly inflammable material,E894
+E895,True,Accident caused by controlled fire in private dwelling,E895
+E896,True,Accident caused by controlled fire in other and unspecified building or structure,E896
+E897,True,Accident caused by controlled fire not in building or structure,E897
+E898,False,[mean of 2 codes] Accident caused by burning bedclothes,E898
+E899,True,Accident caused by unspecified fire,E899
+E900,False,[mean of 3 codes] Accident caused by excessive heat due to weather conditions,E900
+E901,False,[mean of 4 codes] Accident due to excessive cold due to weather conditions,E901
+E902,False,[mean of 5 codes] Accident due to residence or prolonged visit at high altitude,E902
+E903,True,Accident caused by travel and motion,E903
+E904,False,[mean of 5 codes] Accident due to abandonment or neglect of infants and helpless persons,E904
+E905,False,[mean of 10 codes] Venomous snakes and lizards causing poisoning and toxic reactions,E905
+E906,False,[mean of 8 codes] Dog bite,E906
+E907,True,Accident due to lightning,E907
+E908,False,[mean of 7 codes] Hurricane,E908
+E909,False,[mean of 7 codes] Earthquakes,E909
+E910,False,[mean of 7 codes] Accidental drowning and submersion while water-skiing,E910
+E911,True,Inhalation and ingestion of food causing obstruction of respiratory tract or suffocation,E911
+E912,True,Inhalation and ingestion of other object causing obstruction of respiratory tract or suffocation,E912
+E913,False,[mean of 6 codes] Accidental mechanical suffocation in bed or cradle,E913
+E914,True,Foreign body accidentally entering eye and adnexa,E914
+E915,True,Foreign body accidentally entering other orifice,E915
+E916,True,Struck accidentally by falling object,E916
+E917,False,[mean of 10 codes] Striking against or struck accidentally by objects or persons in sports,E917
+E918,True,Caught accidentally in or between objects,E918
+E919,False,[mean of 10 codes] Accidents caused by agricultural machines,E919
+E920,False,[mean of 8 codes] Accidents caused by powered lawn mower,E920
+E921,False,[mean of 4 codes] Accident caused by explosion of boilers,E921
+E922,False,[mean of 8 codes] Accident caused by handgun,E922
+E923,False,[mean of 5 codes] Accident caused by fireworks,E923
+E924,False,"[mean of 5 codes] Accident caused by hot liquids and vapors, including steam",E924
+E925,False,[mean of 5 codes] Accident caused by domestic wiring and appliances,E925
+E926,False,[mean of 8 codes] Exposure to radiofrequency radiation,E926
+E927,False,[mean of 7 codes] Overexertion from sudden strenuous movement,E927
+E928,False,[mean of 10 codes] Prolonged stay in weightless environment,E928
+E929,False,[mean of 8 codes] Late effects of motor vehicle accident,E929
+E930,False,[mean of 10 codes] Penicillins causing adverse effects in therapeutic use,E930
+E931,False,[mean of 10 codes] Sulfonamides causing adverse effects in therapeutic use,E931
+E932,False,[mean of 10 codes] Adrenal cortical steroids causing adverse effects in therapeutic use,E932
+E933,False,[mean of 10 codes] Antiallergic and antiemetic drugs causing adverse effects in therapeutic use,E933
+E934,False,[mean of 10 codes] Iron and its compounds causing adverse effects in therapeutic use,E934
+E935,False,[mean of 10 codes] Heroin causing adverse effects in therapeutic use,E935
+E936,False,[mean of 5 codes] Oxazolidine derivatives causing adverse effects in therapeutic use,E936
+E937,False,[mean of 9 codes] Barbiturates causing adverse effects in therapeutic use,E937
+E938,False,[mean of 9 codes] Central nervous system muscle-tone depressants causing adverse effects in therapeutic use,E938
+E939,False,[mean of 10 codes] Antidepressants causing adverse effects in therapeutic use,E939
+E940,False,[mean of 4 codes] Analeptics causing adverse effects in therapeutic use,E940
+E941,False,[mean of 5 codes] Parasympathomimetics [cholinergics] causing adverse effects in therapeutic use,E941
+E942,False,[mean of 10 codes] Cardiac rhythm regulators causing adverse effects in therapeutic use,E942
+E943,False,[mean of 9 codes] Antacids and antigastric secretion drugs causing adverse effects in therapeutic use,E943
+E944,False,[mean of 8 codes] Mercurial diuretics causing adverse effects in therapeutic use,E944
+E945,False,[mean of 9 codes] Oxytocic agents causing adverse effects in therapeutic use,E945
+E946,False,[mean of 10 codes] Local anti-infectives and anti-inflammatory drugs causing adverse effects in therapeutic use,E946
+E947,False,[mean of 7 codes] Dietetics causing adverse effects in therapeutic use,E947
+E948,False,[mean of 9 codes] Bcg vaccine causing adverse effects in therapeutic use,E948
+E949,False,[mean of 9 codes] Smallpox vaccine causing adverse effects in therapeutic use,E949
+E950,False,"[mean of 10 codes] Suicide and self-inflicted poisoning by analgesics, antipyretics, and antirheumatics",E950
+E951,False,[mean of 3 codes] Suicide and self-inflicted poisoning by gas distributed by pipeline,E951
+E952,False,[mean of 4 codes] Suicide and self-inflicted poisoning by motor vehicle exhaust gas,E952
+E953,False,[mean of 4 codes] Suicide and self-inflicted injury by hanging,E953
+E954,True,Suicide and self-inflicted injury by submersion [drowning],E954
+E955,False,[mean of 9 codes] Suicide and self-inflicted injury by handgun,E955
+E956,True,Suicide and self-inflicted injury by cutting and piercing instrument,E956
+E957,False,[mean of 4 codes] Suicide and self-inflicted injuries by jumping from residential premises,E957
+E958,False,[mean of 10 codes] Suicide and self-inflicted injury by jumping or lying before moving object,E958
+E959,True,Late effects of self-inflicted injury,E959
+E960,False,[mean of 2 codes] Unarmed fight or brawl,E960
+E961,True,"Assault by corrosive or caustic substance, except poisoning",E961
+E962,False,[mean of 4 codes] Assault by drugs and medicinal substances,E962
+E963,True,Assault by hanging and strangulation,E963
+E964,True,Assault by submersion [drowning],E964
+E965,False,[mean of 10 codes] Assault by handgun,E965
+E966,True,Assault by cutting and piercing instrument,E966
+E967,False,"[mean of 10 codes] Perpetrator of child and adult abuse, by father, stepfather, or boyfriend",E967
+E968,False,[mean of 10 codes] Assault by fire,E968
+E969,True,Late effects of injury purposely inflicted by other person,E969
+E970,True,Injury due to legal intervention by firearms,E970
+E971,True,Injury due to legal intervention by explosives,E971
+E972,True,Injury due to legal intervention by gas,E972
+E973,True,Injury due to legal intervention by blunt object,E973
+E974,True,Injury due to legal intervention by cutting and piercing instrument,E974
+E975,True,Injury due to legal intervention by other specified means,E975
+E976,True,Injury due to legal intervention by unspecified means,E976
+E977,True,Late effects of injuries due to legal intervention,E977
+E978,True,Legal execution,E978
+E979,False,[mean of 10 codes] Terrorism involving explosion of marine weapons,E979
+E980,False,"[mean of 10 codes] Poisoning by analgesics, antipyretics, and antirheumatics, undetermined whether accidentally or purposely inflicted",E980
+E981,False,"[mean of 3 codes] Poisoning by gas distributed by pipeline, undetermined whether accidentally or purposely inflicted",E981
+E982,False,"[mean of 4 codes] Poisoning by motor vehicle exhaust gas, undetermined whether accidentally or purposely inflicted",E982
+E983,False,"[mean of 4 codes] Hanging, undetermined whether accidentally or purposely inflicted",E983
+E984,True,"Submersion (drowning), undetermined whether accidentally or purposely inflicted",E984
+E985,False,"[mean of 8 codes] Injury by handgun, undetermined whether accidentally or purposely inflicted",E985
+E986,True,"Injury by cutting and piercing instruments, undetermined whether accidentally or purposely inflicted",E986
+E987,False,"[mean of 4 codes] Falling from residential premises, undetermined whether accidentally or purposely inflicted",E987
+E988,False,"[mean of 10 codes] Injury by jumping or lying before moving object, undetermined whether accidentally or purposely inflicted",E988
+E989,True,"Late effects of injury, undetermined whether accidentally or purposely inflicted",E989
+E990,False,[mean of 5 codes] Injury due to war operations from gasoline bomb,E990
+E991,False,[mean of 10 codes] Injury due to war operations from rubber bullets (rifle),E991
+E992,False,[mean of 6 codes] Injury due to torpedo,E992
+E993,False,[mean of 10 codes] Injury due to war operations by aerial bomb,E993
+E994,False,[mean of 6 codes] Injury due to war operations by destruction of aircraft due to enemy fire or explosives,E994
+E995,False,[mean of 7 codes] Injury due to war operations by unarmed hand-to-hand combat,E995
+E996,False,[mean of 6 codes] Injury due to war operations by direct blast effect of nuclear weapon,E996
+E997,False,[mean of 6 codes] Injury due to war operations by lasers,E997
+E998,False,[mean of 4 codes] Injury due to war operations but occurring after cessation of hostilities by explosion of mines,E998
+E999,False,[mean of 2 codes] Late effect of injury due to war operations,E999
+V01,False,[mean of 15 codes] Contact with or exposure to cholera,V01
+V02,False,[mean of 17 codes] Carrier or suspected carrier of cholera,V02
+V03,False,[mean of 12 codes] Need for prophylactic vaccination and inoculation against cholera alone,V03
+V04,False,[mean of 11 codes] Need for prophylactic vaccination and inoculation against poliomyelitis,V04
+V05,False,[mean of 7 codes] Need for prophylactic vaccination and inoculation against arthropod-borne viral encephalitis,V05
+V06,False,[mean of 9 codes] Need for prophylactic vaccination and inoculation against cholera with typhoid-paratyphoid [cholera + TAB],V06
+V07,False,[mean of 11 codes] Need for isolation,V07
+V08,True,Asymptomatic human immunodeficiency virus [HIV] infection status,V08
+V09,False,[mean of 14 codes] Infection with microorganisms resistant to penicillins,V09
+V10,False,"[mean of 50 codes] Personal history of malignant neoplasm of gastrointestinal tract, unspecified",V10
+V11,False,[mean of 7 codes] Personal history of schizophrenia,V11
+V12,False,[mean of 28 codes] Personal history of unspecified infectious and parasitic disease,V12
+V13,False,[mean of 29 codes] Personal history of unspecified urinary disorder,V13
+V14,False,[mean of 10 codes] Personal history of allergy to penicillin,V14
+V15,False,[mean of 34 codes] Allergy to peanuts,V15
+V16,False,[mean of 16 codes] Family history of malignant neoplasm of gastrointestinal tract,V16
+V17,False,[mean of 11 codes] Family history of psychiatric condition,V17
+V18,False,[mean of 13 codes] Family history of diabetes mellitus,V18
+V19,False,[mean of 10 codes] Family history of blindness or visual loss,V19
+V20,False,[mean of 5 codes] Health supervision of foundling,V20
+V21,False,[mean of 11 codes] Period of rapid growth in childhood,V21
+V22,False,[mean of 3 codes] Supervision of normal first pregnancy,V22
+V23,False,[mean of 18 codes] Supervision of high-risk pregnancy with history of infertility,V23
+V24,False,[mean of 3 codes] Postpartum care and examination immediately after delivery,V24
+V25,False,[mean of 18 codes] General counseling on prescription of oral contraceptives,V25
+V26,False,[mean of 20 codes] Tuboplasty or vasoplasty after previous sterilization,V26
+V27,False,"[mean of 9 codes] Outcome of delivery, single liveborn",V27
+V28,False,[mean of 11 codes] Antenatal screening for chromosomal anomalies by amniocentesis,V28
+V29,False,[mean of 6 codes] Observation for suspected infectious condition,V29
+V30,False,"[mean of 4 codes] Single liveborn, born in hospital, delivered without mention of cesarean section",V30
+V31,False,"[mean of 4 codes] Twin birth, mate liveborn, born in hospital, delivered without mention of cesarean section",V31
+V32,False,"[mean of 4 codes] Twin birth, mate stillborn, born in hospital, delivered without mention of cesarean section",V32
+V33,False,"[mean of 4 codes] Twin birth, unspecified whether mate liveborn or stillborn, born in hospital, delivered without mention of cesarean section",V33
+V34,False,"[mean of 4 codes] Other multiple birth (three or more), mates all liveborn, born in hospital, delivered without mention of cesarean section",V34
+V35,False,"[mean of 4 codes] Other multiple birth (three or more), mates all still born, born in hospital, delivered without mention of cesarean section",V35
+V36,False,"[mean of 4 codes] Other multiple birth (three or more), mates liveborn and stillborn, born in hospital, delivered without mention of cesarean section",V36
+V37,False,"[mean of 4 codes] Other multiple birth (three or more), unspecified whether mates liveborn or stillborn, born in hospital, delivered without mention of cesarean section",V37
+V39,False,"[mean of 4 codes] Liveborn, unspecified whether single, twin or multiple, born in hospital, delivered without mention of cesarean section",V39
+V40,False,[mean of 6 codes] Mental and behavioral problems with learning,V40
+V41,False,[mean of 10 codes] Problems with sight,V41
+V42,False,[mean of 14 codes] Kidney replaced by transplant,V42
+V43,False,[mean of 20 codes] Eye globe replaced by other means,V43
+V44,False,[mean of 13 codes] Tracheostomy status,V44
+V45,False,[mean of 32 codes] Unspecified cardiac device in situ,V45
+V46,False,[mean of 9 codes] Dependence on aspirator,V46
+V47,False,[mean of 7 codes] Deficiencies of internal organs,V47
+V48,False,[mean of 10 codes] Deficiencies of head,V48
+V49,False,[mean of 31 codes] Deficiencies of limbs,V49
+V50,False,[mean of 9 codes] Elective hair transplant for purposes other than remedying health states,V50
+V51,False,[mean of 2 codes] Encounter for breast reconstruction following mastectomy,V51
+V52,False,[mean of 7 codes] Fitting and adjustment of artificial arm (complete) (partial),V52
+V53,False,[mean of 18 codes] Fitting and adjustment of cerebral ventricular (communicating) shunt,V53
+V54,False,[mean of 25 codes] Encounter for removal of internal fixation device,V54
+V55,False,[mean of 10 codes] Attention to tracheostomy,V55
+V56,False,[mean of 6 codes] Encounter for extracorporeal dialysis,V56
+V57,False,[mean of 9 codes] Care involving breathing exercises,V57
+V58,False,[mean of 35 codes] Encounter for radiotherapy,V58
+V59,False,"[mean of 16 codes] Blood donors, whole blood",V59
+V60,False,[mean of 10 codes] Lack of housing,V60
+V61,False,[mean of 28 codes] Family disruption due to family member on military deployment,V61
+V62,False,[mean of 16 codes] Unemployment,V62
+V63,False,[mean of 5 codes] Residence remote from hospital or other health care facility,V63
+V64,False,"[mean of 16 codes] Vaccination not carried out, unspecified reason",V64
+V65,False,[mean of 16 codes] Healthy person accompanying sick person,V65
+V66,False,[mean of 9 codes] Convalescence following surgery,V66
+V67,False,"[mean of 11 codes] Follow-up examination, following surgery, unspecified",V67
+V68,False,[mean of 7 codes] Disability examination,V68
+V69,False,[mean of 8 codes] Lack of physical exercise,V69
+V70,False,[mean of 10 codes] Routine general medical examination at a health care facility,V70
+V71,False,[mean of 15 codes] Observation for adult antisocial behavior,V71
+V72,False,[mean of 24 codes] Examination of eyes and vision,V72
+V73,False,[mean of 12 codes] Screening examination for poliomyelitis,V73
+V74,False,[mean of 9 codes] Screening examination for cholera,V74
+V75,False,[mean of 10 codes] Screening examination for rickettsial diseases,V75
+V76,False,[mean of 21 codes] Special screening for malignant neoplasms of respiratory organs,V76
+V77,False,[mean of 11 codes] Screening for thyroid disorders,V77
+V78,False,[mean of 6 codes] Screening for iron deficiency anemia,V78
+V79,False,[mean of 6 codes] Screening for depression,V79
+V80,False,[mean of 5 codes] Special screening for traumatic brain injury,V80
+V81,False,[mean of 7 codes] Screening for ischemic heart disease,V81
+V82,False,[mean of 12 codes] Screening for skin conditions,V82
+V83,False,[mean of 4 codes] Asymptomatic hemophilia A carrier,V83
+V84,False,[mean of 7 codes] Genetic susceptibility to malignant neoplasm of breast,V84
+V85,False,"[mean of 26 codes] Body Mass Index less than 19, adult",V85
+V86,False,[mean of 2 codes] Estrogen receptor positive status [ER+],V86
+V87,False,[mean of 17 codes] Contact with and (suspected) exposure to arsenic,V87
+V88,False,[mean of 8 codes] Acquired absence of both cervix and uterus,V88
+V89,False,[mean of 6 codes] Suspected problem with amniotic cavity and membrane not found,V89
+V90,False,[mean of 14 codes] Retained depleted uranium fragments,V90
+V91,False,"[mean of 17 codes] Twin gestation, unspecified number of placenta, unspecified number of amniotic sacs",V91
+Missing,True,Diagnosis not recorded,Missing

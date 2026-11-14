@@ -1,0 +1,36 @@
+{
+  "run_id": "tabddpm-onehot-epsinf-s0",
+  "model": "tabddpm",
+  "encoding": "onehot",
+  "epsilon": null,
+  "seed": 0,
+  "n_train": 35759,
+  "delta": null,
+  "threads": 16,
+  "settings": {
+    "d_layers": [
+      512,
+      1024,
+      1024,
+      512
+    ],
+    "dropout": 0.0,
+    "num_timesteps": 1000,
+    "lr": 0.002,
+    "weight_decay": 0.0,
+    "batch_size": 4096,
+    "steps": 10000,
+    "epochs": 50,
+    "max_grad_norm": 1.0,
+    "max_physical_batch": 512,
+    "sample_batch": 8192,
+    "cat_input": "onehot",
+    "clip_x0": true
+  },
+  "emb_dim": null,
+  "n_numeric_inputs": 8,
+  "n_categorical_columns": 33,
+  "d_in": 2146,
+  "n_parameters": 3574498,
+  "device": "cpu"
+}

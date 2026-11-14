@@ -1,0 +1,262 @@
+% References for "Semantic or One-Hot? ..." -- every entry checked against the publisher /
+% index record (Crossref, DataCite, PMLR, NeurIPS proceedings, JMLR, arXiv); see
+% verification/reference_audit.md for the source of each field.
+
+@IEEEtranBSTCTL{IEEEexample:BSTcontrol,
+  CTLuse_forced_etal       = "yes",
+  CTLmax_names_forced_etal = "6",
+  CTLnames_show_etal       = "1"
+}
+
+% ---------------------------------------------------------------- diffusion models
+@inproceedings{ho2020ddpm,
+  author    = {Jonathan Ho and Ajay Jain and Pieter Abbeel},
+  title     = {Denoising Diffusion Probabilistic Models},
+  booktitle = {Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)},
+  volume    = {33},
+  pages     = {6840--6851},
+  year      = {2020}
+}
+@inproceedings{hoogeboom2021argmax,
+  author    = {Emiel Hoogeboom and Didrik Nielsen and Priyank Jaini and Patrick Forr{\'e} and Max Welling},
+  title     = {Argmax Flows and Multinomial Diffusion: Learning Categorical Distributions},
+  booktitle = {Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)},
+  volume    = {34},
+  pages     = {12454--12465},
+  year      = {2021}
+}
+@inproceedings{nichol2021improved,
+  author    = {Alexander Quinn Nichol and Prafulla Dhariwal},
+  title     = {Improved Denoising Diffusion Probabilistic Models},
+  booktitle = {Proc. 38th Int. Conf. Mach. Learn. (ICML)},
+  series    = {Proc. Mach. Learn. Res.},
+  volume    = {139},
+  pages     = {8162--8171},
+  year      = {2021}
+}
+@inproceedings{kotelnikov2023tabddpm,
+  author    = {Akim Kotelnikov and Dmitry Baranchuk and Ivan Rubachev and Artem Babenko},
+  title     = {{TabDDPM}: Modelling Tabular Data with Diffusion Models},
+  booktitle = {Proc. 40th Int. Conf. Mach. Learn. (ICML)},
+  series    = {Proc. Mach. Learn. Res.},
+  volume    = {202},
+  pages     = {17564--17579},
+  year      = {2023}
+}
+@article{dockhorn2023dpdm,
+  author    = {Tim Dockhorn and Tianshi Cao and Arash Vahdat and Karsten Kreis},
+  title     = {Differentially Private Diffusion Models},
+  journal   = {Trans. Mach. Learn. Res.},
+  month     = aug,
+  year      = {2023}
+}
+@inproceedings{mueller2025cdtd,
+  author    = {Markus Mueller and Kathrin Gruber and Dennis Fok},
+  title     = {Continuous Diffusion for Mixed-Type Tabular Data},
+  booktitle = {Proc. 13th Int. Conf. Learn. Represent. (ICLR)},
+  year      = {2025}
+}
+@misc{truda2023tablediffusion,
+  author    = {Gianluca Truda},
+  title     = {Generating Tabular Datasets Under Differential Privacy},
+  year      = {2023},
+  note      = {arXiv:2308.14784}
+}
+@misc{zhu2025dptldm,
+  author    = {Chaoyi Zhu and Jiayi Tang and Juan F. P{\'e}rez and Marten van Dijk and Lydia Y. Chen},
+  title     = {{DP-TLDM}: Differentially Private Tabular Latent Diffusion Model},
+  year      = {2024},
+  note      = {arXiv:2403.07842}
+}
+
+% ---------------------------------------------------------------- differential privacy
+@inproceedings{abadi2016dpsgd,
+  author    = {Mart{\'\i}n Abadi and Andy Chu and Ian Goodfellow and H. Brendan McMahan and Ilya Mironov and Kunal Talwar and Li Zhang},
+  title     = {Deep Learning with Differential Privacy},
+  booktitle = {Proc. ACM SIGSAC Conf. Comput. Commun. Secur. (CCS)},
+  pages     = {308--318},
+  year      = {2016},
+  doi       = {10.1145/2976749.2978318}
+}
+@article{dwork2014algorithmic,
+  author    = {Cynthia Dwork and Aaron Roth},
+  title     = {The Algorithmic Foundations of Differential Privacy},
+  journal   = {Found. Trends Theor. Comput. Sci.},
+  volume    = {9},
+  number    = {3--4},
+  pages     = {211--487},
+  year      = {2014},
+  doi       = {10.1561/0400000042}
+}
+@inproceedings{mironov2017renyi,
+  author    = {Ilya Mironov},
+  title     = {{R}{\'e}nyi Differential Privacy},
+  booktitle = {Proc. IEEE 30th Comput. Secur. Found. Symp. (CSF)},
+  pages     = {263--275},
+  year      = {2017},
+  doi       = {10.1109/CSF.2017.11}
+}
+@misc{yousefpour2021opacus,
+  author       = {Ashkan Yousefpour and Igor Shilov and Alexandre Sablayrolles and Davide Testuggine and Karthik Prasad and Mani Malek and John Nguyen and Sayan Ghosh and Akash Bharadwaj and Jessica Zhao and Graham Cormode and Ilya Mironov},
+  title        = {Opacus: User-Friendly Differential Privacy Library in {PyTorch}},
+  howpublished = {Privacy in Machine Learning (PriML) Workshop, NeurIPS},
+  year         = {2021},
+  note         = {arXiv:2109.12298}
+}
+
+% ---------------------------------------------------------------- tabular / EHR generators
+@inproceedings{xu2019ctgan,
+  author    = {Lei Xu and Maria Skoularidou and Alfredo Cuesta-Infante and Kalyan Veeramachaneni},
+  title     = {Modeling Tabular Data Using Conditional {GAN}},
+  booktitle = {Proc. Adv. Neural Inf. Process. Syst. (NeurIPS)},
+  volume    = {32},
+  year      = {2019}
+}
+@misc{xie2018dpgan,
+  author    = {Liyang Xie and Kaixiang Lin and Shu Wang and Fei Wang and Jiayu Zhou},
+  title     = {Differentially Private Generative Adversarial Network},
+  year      = {2018},
+  note      = {arXiv:1802.06739}
+}
+@inproceedings{choi2017medgan,
+  author    = {Edward Choi and Siddharth Biswal and Bradley Malin and Jon Duke and Walter F. Stewart and Jimeng Sun},
+  title     = {Generating Multi-Label Discrete Patient Records Using Generative Adversarial Networks},
+  booktitle = {Proc. 2nd Mach. Learn. Healthcare Conf. (MLHC)},
+  series    = {Proc. Mach. Learn. Res.},
+  volume    = {68},
+  pages     = {286--305},
+  year      = {2017}
+}
+@article{park2018tablegan,
+  author    = {Noseong Park and Mahmoud Mohammadi and Kshitij Gorde and Sushil Jajodia and Hongkyu Park and Youngmin Kim},
+  title     = {Data Synthesis Based on Generative Adversarial Networks},
+  journal   = {Proc. VLDB Endow.},
+  volume    = {11},
+  number    = {10},
+  pages     = {1071--1083},
+  year      = {2018},
+  doi       = {10.14778/3231751.3231757}
+}
+@inproceedings{zhao2021ctabgan,
+  author    = {Zilong Zhao and Aditya Kunar and Robert Birke and Lydia Y. Chen},
+  title     = {{CTAB-GAN}: Effective Table Data Synthesizing},
+  booktitle = {Proc. 13th Asian Conf. Mach. Learn. (ACML)},
+  series    = {Proc. Mach. Learn. Res.},
+  volume    = {157},
+  pages     = {97--112},
+  year      = {2021}
+}
+@inproceedings{borisov2023great,
+  author    = {Vadim Borisov and Kathrin Se{\ss}ler and Tobias Leemann and Martin Pawelczyk and Gjergji Kasneci},
+  title     = {Language Models Are Realistic Tabular Data Generators},
+  booktitle = {Proc. 11th Int. Conf. Learn. Represent. (ICLR)},
+  year      = {2023}
+}
+@inproceedings{qian2023synthcity,
+  author    = {Zhaozhi Qian and Rob Davis and Mihaela van der Schaar},
+  title     = {Synthcity: A Benchmark Framework for Diverse Use Cases of Tabular Synthetic Data},
+  booktitle = {Proc. Adv. Neural Inf. Process. Syst. (NeurIPS) Datasets Benchmarks Track},
+  volume    = {36},
+  pages     = {3173--3188},
+  year      = {2023}
+}
+
+% ---------------------------------------------------------------- embeddings, learning tools
+@inproceedings{xiao2024cpack,
+  author    = {Shitao Xiao and Zheng Liu and Peitian Zhang and Niklas Muennighoff and Defu Lian and Jian-Yun Nie},
+  title     = {{C-Pack}: Packed Resources for General {C}hinese Embeddings},
+  booktitle = {Proc. 47th Int. ACM SIGIR Conf. Res. Develop. Inf. Retrieval (SIGIR)},
+  pages     = {641--649},
+  year      = {2024},
+  doi       = {10.1145/3626772.3657878}
+}
+@inproceedings{chen2016xgboost,
+  author    = {Tianqi Chen and Carlos Guestrin},
+  title     = {{XGBoost}: A Scalable Tree Boosting System},
+  booktitle = {Proc. 22nd ACM SIGKDD Int. Conf. Knowl. Discovery Data Mining (KDD)},
+  pages     = {785--794},
+  year      = {2016},
+  doi       = {10.1145/2939672.2939785}
+}
+@article{pedregosa2011sklearn,
+  author    = {Fabian Pedregosa and Ga{\"e}l Varoquaux and Alexandre Gramfort and Vincent Michel and Bertrand Thirion and Olivier Grisel and Mathieu Blondel and Peter Prettenhofer and Ron Weiss and Vincent Dubourg and Jake Vanderplas and Alexandre Passos and David Cournapeau and Matthieu Brucher and Matthieu Perrot and {\'E}douard Duchesnay},
+  title     = {Scikit-learn: Machine Learning in {P}ython},
+  journal   = {J. Mach. Learn. Res.},
+  volume    = {12},
+  pages     = {2825--2830},
+  year      = {2011}
+}
+@inproceedings{kingma2015adam,
+  author    = {Diederik P. Kingma and Jimmy Ba},
+  title     = {Adam: A Method for Stochastic Optimization},
+  booktitle = {Proc. 3rd Int. Conf. Learn. Represent. (ICLR)},
+  year      = {2015}
+}
+@inproceedings{loshchilov2019adamw,
+  author    = {Ilya Loshchilov and Frank Hutter},
+  title     = {Decoupled Weight Decay Regularization},
+  booktitle = {Proc. 7th Int. Conf. Learn. Represent. (ICLR)},
+  year      = {2019}
+}
+
+% ---------------------------------------------------------------- evaluation and privacy attacks
+@misc{esteban2017rcgan,
+  author    = {Crist{\'o}bal Esteban and Stephanie L. Hyland and Gunnar R{\"a}tsch},
+  title     = {Real-Valued (Medical) Time Series Generation with Recurrent Conditional {GAN}s},
+  year      = {2017},
+  note      = {arXiv:1706.02633}
+}
+@inproceedings{shokri2017mia,
+  author    = {Reza Shokri and Marco Stronati and Congzheng Song and Vitaly Shmatikov},
+  title     = {Membership Inference Attacks Against Machine Learning Models},
+  booktitle = {Proc. IEEE Symp. Secur. Privacy (SP)},
+  pages     = {3--18},
+  year      = {2017},
+  doi       = {10.1109/SP.2017.41}
+}
+@inproceedings{chen2020ganleaks,
+  author    = {Dingfan Chen and Ning Yu and Yang Zhang and Mario Fritz},
+  title     = {{GAN-Leaks}: A Taxonomy of Membership Inference Attacks Against Generative Models},
+  booktitle = {Proc. ACM SIGSAC Conf. Comput. Commun. Secur. (CCS)},
+  pages     = {343--362},
+  year      = {2020},
+  doi       = {10.1145/3372297.3417238}
+}
+@article{hilprecht2019monte,
+  author    = {Benjamin Hilprecht and Martin H{\"a}rterich and Daniel Bernau},
+  title     = {Monte {C}arlo and Reconstruction Membership Inference Attacks Against Generative Models},
+  journal   = {Proc. Privacy Enhancing Technol.},
+  volume    = {2019},
+  number    = {4},
+  pages     = {232--249},
+  year      = {2019},
+  doi       = {10.2478/popets-2019-0067}
+}
+@article{gower1971general,
+  author    = {J. C. Gower},
+  title     = {A General Coefficient of Similarity and Some of Its Properties},
+  journal   = {Biometrics},
+  volume    = {27},
+  number    = {4},
+  pages     = {857--871},
+  year      = {1971},
+  doi       = {10.2307/2528823}
+}
+
+% ---------------------------------------------------------------- data
+@article{strack2014impact,
+  author    = {Beata Strack and Jonathan P. DeShazo and Chris Gennings and Juan L. Olmo and Sebastian Ventura and Krzysztof J. Cios and John N. Clore},
+  title     = {Impact of {HbA1c} Measurement on Hospital Readmission Rates: Analysis of 70,000 Clinical Database Patient Records},
+  journal   = {BioMed Res. Int.},
+  volume    = {2014},
+  pages     = {1--11},
+  year      = {2014},
+  doi       = {10.1155/2014/781670}
+}
+@misc{uci2014diabetes,
+  author       = {John Clore and Krzysztof Cios and Jon DeShazo and Beata Strack},
+  title        = {Diabetes 130-{US} Hospitals for Years 1999--2008},
+  howpublished = {UCI Machine Learning Repository [Dataset]},
+  year         = {2014},
+  doi          = {10.24432/C5230J}
+}

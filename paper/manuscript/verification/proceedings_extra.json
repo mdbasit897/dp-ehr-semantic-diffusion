@@ -1,0 +1,68 @@
+{
+ "loshchilov2019adamw": {
+  "arxiv_comments": "Published as a conference paper at ICLR 2019",
+  "jref": null
+ },
+ "borisov2023great": {
+  "arxiv_comments": null,
+  "jref": null
+ },
+ "dockhorn2023dpdm": {
+  "arxiv_comments": "Accepted at TMLR (this https URL)",
+  "jref": null
+ },
+ "qian2023synthcity": {
+  "arxiv_comments": null,
+  "jref": null
+ },
+ "yousefpour2021opacus": {
+  "arxiv_comments": "Privacy in Machine Learning (PriML) workshop, NeurIPS 2021",
+  "jref": null
+ },
+ "xie2018dpgan": {
+  "arxiv_comments": null,
+  "jref": null
+ },
+ "esteban2017rcgan": {
+  "arxiv_comments": "13 pages, 4 figures, 3 tables (update with differential privacy)",
+  "jref": null
+ },
+ "gower_openalex": {
+  "volume": "27",
+  "issue": "4",
+  "first_page": "857",
+  "last_page": "857"
+ },
+ "synthcity_neurips": {
+  "citation_title": [
+   "Synthcity: a benchmark framework for diverse use cases of tabular synthetic data"
+  ],
+  "citation_author": [
+   "Qian, Zhaozhi",
+   "Davis, Rob",
+   "van der Schaar, Mihaela"
+  ],
+  "citation_journal_title": [
+   "Advances in Neural Information Processing Systems"
+  ],
+  "citation_volume": [
+   "36"
+  ],
+  "citation_doi": [
+   "10.52202/075280-0140"
+  ],
+  "citation_firstpage": [
+   "3173"
+  ],
+  "citation_lastpage": [
+   "3188"
+  ],
+  "citation_pdf_url": [
+   "https://proceedings.neurips.cc/paper_files/paper/2023/file/09723c9f291f6056fd1885081859c186-Paper-Datasets_and_Benchmarks.pdf"
+  ],
+  "citation_publication_date": [
+   "2023-12-15"
+  ]
+ },
+ "synthcity_neurips_url": "https://papers.nips.cc/paper_files/paper/2023/hash/09723c9f291f6056fd1885081859c186-Abstract-Datasets_and_Benchmarks.html"
+}

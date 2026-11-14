@@ -1,0 +1,261 @@
+[
+ {
+  "key": "ho2020ddpm",
+  "claim": "DDPMs; training predicts the added noise eps (simplified objective)",
+  "pattern": "predict\\s*\\S*\\s*from|\u03b5-prediction|predicting\\s+\\S*\\s*noise|simplified objective|L\\s*simple",
+  "hits": 6,
+  "evidence": "terization \u00b5\u03b8(xt,t ) = \u02dc\u00b5t ( xt, 1\u221a\u00af\u03b1t (xt\u2212 \u221a 1\u2212 \u00af\u03b1t\u03f5\u03b8(xt)) ) = 1\u221a\u03b1t ( xt\u2212 \u03b2t\u221a1\u2212 \u00af\u03b1t \u03f5\u03b8(xt,t ) ) (11) where \u03f5\u03b8 is a function approximator intended to predict \u03f5 from xt. To sample xt\u22121\u223cp\u03b8(xt\u22121|xt) is to compute xt\u22121 = 1\u221a\u03b1t ( xt\u2212 \u03b2t\u221a1\u2212\u00af\u03b1t \u03f5\u03b8(xt,t ) ) +\u03c3tz, where z\u223cN (0, I). The complete sampling procedure, Algorith"
+ },
+ {
+  "key": "hoogeboom2021argmax",
+  "claim": "multinomial diffusion for categorical data",
+  "pattern": "[Mm]ultinomial [Dd]iffusion",
+  "hits": 19,
+  "evidence": "Argmax Flows and Multinomial Diffusion: Learning Categorical Distributions Emiel Hoogeboom1\u2217, Didrik Nielsen 2\u2217, Priyank Jaini 1, Patrick Forr\u00e9 3, Max Welling 1 UvA-Bosch Delta Lab, Univer"
+ },
+ {
+  "key": "kotelnikov2023tabddpm",
+  "claim": "TabDDPM: Gaussian diffusion for numerical, multinomial diffusion for categorical features",
+  "pattern": "multinomial diffusion",
+  "hits": 6,
+  "evidence": "DDPM In this section, we describe the design of TabDDPM as well as its main hyperparameters, which affect the model\u2019s effectiveness. TabDDPM uses the multinomial diffusion to model the categorical and binary features, and the Gaussian diffusion to model the numerical ones. In more detail, for a tabu- lar data sample x ="
+ },
+ {
+  "key": "kotelnikov2023tabddpm",
+  "claim": "TabDDPM uses an MLP denoiser",
+  "pattern": "MLP",
+  "hits": 37,
+  "evidence": "cation problems; t, y and \u2113 denote a diffusion timestep, a class label, and logits, respectively. 0.8 -3.0 1.2 Quantile Transformer One-hot Encoder A MLP Softmax From the equations above, the posterior q(xt\u22121|xt, x0) can be derived: q (xt\u22121|xt, x0) = Cat xt\u22121; \u03c0/ KX k=1 \u03c0k ! , where \u03c0 = [\u03b1txt + (1 \u2212 \u03b1t"
+ },
+ {
+  "key": "kotelnikov2023tabddpm",
+  "claim": "TabDDPM preprocesses numerical features with a quantile transformer",
+  "pattern": "[Qq]uantile[Tt]ransformer|quantile transform",
+  "hits": 1,
+  "evidence": " {0, 1}Ki) and normalized numerical features. There- fore, the input x0 has a dimensionality of (Nnum + P Ki). For preprocessing, we use the gaussian quantile transforma- tion from the scikit-learn library (Pedregosa et al., 2011). Each categorical feature is handled by a separate forward diffusion process, i.e., the"
+ },
+ {
+  "key": "kotelnikov2023tabddpm",
+  "claim": "TabDDPM outperforms GAN/VAE alternatives",
+  "pattern": "TabDDPM\\s+(significantly\\s+)?outperforms",
+  "hits": 4,
+  "evidence": "oblems that can be applied to any tabular task and work with mixed data types, including numeri- cal and categorical features. 2. We demonstrate that TabDDPM outperforms the alter- native approaches designed for tabular data, including GAN-based and V AE-based methods, and illustrate the sources of this advantage on s"
+ },
+ {
+  "key": "nichol2021improved",
+  "claim": "cosine noise schedule",
+  "pattern": "cosine (noise )?schedule",
+  "hits": 10,
+  "evidence": "s respectively at linearly spaced values oft from 0 toT . The latents in the last quarter of the linear schedule are almost purely noise, whereas the cosine schedule adds noise more slowly 0.0 0.1 0.2 0.3 0.4 0.5 fraction of reverse diffusion process skipped 20 30 40 50 60FID cosine schedule linear schedule Figure"
+ },
+ {
+  "key": "abadi2016dpsgd",
+  "claim": "DP-SGD: per-example gradient clipping and Gaussian noise",
+  "pattern": "clip",
+  "hits": 22,
+  "evidence": "rameters\u03b8 by minimizing the empirical loss function L(\u03b8). At each step of the SGD, we compute the gradient \u2207\u03b8L(\u03b8,xi) for a random subset of examples, clip the\ud835\udcc12 norm of each gradient, compute the average, add noise in order to protect privacy, and take a step in the opposite direction of this average no"
+ },
+ {
+  "key": "abadi2016dpsgd",
+  "claim": "DP-SGD adds Gaussian noise",
+  "pattern": "Gaussian noise",
+  "hits": 3,
+  "evidence": " and d\u2032 are adjacent inputs. (The restriction to a real-valued function is intended to simplify this review, but is not essential.) For instance, the Gaussian noise mechanism is de\ufb01ned by M(d) \u2206 =f(d) +N (0,S 2 f\u00b7\u03c32), whereN (0,S 2 f\u00b7\u03c32) is the normal (Gaussian) distribution with mean 0 and standard deviation Sf\u03c3"
+ },
+ {
+  "key": "dwork2014algorithmic",
+  "claim": "post-processing: DP is preserved under arbitrary post-processing",
+  "pattern": "[Pp]ost-[Pp]rocessing",
+  "hits": 8,
+  "evidence": "ill be bounded by\u03b5with probability at least1\u2212\u03b4. As always, the probability space is over the coins of the mechanismM. Di\ufb00erential privacy is immune topost-processing: A data analyst, without additional knowledge about the private database, cannot com- pute a function of the output of a private algorithmM and make "
+ },
+ {
+  "key": "mironov2017renyi",
+  "claim": "Renyi differential privacy (composition accounting)",
+  "pattern": "R\\s*[\u00e9e\u00b4]+\\s*nyi\\s+[Dd]ifferential\\s+[Pp]rivacy",
+  "hits": 4,
+  "evidence": "arXiv:1702.07476v3 [cs.CR] 25 Aug 2017 R\u00b4enyi Differential Privacy Ilya Mironov Google Brain Abstract\u2014We propose a natural relaxation of differential privacy based on the R \u00b4enyi divergence. Closely related notions h"
+ },
+ {
+  "key": "yousefpour2021opacus",
+  "claim": "Opacus: DP training library for PyTorch, per-sample gradients",
+  "pattern": "per-sample gradient",
+  "hits": 29,
+  "evidence": "M, GRU (and generic RNN), and embedding, right out of the box and provides the means for supporting other user-de\ufb01ned layers. Opacus computes batched per-sample gradients, providing higher ef\ufb01ciency compared to the traditional \u201cmicro batch\u201d approach. In this paper we present Opacus, detail the principles that drove it"
+ },
+ {
+  "key": "xu2019ctgan",
+  "claim": "CTGAN proposed",
+  "pattern": "CTGAN",
+  "hits": 27,
+  "evidence": "imes imbalanced making the modeling dif\ufb01cult. Existing statistical and deep neural network models fail to properly model this type of data. We design CTGAN, which uses a conditional generator to address these challenges. To aid in a fair and thorough comparison, we design a benchmark with 7 simulated and"
+ },
+ {
+  "key": "xu2019ctgan",
+  "claim": "TVAE proposed in same paper",
+  "pattern": "TVAE",
+  "hits": 15,
+  "evidence": "7.5% of our datasets. To further challenge CTGAN, we adapt a variational autoencoder (V AE) [15] for mixed-type tabular data generation. We call this TVAE. V AEs directly use data to build the generator; even with this advantage, we show that our proposed CTGAN achieves competitive performance across ma"
+ },
+ {
+  "key": "xie2018dpgan",
+  "claim": "DPGAN adds noise to gradients during training",
+  "pattern": "noise to (the )?gradients",
+  "hits": 1,
+  "evidence": "e, in this paper we propose a differentially private GAN (DPGAN) model, in which we achieve differential privacy in GANs by adding carefully designed noise to gradients during the learning procedure. We provide rig- orous proof for the privacy guarantee, as well as comprehensive empirical evidence to support our anal"
+ },
+ {
+  "key": "qian2023synthcity",
+  "claim": "synthcity: open-source library for benchmarking synthetic data generators",
+  "pattern": "open-source",
+  "hits": 2,
+  "evidence": "ses practical challenges9 in comparing and selecting synthetic data generators in different problem settings.10 To this end, we develop Synthcity, an open-source Python library that allows11 researchers and practitioners to perform one-click benchmarking of synthetic data12 generators across data modalities an"
+ },
+ {
+  "key": "qian2023synthcity",
+  "claim": "synthcity includes DP-GAN / DPGAN",
+  "pattern": "DP-?GAN",
+  "hits": 3,
+  "evidence": "fusion models (DDPM) [Kingma190 et al., 2021]. In the GAN family, Synthcity currently supports GOGGLE [Liu et al., 2023], CTGAN191 Xu et al. [2019b], DPGAN [Xie et al., 2018], PATEGAN [Jordon et al., 2019], ADSGAN [Yoon et al.,192 2020], DECAF [van Breugel et al., 2021] for static data, Survival GAN [Nor"
+ },
+ {
+  "key": "xiao2024cpack",
+  "claim": "C-Pack releases BGE embedding models incl. English",
+  "pattern": "BGE",
+  "hits": 53,
+  "evidence": "ntegration of high-quality labeled cor- pora. 2) C-MTEB is a comprehensive benchmark for Chinese text embeddings covering 6 tasks and 35 datasets. 3) BGE is a family of embedding models covering multiple sizes. Our models outperform all prior Chinese text embeddings on C-MTEB by more than +10% upon the"
+ },
+ {
+  "key": "xiao2024cpack",
+  "claim": "English models released",
+  "pattern": "English",
+  "hits": 13,
+  "evidence": " and optimize the entire suite of training methods for BGE. Along with our resources on general Chinese embedding, we release our data and models for English text embeddings. The English models also achieve state- of-the-art performance on the MTEB benchmark; meanwhile, our released English data is 2 times"
+ },
+ {
+  "key": "strack2014impact",
+  "claim": "Diabetes 130-US source: 130 US hospitals, 1999-2008",
+  "pattern": "130 (US )?hospitals|1999[\u2013-]2008",
+  "hits": 3,
+  "evidence": "ty of patient encounters within the same health system (EHR system) is preserved. The Health Facts data we used was an extract representing 10 years (1999\u20132008) of clinical care at 130 hospitals and integrated delivery networks throughout the United States: Midwest (18 hospitals), Northeast (58), South (28),"
+ },
+ {
+  "key": "chen2016xgboost",
+  "claim": "XGBoost scalable tree boosting",
+  "pattern": "tree boosting",
+  "hits": 21,
+  "evidence": "washington.edu ABSTRACT Tree boosting is a highly e\ufb00ective and widely used machine learning method. In this paper, we describe a scalable end- to-end tree boosting system called XGBoost, which is used widely by data scientists to achieve state-of-the-art results on many machine learning challenges. We propose a "
+ },
+ {
+  "key": "shokri2017mia",
+  "claim": "membership inference: decide whether a record was in the training set",
+  "pattern": "membership inference",
+  "hits": 46,
+  "evidence": "tatively investigate how machine learning models leak information about the individual data records on which they were trained. We focus on the basic membership inference attack: given a data record and black-box access to a model, determine if the record was in the model\u2019s training dataset. To perform membership infer"
+ },
+ {
+  "key": "chen2020ganleaks",
+  "claim": "distance-based MIA against generative models: closest generated sample",
+  "pattern": "closest|nearest",
+  "hits": 4,
+  "evidence": "has neither access nor control over latent code input. We then approximate the probability in Equation 4 using the largest term which is given by the nearest neighbor to\ud835\udc65 among{G\ud835\udc63(\u00b7)\ud835\udc56}\ud835\udc58 \ud835\udc56=1. Formally, R(\ud835\udc65|G\ud835\udc63) = argmin \u02c6\ud835\udc65\u2208{G\ud835\udc63(\u00b7)\ud835\udc56}\ud835\udc58 \ud835\udc56=1 \ud835\udc3f(\ud835\udc65, \u02c6\ud835\udc65) (5) See Figure 2(b) for a diagram. This approximation bound the"
+ },
+ {
+  "key": "hilprecht2019monte",
+  "claim": "Monte Carlo MIA against generative models using generated samples near a record",
+  "pattern": "Monte Carlo",
+  "hits": 45,
+  "evidence": "Proceedings on Privacy Enhancing Technologies ; 2019 (4):232\u2013249 Benjamin Hilprecht*, Martin H\u00e4rterich, and Daniel Bernau Monte Carlo and Reconstruction Membership Inference Attacks against Generative Models Abstract: We present two information leakage attacks thatoutperformprevious"
+ },
+ {
+  "key": "zhao2021ctabgan",
+  "claim": "DCR used as privacy metric",
+  "pattern": "[Dd]istance to [Cc]losest [Rr]ecord|DCR",
+  "hits": 8,
+  "evidence": ") as they are intuitive and easy to understand by data science practitioners. Speci\ufb01cally, we use the following metrics to evaluate the privacy risk. Distance to Closest Record (DCR) . The DCR is used to measure the Euclidean distance between any synthetic record and its closest corresponding real neighbour. Ideally, the hig"
+ },
+ {
+  "key": "park2018tablegan",
+  "claim": "DCR used as privacy metric (table-GAN)",
+  "pattern": "[Dd]istance to (the )?[Cc]losest [Rr]ecord|DCR",
+  "hits": 7,
+  "evidence": "ivalence classes and one-to- one correspondence between real records and modi\ufb01ed records. Our table-GAN cannot be evaluated for them. Instead, we use distance to the closest record (DCR) which means the Euclidean distance between a record r of an anonymized, perturbed, or synthesized table and the closest record to r in the orig"
+ },
+ {
+  "key": "esteban2017rcgan",
+  "claim": "Train on Synthetic, Test on Real (TSTR)",
+  "pattern": "Train on Synthetic,? Test on Real|TSTR",
+  "hits": 29,
+  "evidence": "e than either generator or discriminator loss, and correlates well with quality as assessed by visualising. 3.1.2 T RAIN ON SYNTHETIC , TEST ON REAL (TSTR) We propose a novel method for evaluating the output of a GAN when a supervised task can be de\ufb01ned on the domain of the training data. We call it \u201cTr"
+ },
+ {
+  "key": "choi2017medgan",
+  "claim": "medGAN: synthetic EHR with high-dimensional discrete variables (binary/count)",
+  "pattern": "high-dimensional discrete",
+  "hits": 2,
+  "evidence": "al Generative Adversarial Network (medGAN), to generate realistic synthetic patient records. Based on input real patient records, medGAN can generate high-dimensional discrete variables (e.g., binary and count features) via a combination of an autoencoder and generative adver- sarial networks. We also propose minibatch aver"
+ },
+ {
+  "key": "borisov2023great",
+  "claim": "GReaT: LLM generates tabular data via textual encoding",
+  "pattern": "textual|text",
+  "hits": 55,
+  "evidence": "ered values (Borisov et al., 2021). Therefore, the problem of lossy preprocessing may strongly in\ufb02uence the quality of generated data as a result. Context knowledge for coherent semantics. Almost all common synthetic data generation meth- ods transform tabular data into a fully numerical representation."
+ },
+ {
+  "key": "dockhorn2023dpdm",
+  "claim": "DP diffusion models trained with DP-SGD",
+  "pattern": "DP-SGD",
+  "hits": 75,
+  "evidence": "s (DMs) and introduce Differentially Private Diffusion Models(DPDMs), which enforce privacy using differentially private stochastic gradient descent (DP-SGD). We investigate the DM parameterization and the sampling algorithm, which turn out to be crucial ingredients in DPDMs, and propose noise multiplicit"
+ },
+ {
+  "key": "mueller2025cdtd",
+  "claim": "CDTD pushes categorical diffusion into continuous embedding space",
+  "pattern": "pushes the diffusion process for categorical data into embedding space",
+  "hits": 1,
+  "evidence": "ntioned shortcomings. We combine score matching (Hyv\u00e4rinen, 2005) with score interpolation (Dieleman et al., 2022) to derive a score-based model that pushes the diffusion process for categorical data into embedding space, and thus enables a Gaussian diffusion process for both continuous and categorical features. This way, the different noise processes become directly "
+ },
+ {
+  "key": "mueller2025cdtd",
+  "claim": "CDTD decodes categorical embeddings with a softmax classifier trained by cross-entropy",
+  "pattern": "classifier that predicts the .{1,10} class probabilities and is trained to minimize the cross-entropy",
+  "hits": 1,
+  "evidence": " x\u03020 = EP(x(j) |x(j) ,t) [x0 ]. Since t 0 (j) (j) (j) (j) (j) (j) (j) P(x0 = excat |xt , t) = P(xcat = c|xt , t), we can estimate P(x0 |xt , t) via a classifier that predicts the Cj class probabilities and is trained to minimize the cross-entropy (CE). This (j) procedure effectively interpolates between the Cj ground-truth embeddings x0 and is therefore known as score interpolation (Dieleman e"
+ },
+ {
+  "key": "truda2023tablediffusion",
+  "claim": "TableDiffusion: differentially private diffusion model for tabular data trained with DP-SGD",
+  "pattern": "TableDiffusion.{1,150}differentially-?private stochastic gradient descent \\(DP-SGD\\)",
+  "hits": 1,
+  "evidence": "future work can build on our findings. Page 27 Chapter 5 Novel diffusion models for tabular data We propose a differentially-private diffusion model, TableDiffusion, specifically designed for tabular data, which we believe to be the first of its kind1 . The training process operates under differentiallyprivate stochastic gradient descent (DP-SGD), providing provable privacy guarantees, whilst allowing arbitrary quantities of data to be synthesised from the same distribution as the training dat"
+ },
+ {
+  "key": "zhu2025dptldm",
+  "claim": "DP-TLDM: autoencoder trained with DP-SGD plus latent diffusion model for tabular synthesis",
+  "pattern": "autoencoder network to encode the tabular data and a latent diffusion model.{1,150}DP-SGD to train the auto-?encoder",
+  "hits": 1,
+  "evidence": "ity and low privacy risk of synthetic data tables, we propose DP-TLDM, Differentially Private Tabular Latent Diffusion Model, which is composed of an autoencoder network to encode the tabular data and a latent diffusion model to synthesize the latent tables. Following the emerging f -DP framework, we apply DP-SGD to train the auto-encoder in combination with batch clipping and use the separation value as the privacy metric to better capture the privacy gain from DP algorithms. Our empi"
+ },
+ {
+  "key": "pedregosa2011sklearn",
+  "claim": "scikit-learn",
+  "pattern": "Scikit-learn",
+  "hits": 7,
+  "evidence": "Journal of Machine Learning Research 12 (2011) 2825-2830 Su bmitted 3/11; Revised 8/11; Published 10/11 Scikit-learn: Machine Learning in Python Fabian Pedregosa FABIAN .PEDREGOSA @INRIA .FR Ga\u00a8el Varoquaux GAEL .VAROQUAUX @NORMALESUP .ORG Alexandre Gramfort ALEXAND"
+ },
+ {
+  "key": "loshchilov2019adamw",
+  "claim": "AdamW decoupled weight decay",
+  "pattern": "decoupl",
+  "hits": 38,
+  "evidence": " misleading due to the inequivalence we expose), we propose a simple modi\ufb01cation to recover the original formulation of weight decay regularization bydecoupling the weight decay from the optimization steps taken w.r.t. the loss function. We provide empirical evidence that our pro- posed modi\ufb01cation (i) dec"
+ },
+ {
+  "key": "kingma2015adam",
+  "claim": "Adam optimiser",
+  "pattern": "Adam",
+  "hits": 64,
+  "evidence": "ederik P. Kingma* University of Amsterdam, OpenAI dpkingma@openai.com Jimmy Lei Ba\u2217 University of Toronto jimmy@psi.utoronto.ca ABSTRACT We introduce Adam, an algorithm for \ufb01rst-order gradient-based optimization of stochastic objective functions, based on adaptive estimates of lower-order mo- ments. The"
+ }
+]

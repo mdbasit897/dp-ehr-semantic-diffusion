@@ -1,0 +1,20 @@
+\begin{tabular}{llccccc}
+\toprule
+$\varepsilon$ & Model & KS/TVD $\downarrow$ & Corr. diff. $\downarrow$ & Code TVD $\downarrow$ & AUROC $\uparrow$ & MIA AUC  \\
+\midrule
+$\infty$ & CTGAN & 0.109 $\pm$ 0.014 & 0.024 $\pm$ 0.001 & 0.560 $\pm$ 0.012 & 0.584 $\pm$ 0.012 & \textbf{0.500 $\pm$ 0.002} \\
+ & TVAE & 0.103 $\pm$ 0.012 & 0.025 $\pm$ 0.001 & 0.547 $\pm$ 0.003 & 0.586 $\pm$ 0.005 & 0.501 $\pm$ 0.002 \\
+ & TabDDPM (one-hot) & \textbf{0.014 $\pm$ 0.000} & \textbf{0.012 $\pm$ 0.000} & \textbf{0.060 $\pm$ 0.004} & \textbf{0.612 $\pm$ 0.007} & 0.513 $\pm$ 0.003 \\
+ & Ours (semantic codes) & 0.032 $\pm$ 0.001 & 0.018 $\pm$ 0.000 & 0.118 $\pm$ 0.009 & 0.599 $\pm$ 0.009 & 0.504 $\pm$ 0.002 \\
+\midrule
+8 & DP-GAN & 0.877 $\pm$ 0.026 & 0.067 $\pm$ 0.017 & 0.708 $\pm$ 0.000 & \textbf{0.513 $\pm$ 0.031} & \textbf{0.500 $\pm$ 0.008} \\
+ & TabDDPM (one-hot) & \textbf{0.025 $\pm$ 0.001} & \textbf{0.038 $\pm$ 0.001} & \textbf{0.036 $\pm$ 0.000} & 0.510 $\pm$ 0.008 & 0.504 $\pm$ 0.003 \\
+ & Ours (semantic codes) & 0.114 $\pm$ 0.004 & 0.041 $\pm$ 0.002 & 0.632 $\pm$ 0.004 & 0.505 $\pm$ 0.019 & 0.503 $\pm$ 0.001 \\
+\midrule
+1 & DP-GAN & 0.892 $\pm$ 0.016 & 0.056 $\pm$ 0.005 & 0.708 $\pm$ 0.000 & 0.508 $\pm$ 0.021 & \textbf{0.501 $\pm$ 0.004} \\
+ & TabDDPM (one-hot) & \textbf{0.090 $\pm$ 0.003} & 0.043 $\pm$ 0.000 & \textbf{0.245 $\pm$ 0.007} & \textbf{0.530 $\pm$ 0.010} & 0.505 $\pm$ 0.002 \\
+ & Ours (semantic codes) & 0.156 $\pm$ 0.004 & \textbf{0.042 $\pm$ 0.000} & 0.665 $\pm$ 0.001 & 0.513 $\pm$ 0.011 & 0.504 $\pm$ 0.001 \\
+\midrule
+-- & Real data & 0.008 & 0.012 & 0.025 & 0.644 & -- \\
+\bottomrule
+\end{tabular}

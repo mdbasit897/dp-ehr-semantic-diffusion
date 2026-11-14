@@ -1,0 +1,17 @@
+{
+  "model": "BAAI/bge-small-en-v1.5",
+  "n_cms_codes": 14567,
+  "n_vocab": 1285,
+  "n_vocab_exact_description": 178,
+  "dims": {
+    "8": {
+      "explained_variance": 0.34535099988343393
+    },
+    "16": {
+      "explained_variance": 0.47312136231115004
+    },
+    "32": {
+      "explained_variance": 0.6161442080241073
+    }
+  }
+}

@@ -1,0 +1,61 @@
+  warnings.warn(
+  warnings.warn("Using a non-full backward hook when the forward contains multiple autograd Nodes "
+tcmalloc: large alloc 2131582976 bytes == 0x55a5f6e0a000 @  0x7fd203e77680 0x7fd203e98824 0x7fd203e98b8a 0x7fd1ccb8b3a4 0x7fd1ccb51253 0x7fd1ce4546a9 0x7fd1ce44e264 0x7fd1ce44e2b0 0x7fd1ce44e305 0x7fd1ce44e428 0x7fd1cf7e87eb 0x7fd1cf85f7a6 0x7fd1ce4fc173 0x7fd1ce4ff1fb 0x7fd1ce4fff44 0x7fd1cf890d1d 0x7fd1cf890db0 0x7fd1cf09349e 0x7fd1d0fb2337 0x7fd1d0fb2a93 0x7fd1cf0f298e 0x7fd1ce95337a 0x7fd1ce9583f9 0x7fd1cfb802bf 0x7fd1cf45f95c 0x7fd1e42f775c 0x55a5e7e8ad16 0x55a5e7e83b73 0x55a5e7e7fa6b 0x55a5e7e8b1ec 0x55a5e7e7d53c
+tcmalloc: large alloc 2131582976 bytes == 0x55a675ee0000 @  0x7fd203e77680 0x7fd203e98824 0x7fd203e98b8a 0x7fd1ccb8b3a4 0x7fd1ccb51253 0x7fd1ce4546a9 0x7fd1ce44e264 0x7fd1ce44e2b0 0x7fd1ce44e305 0x7fd1cebc33a0 0x7fd1cf7f0f51 0x7fd1cf7f0fab 0x7fd1cf41b027 0x7fd1cf7b71ff 0x7fd1cf460f20 0x7fd1cebbed6a 0x7fd1cf98d3a5 0x7fd1cf0cc882 0x7fd1cf7b51a5 0x7fd1cf1253ee 0x7fd1e4306136 0x55a5e7e8ad16 0x55a5e7e83b73 0x55a5e7e7fc62 0x55a5e7e8b1ec 0x55a5e7e7bc0f 0x55a5e7e98647 0x55a5e7e9911a 0x55a5e7f57dfd 0x55a5e7e83b73 0x55a5e7e7d53c
+tcmalloc: large alloc 2034237440 bytes == 0x55a6f53b6000 @  0x7fd203e77680 0x7fd203e98824 0x7fd203e98b8a 0x7fd1ccb8b3a4 0x7fd1ccb51253 0x7fd1ce4546a9 0x7fd1ce44e264 0x7fd1ce44e2b0 0x7fd1ce44e305 0x7fd1ce44e428 0x7fd1cf7e87eb 0x7fd1cf85f7a6 0x7fd1ce4fc173 0x7fd1ce4ff1fb 0x7fd1ce4fff44 0x7fd1cf890d1d 0x7fd1cf890db0 0x7fd1cf09349e 0x7fd1d0fb2337 0x7fd1d0fb2a93 0x7fd1cf0f298e 0x7fd1ce95337a 0x7fd1ce9583f9 0x7fd1cfb802bf 0x7fd1cf45f95c 0x7fd1e42f775c 0x55a5e7e8ad16 0x55a5e7e83b73 0x55a5e7e7fa6b 0x55a5e7e8b1ec 0x55a5e7e7d53c
+tcmalloc: large alloc 2034237440 bytes == 0x55a7726d4000 @  0x7fd203e77680 0x7fd203e98824 0x7fd203e98b8a 0x7fd1ccb8b3a4 0x7fd1ccb51253 0x7fd1ce4546a9 0x7fd1ce44e264 0x7fd1ce44e2b0 0x7fd1ce44e305 0x7fd1cebc33a0 0x7fd1cf7f0f51 0x7fd1cf7f0fab 0x7fd1cf41b027 0x7fd1cf7b71ff 0x7fd1cf460f20 0x7fd1cebbed6a 0x7fd1cf98d3a5 0x7fd1cf0cc882 0x7fd1cf7b51a5 0x7fd1cf1253ee 0x7fd1e4306136 0x55a5e7e8ad16 0x55a5e7e83b73 0x55a5e7e7fc62 0x55a5e7e8b1ec 0x55a5e7e7bc0f 0x55a5e7e98647 0x55a5e7e9911a 0x55a5e7f57dfd 0x55a5e7e83b73 0x55a5e7e7d53c
+tcmalloc: large alloc 2131582976 bytes == 0x55a675ee0000 @  0x7fd203e77680 0x7fd203e98824 0x7fd203e98b8a 0x7fd1ccb8b3a4 0x7fd1ccb51253 0x7fd1ce4546a9 0x7fd1ce44e264 0x7fd1ce44e2b0 0x7fd1ce44e305 0x7fd1ce44e428 0x7fd1cf7e87eb 0x7fd1cf85f7a6 0x7fd1ce4fc173 0x7fd1ce4ff1fb 0x7fd1ce4fff44 0x7fd1cf890d1d 0x7fd1cf890db0 0x7fd1cf09349e 0x7fd1d0fb2337 0x7fd1d0fb2a93 0x7fd1cf0f298e 0x7fd1ce95337a 0x7fd1ce9583f9 0x7fd1cfb802bf 0x7fd1cf45f95c 0x7fd1e42f775c 0x55a5e7e8ad16 0x55a5e7e83b73 0x55a5e7e7fa6b 0x55a5e7e8b1ec 0x55a5e7e7d53c
+tcmalloc: large alloc 2131582976 bytes == 0x55a5f6e0a000 @  0x7fd203e77680 0x7fd203e98824 0x7fd203e98b8a 0x7fd1ccb8b3a4 0x7fd1ccb51253 0x7fd1ce4546a9 0x7fd1ce44e264 0x7fd1ce44e2b0 0x7fd1ce44e305 0x7fd1cebc33a0 0x7fd1cf7f0f51 0x7fd1cf7f0fab 0x7fd1cf41b027 0x7fd1cf7b71ff 0x7fd1cf460f20 0x7fd1cebbed6a 0x7fd1cf98d3a5 0x7fd1cf0cc882 0x7fd1cf7b51a5 0x7fd1cf1253ee 0x7fd1e4306136 0x55a5e7e8ad16 0x55a5e7e83b73 0x55a5e7e7fc62 0x55a5e7e8b1ec 0x55a5e7e7bc0f 0x55a5e7e98647 0x55a5e7e9911a 0x55a5e7f57dfd 0x55a5e7e9926f 0x55a5e7e7d53c
+tcmalloc: large alloc 2179923968 bytes == 0x55a675ee0000 @  0x7fd203e77680 0x7fd203e98824 0x7fd203e98b8a 0x7fd1ccb8b3a4 0x7fd1ccb51253 0x7fd1ce4546a9 0x7fd1ce44e264 0x7fd1ce44e2b0 0x7fd1ce44e305 0x7fd1ce44e428 0x7fd1cf7e87eb 0x7fd1cf85f7a6 0x7fd1ce4fc173 0x7fd1ce4ff1fb 0x7fd1ce4fff44 0x7fd1cf890d1d 0x7fd1cf890db0 0x7fd1cf09349e 0x7fd1d0fb2337 0x7fd1d0fb2a93 0x7fd1cf0f298e 0x7fd1ce95337a 0x7fd1ce9583f9 0x7fd1cfb802bf 0x7fd1cf45f95c 0x7fd1e42f775c 0x55a5e7e8ad16 0x55a5e7e83b73 0x55a5e7e7fa6b 0x55a5e7e8b1ec 0x55a5e7e7d53c
+  warnings.warn(
+[tabddpm-onehot-eps1-s0] step=9  epoch=1  mloss=1.981  gloss=1.019  loss=3  eps=0.1318  sec=314.3
+[tabddpm-onehot-eps1-s0] step=18  epoch=2  mloss=1.906  gloss=0.9658  loss=2.872  eps=0.1773  sec=635.4
+[tabddpm-onehot-eps1-s0] step=27  epoch=3  mloss=1.405  gloss=0.9686  loss=2.374  eps=0.2195  sec=958.5
+[tabddpm-onehot-eps1-s0] step=36  epoch=4  mloss=1.242  gloss=0.9963  loss=2.239  eps=0.2557  sec=1267
+[tabddpm-onehot-eps1-s0] step=45  epoch=5  mloss=1.181  gloss=0.9879  loss=2.168  eps=0.2879  sec=1599
+[tabddpm-onehot-eps1-s0] step=54  epoch=6  mloss=1.2  gloss=1.015  loss=2.214  eps=0.3172  sec=1940
+[tabddpm-onehot-eps1-s0] step=63  epoch=7  mloss=1.17  gloss=0.9831  loss=2.153  eps=0.3444  sec=2259
+[tabddpm-onehot-eps1-s0] step=72  epoch=8  mloss=1.122  gloss=0.9803  loss=2.102  eps=0.3699  sec=2569
+[tabddpm-onehot-eps1-s0] step=81  epoch=9  mloss=1.028  gloss=0.9757  loss=2.004  eps=0.3939  sec=2898
+[tabddpm-onehot-eps1-s0] step=90  epoch=10  mloss=1.036  gloss=0.9869  loss=2.023  eps=0.4167  sec=3220
+[tabddpm-onehot-eps1-s0] step=99  epoch=11  mloss=1.082  gloss=0.9882  loss=2.07  eps=0.4386  sec=3512
+[tabddpm-onehot-eps1-s0] step=108  epoch=12  mloss=0.9687  gloss=0.9617  loss=1.93  eps=0.4596  sec=3812
+[tabddpm-onehot-eps1-s0] step=117  epoch=13  mloss=1.02  gloss=1.02  loss=2.04  eps=0.4797  sec=4142
+[tabddpm-onehot-eps1-s0] step=126  epoch=14  mloss=1.102  gloss=0.98  loss=2.082  eps=0.4992  sec=4506
+[tabddpm-onehot-eps1-s0] step=135  epoch=15  mloss=1.073  gloss=0.9809  loss=2.054  eps=0.518  sec=4886
+[tabddpm-onehot-eps1-s0] step=144  epoch=16  mloss=1.06  gloss=0.9868  loss=2.047  eps=0.5364  sec=5282
+[tabddpm-onehot-eps1-s0] step=153  epoch=17  mloss=0.9884  gloss=0.9599  loss=1.948  eps=0.5543  sec=5682
+[tabddpm-onehot-eps1-s0] step=162  epoch=18  mloss=1.022  gloss=0.925  loss=1.947  eps=0.5715  sec=6083
+[tabddpm-onehot-eps1-s0] step=171  epoch=19  mloss=1.023  gloss=0.9745  loss=1.997  eps=0.5884  sec=6508
+[tabddpm-onehot-eps1-s0] step=180  epoch=20  mloss=1.052  gloss=0.9244  loss=1.976  eps=0.6049  sec=6891
+[tabddpm-onehot-eps1-s0] step=189  epoch=21  mloss=1.044  gloss=0.946  loss=1.99  eps=0.621  sec=7290
+[tabddpm-onehot-eps1-s0] step=198  epoch=22  mloss=0.9671  gloss=0.9719  loss=1.939  eps=0.6368  sec=7748
+[tabddpm-onehot-eps1-s0] step=207  epoch=23  mloss=1.05  gloss=0.9063  loss=1.957  eps=0.6523  sec=8198
+[tabddpm-onehot-eps1-s0] step=216  epoch=24  mloss=1.06  gloss=0.9136  loss=1.973  eps=0.6674  sec=8673
+[tabddpm-onehot-eps1-s0] step=225  epoch=25  mloss=1.036  gloss=0.8904  loss=1.927  eps=0.6825  sec=9129
+[tabddpm-onehot-eps1-s0] step=234  epoch=26  mloss=0.9322  gloss=0.8891  loss=1.821  eps=0.6969  sec=9596
+[tabddpm-onehot-eps1-s0] step=243  epoch=27  mloss=0.957  gloss=0.9188  loss=1.876  eps=0.7113  sec=1.006e+04
+[tabddpm-onehot-eps1-s0] step=252  epoch=28  mloss=0.9777  gloss=0.8815  loss=1.859  eps=0.7257  sec=1.049e+04
+[tabddpm-onehot-eps1-s0] step=261  epoch=29  mloss=1.021  gloss=0.8654  loss=1.887  eps=0.7394  sec=1.079e+04
+[tabddpm-onehot-eps1-s0] step=270  epoch=30  mloss=1.053  gloss=0.827  loss=1.88  eps=0.753  sec=1.102e+04
+[tabddpm-onehot-eps1-s0] step=279  epoch=31  mloss=1.042  gloss=0.8486  loss=1.891  eps=0.7667  sec=1.127e+04
+[tabddpm-onehot-eps1-s0] step=288  epoch=32  mloss=1.016  gloss=0.8137  loss=1.829  eps=0.78  sec=1.153e+04
+[tabddpm-onehot-eps1-s0] step=297  epoch=33  mloss=1.018  gloss=0.8074  loss=1.825  eps=0.7929  sec=1.178e+04
+[tabddpm-onehot-eps1-s0] step=306  epoch=34  mloss=0.9779  gloss=0.8482  loss=1.826  eps=0.8059  sec=1.201e+04
+[tabddpm-onehot-eps1-s0] step=315  epoch=35  mloss=1.025  gloss=0.8143  loss=1.84  eps=0.8189  sec=1.225e+04
+[tabddpm-onehot-eps1-s0] step=324  epoch=36  mloss=0.9892  gloss=0.7978  loss=1.787  eps=0.8315  sec=1.246e+04
+[tabddpm-onehot-eps1-s0] step=333  epoch=37  mloss=1.026  gloss=0.7786  loss=1.804  eps=0.8437  sec=1.266e+04
+[tabddpm-onehot-eps1-s0] step=342  epoch=38  mloss=0.9849  gloss=0.7843  loss=1.769  eps=0.856  sec=1.286e+04
+[tabddpm-onehot-eps1-s0] step=351  epoch=39  mloss=1.006  gloss=0.7748  loss=1.78  eps=0.8683  sec=1.308e+04
+[tabddpm-onehot-eps1-s0] step=360  epoch=40  mloss=0.9687  gloss=0.7624  loss=1.731  eps=0.8806  sec=1.328e+04
+[tabddpm-onehot-eps1-s0] step=369  epoch=41  mloss=0.9824  gloss=0.7546  loss=1.737  eps=0.8923  sec=1.349e+04
+[tabddpm-onehot-eps1-s0] step=378  epoch=42  mloss=0.9524  gloss=0.7342  loss=1.687  eps=0.9039  sec=1.369e+04
+[tabddpm-onehot-eps1-s0] step=387  epoch=43  mloss=0.9838  gloss=0.7341  loss=1.718  eps=0.9155  sec=1.389e+04
+[tabddpm-onehot-eps1-s0] step=396  epoch=44  mloss=0.9355  gloss=0.7138  loss=1.649  eps=0.9271  sec=1.41e+04
+[tabddpm-onehot-eps1-s0] step=405  epoch=45  mloss=0.9373  gloss=0.7093  loss=1.647  eps=0.9386  sec=1.432e+04
+[tabddpm-onehot-eps1-s0] step=414  epoch=46  mloss=1.033  gloss=0.759  loss=1.792  eps=0.9502  sec=1.451e+04
+[tabddpm-onehot-eps1-s0] step=423  epoch=47  mloss=0.9446  gloss=0.7474  loss=1.692  eps=0.9612  sec=1.465e+04
+[tabddpm-onehot-eps1-s0] step=432  epoch=48  mloss=1.006  gloss=0.6966  loss=1.703  eps=0.9721  sec=1.48e+04
+[tabddpm-onehot-eps1-s0] step=441  epoch=49  mloss=0.9852  gloss=0.7146  loss=1.7  eps=0.9829  sec=1.493e+04
+[tabddpm-onehot-eps1-s0] step=450  epoch=50  mloss=0.9351  gloss=0.6851  loss=1.62  eps=0.9938  sec=1.507e+04
+[done] tabddpm-onehot-eps1-s0  ks_tvd_mean=0.0874  corr_diff=0.0429  code_tvd=0.2520  auroc=0.5373  dcr_median=0.1642  mia_auc=0.5066  epsilon_spent=0.9938  (298.0 min)

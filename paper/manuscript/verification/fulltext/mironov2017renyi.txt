@@ -1,0 +1,1311 @@
+arXiv:1702.07476v3  [cs.CR]  25 Aug 2017
+R´enyi Differential Privacy
+Ilya Mironov
+Google Brain
+Abstract—We propose a natural relaxation of differential
+privacy based on the R ´enyi divergence. Closely related notions
+have appeared in several recent papers that analyzed compos ition
+of differentially private mechanisms. We argue that the use ful
+analytical tool can be used as a privacy deﬁnition, compactl y and
+accurately representing guarantees on the tails of the priv acy loss.
+We demonstrate that the new deﬁnition shares many important
+properties with the standard deﬁnition of differential pri vacy,
+while additionally allowing tighter analysis of composite hetero-
+geneous mechanisms.
+I. I NTRODUCTION
+Differential privacy, introduced by Dwork et al. [1], has
+been embraced by multiple research communities as a com-
+monly accepted notion of privacy for algorithms on statisti cal
+databases. As applications of differential privacy begin t o
+emerge, practical concerns of tracking and communicating
+privacy guarantees are coming to the fore.
+Informally, differential privacy bounds a shift in the outp ut
+distribution of a randomized algorithm that can be induced
+by a small change in its input. The standard deﬁnition of ǫ-
+differential privacy puts a multiplicative upper bound on t he
+worst-case change in the distribution’s density.
+Several relaxations of differential privacy explored othe r
+measures of closeness between two distributions. The most
+common such relaxation, the (ǫ, δ) deﬁnition, has been a
+method of choice for expressing privacy guarantees of a
+variety of differentially private algorithms, especially those
+that rely on the Gaussian additive noise mechanism or whose
+analysis follows from composition theorems. The additive δ
+parameter allows suppressing the long tails of the mechanis m’s
+distribution where pure ǫ-differential privacy guarantees may
+not hold.
+Compared to the standard deﬁnition, (ǫ, δ)-differential pri-
+vacy offers asymptotically smaller cumulative loss under
+composition and allows greater ﬂexibility in the selection of
+privacy-preserving mechanisms.
+Despite its notable advantages and numerous applications,
+the deﬁnition of (ǫ, δ)-differential privacy is an imperfect ﬁt for
+its two most common use cases: the Gaussian mechanism and
+a composition rule. We brieﬂy sketch them here and elaborate
+on these points in the next section.
+The ﬁrst application of (ǫ, δ)-differential privacy was the
+analysis of the Gaussian noise mechanism [2]. In contrast
+with the Laplace mechanism, whose privacy guarantee is
+characterized tightly and accurately by ǫ-differential privacy,
+a single Gaussian mechanism satisﬁes a curve of (ǫ(δ), δ)-
+differential privacy deﬁnitions. Picking any one point on t his
+curve leaves out important information about the mechanism ’s
+actual behavior.
+The second common use of (ǫ, δ)-differential privacy is
+due to applications of advanced composition theorems. The
+central feature of ǫ-differential privacy is that it is closed
+under composition; moreover, the ǫ parameters of composed
+mechanisms simply add up, which motivates the concept of a
+privacy budget. By relaxing the guarantee to (ǫ, δ)-differential
+privacy, advanced composition allows tighter analyses for
+compositions of (pure) differentially private mechanisms . Iter-
+ating this process, however, quickly leads to a combinatori al
+explosion of parameters, as each application of an advanced
+composition theorem leads to a wide selection of possibilit ies
+for (ǫ(δ), δ)-differentially private guarantees.
+In part to address the shortcomings of (ǫ, δ)-differential
+privacy, several recent works, surveyed in the next section ,
+explored the use of higher-order moments as a way of bound-
+ing the tails of the privacy loss variable.
+Inspired by these theoretical results and their applicatio ns,
+we propose R´enyi differential privacy as a natural relaxation
+of differential privacy that is well-suited for expressing guar-
+antees of privacy-preserving algorithms and for compositi on
+of heterogeneous mechanisms. Compared to (ǫ, δ)-differential
+privacy, R´ enyi differential privacy is a strictly stronger privacy
+deﬁnition. It offers an operationally convenient and quan-
+titatively accurate way of tracking cumulative privacy los s
+throughout execution of a standalone differentially priva te
+mechanism and across many such mechanisms. Most sig-
+niﬁcantly, R´ enyi differential privacy allows combining t he
+intuitive and appealing concept of a privacy budget with
+application of advanced composition theorems.
+The paper presents a self-contained exposition of the new
+deﬁnition, unifying current literature and demonstrating its
+applications. The organization of the paper is as follows. S ec-
+tion II reviews the standard deﬁnition of differential priv acy,
+its (ǫ, δ) relaxation and its most common uses. Section III in-
+troduces the deﬁnition of R´ enyi differential privacy and proves
+its basic properties that parallel those of ǫ-differential privacy,
+summarizing the results in Table I. Section IV demonstrates a
+reduction from R´ enyi differential privacy to (ǫ, δ)-differential
+privacy, followed by a proof of an advanced composition
+theorem in Section V. Section VI applies R´ enyi differentia l
+privacy to analysis of several basic mechanisms: randomize d
+response for predicates, Laplace and Gaussian (see Table II for
+a brief summary). Section VII discusses assessment of risk d ue
+to application of a R´ enyi differentially private mechanism and
+use of R´ enyi differential privacy as a privacy loss trackin g
+tool. Section VIII concludes with open questions.
+II. D IFFERENTIAL PRIVACY AND ITS FLAVORS
+ǫ-D IFFERENTIAL PRIVACY [1]. We ﬁrst recall the standard
+deﬁnition of ǫ-differential privacy.
+Deﬁnition 1 (ǫ-DP). A randomized mechanism f : D ↦→
+R satisﬁes ǫ-differential privacy ( ǫ-DP) if for any adjacent
+D, D′ ∈ D and S ⊂ R
+Pr[f (D) ∈ S] ≤ eǫ Pr[f (D′) ∈ S].
+The above deﬁnition is contingent on the notion of adjacent
+inputs D and D′, which is domain-speciﬁc and is typically
+chosen to capture the contribution to the mechanism’s input
+by a single individual.
+The Laplace mechanism is a prototypical ǫ-differentially
+private algorithm, allowing release of an approximate (noi sy)
+answer to an arbitrary query with values in Rn. The mecha-
+nism is deﬁned as
+Lǫ f (x) ≜ f (x) + Λ(0, ∆1f /ǫ),
+where Λ is the Laplace distribution and ℓ1-sensitivity of the
+query f is
+∆1f ≜ max D,D′ ‖f (D) − f (D′)‖1
+taken over all adjacent inputs D and D′.
+The basic composition theorem states that if f and g are,
+respectively, ǫ1- and ǫ2-DP , then the simultaneous release
+of f (D) and g(D) satisﬁes (ǫ1 + ǫ2)-DP . Moreover, the
+mechanism g may be selected adaptively, after seeing the
+output of f (D).
+(ǫ, δ)-D IFFERENTIAL PRIVACY [2]. A relaxation of ǫ-
+differential privacy allows a δ additive term in its deﬁning
+inequality:
+Deﬁnition 2 ((ǫ, δ)-DP). A randomized mechanism f : D ↦→
+R offers (ǫ, δ)-differential privacy if for any adjacent D, D′ ∈
+D and S ⊂ R
+Pr[f (D) ∈ S] ≤ eǫ Pr[f (D′) ∈ S] + δ.
+The common interpretation of (ǫ, δ)-DP is that it is ǫ-DP
+“except with probability δ”. Formalizing this statement runs
+into difﬁculties similar to the ones addressed by Mironov et
+al. [3] for a different (computational) relaxation. For any two
+adjacent inputs, D1 and D2, it is indeed possible to deﬁne an
+ǫ-DP mechanism that agrees with f with all but δ probability.
+Extending this argument to domains of exponential sizes (fo r
+instance, to a boolean hypercube) cannot be done without
+diluting the guarantee exponentially [4]. We conclude that
+(ǫ, δ)-differential privacy is a qualitatively different deﬁnition
+than pure ǫ-DP (unless, of course, δ = 0 , which we assume
+not to be the case through the rest of this section).
+Even for the simple case of exactly two input databases
+(such as when the adversary knows the entire dataset except
+whether it contains a particular record), the δ additive term
+encompasses two very different modes in which privacy may
+fail. In both scenarios ǫ-DP holds with probability 1 − δ, they
+differ in what happens with the remaining probability δ. In
+the ﬁrst scenario privacy degrades gracefully, such as to ǫ1-
+DP with probability δ/2, to ǫ2-DP with probability δ/4, etc.
+In the other scenario, with probability δ the secret—whether
+the record is part of the database or not—becomes completely
+exposed. The difference between the two failure modes can
+be quite stark. In the former, there is always some residual
+deniability; in the latter, the adversary occasionally lea rns the
+secret with certainty. Depending on the adversary’s tolera nce
+to false positives, plausible deniability may offer adequa te
+protection, but a single (ǫ, δ)-DP privacy statement cannot
+differentiate between the two alternatives. For a lively pa rable
+of the different guarantees offered by the ǫ-DP and (ǫ, δ)-DP
+deﬁnitions see McSherry [5].
+To avoid the worst-case scenario of always violating privac y
+of a δ fraction of the dataset, the standard recommendation
+is to choose δ ≪ 1/N or even δ = negl(1 /N), where N is
+the number of contributors. This strategy forecloses possi bility
+of one particularly devastating outcome, but other forms of
+information leakage remain.
+The deﬁnition of (ǫ, δ)-differential privacy was initially
+proposed to capture privacy guarantees of the Gaussian mech -
+anism, deﬁned as follows:
+Gσ f (x) ≜ f (x) + N (0, σ2).
+Elementary analysis shows that the Gaussian mechanism can-
+not meet ǫ-DP for any ǫ. Instead, it satisﬁes a continuum
+of incomparable (ǫ, δ)-DP guarantees, for all combinations of
+ǫ < 1 and σ >
+√
+2 ln 1.25/δ∆2f /ǫ, where f ’s ℓ2-sensitivity
+is deﬁned as
+∆2f ≜ max D,D′ ‖f (D) − f (D′)‖2
+taken over all adjacent inputs D and D′.
+There exist valid reasons for preferring the Gaussian mech-
+anism over Laplace: the noise comes from the same Gaussian
+distribution (closed under addition) as the error that may
+already be present in the dataset; the standard deviation of the
+noise is proportional to the query’s ℓ2 sensitivity, which is no
+larger and often much smaller than ℓ1; for the same standard
+deviation, the tails of the Gaussian (normal) distribution decay
+much faster than those of the Laplace (exponential) distrib u-
+tion. Unfortunately, distilling the guarantees of the Gaus sian
+mechanism down to a single number or a small set of numbers
+using the language of (ǫ, δ)-DP always leaves a possibility of
+a complete privacy compromise that the mechanism itself may
+not allow.
+Another common reason for bringing in (ǫ, δ)-differential
+privacy is application of advanced composition theorems.
+Consider the case of k-fold adaptive composition of an (ǫ, δ)-
+DP mechanism. For any δ′ > 0 it holds that the composite
+mechanism is (ǫ′, kδ + δ′)-DP , where ǫ′ ≜ √ 2k ln(1/δ′)ǫ +
+kǫ(eǫ − 1) [6]. Note that, similarly to our discussion of the
+Gaussian mechanism, a single mechanism satisﬁes a contin-
+uum of incomparable (ǫ, δ)-DP guarantees.
+Kairouz et al. give a procedure for computing an optimal
+k-fold composition of an (ǫ, δ)-DP mechanism [7]. Murtagh
+and V adhan [8] demonstrate that generalizing this result to
+composition of heterogeneous mechanisms (i.e., satisfyin g
+(ǫi, δi)-DP for different ǫi’s) is #P-hard; they describe a PTAS
+for an approximate solution. None of these works tackles the
+problem of composing mechanisms that satisfy several (ǫ, δ)-
+DP guarantees simultaneously.
+(ZERO )-C ONCENTRATED DIFFERENTIAL PRIVACY AND THE
+MOMENTS ACCOUNTANT . The closely related work by Dwork
+and Rothblum [9], followed by Bun and Steinke [10], explore
+privacy deﬁnitions—Concentrated Differential Privacy an d
+zero-Concentrated Differential Privacy—that are framed u sing
+the language of, respectively, subgaussian tails and the R´ enyi
+divergence. The main difference between our approaches is
+that both Concentrated and zero-Concentrated DP require a
+linear bound on all positive moments of a privacy loss variable.
+In contrast, our deﬁnition applies to one moment at a time.
+Although less restrictive, it allows for more accurate nume rical
+analyses.
+The work by Abadi et al. [11] on differentially private
+stochastic gradient descent introduced the moments accountant
+as an internal tool for tracking privacy loss across multipl e
+invocations of the Gaussian mechanism applied to random
+subsets of the input dataset. The paper’s results are expres sed
+via a necessarily lossy translation of the accountant’s out put
+(bounds on select moments of the privacy loss variable) to th e
+language of (ǫ, δ)-differential privacy.
+Taken together, the works on Concentrated DP , zero-
+Concentrated DP , and the moments accountant point towards
+adopting R´ enyi differential privacy as an effective and ﬂexible
+mechanism for capturing privacy guarantees of a wide variet y
+of algorithms and their combinations.
+OTHER RELAXATIONS . We brieﬂy mention other relaxations
+and generalizations of differential privacy.
+Under the indistinguishability-based Computational Diff er-
+ential Privacy (IND-CDP) deﬁnition [3], the test of closene ss
+between distributions on adjacent inputs is computational ly
+bounded (all other deﬁnitions considered in this paper hold
+against an unbounded, information-theoretic adversary). The
+IND-CDP notion allows much more accurate functionalities
+in the two-party setting [12]; in the traditional client-se rver
+setup there is a natural class of functionalities where the g ap
+between IND-CDP and (ǫ, δ)-DP is minimal [13], and there
+are (contrived) examples where the computational relaxati on
+permits tasks that are infeasible under information-theor etic
+deﬁnitions [14].
+Several other works, most notably the Pufferﬁsh and
+the coupled-worlds frameworks [15], [16], propose differe nt
+stability constraints on the output distribution of privac y-
+preserving mechanisms. Although they differ in what distri-
+butions are compared, their notion of closeness is the same a s
+in (ǫ, δ)-DP .
+III. R ´ENYI DIFFERENTIAL PRIVACY
+We describe a generalization of the notion of differential
+privacy based on the concept of the R´ enyi divergence. Con-
+nection between the two notions has been pointed out before
+(mostly for one extreme order, known as the Kullback-Leible r
+divergence [6], [17]); our contribution is in systematical ly
+exploring the relationship and its practical implications .
+The (parameterized) R´ enyi divergence is classically deﬁned
+as follows [18]:
+Deﬁnition 3 (R´ enyi divergence). For two probability distribu-
+tions P and Q deﬁned over R, the R´ enyi divergence of order
+α > 1 is
+Dα(P ‖Q) ≜ 1 α − 1 log Ex∼Q
+( P (x)
+Q(x)
+)α
+.
+(All logarithms are natural; P (x) is the density of P at x.)
+For the endpoints of the interval (1, ∞) the R´ enyi diver-
+gence is deﬁned by continuity. Concretely, D1(P ‖Q) is set to
+be limα→1 Dα(P ‖Q) and can be veriﬁed to be equal to the
+Kullback-Leibler divergence (also known as relative entro py):
+D1(P ‖Q) = E x∼P log P (x) Q(x) .
+Note that the expectation is taken over P , rather than over
+Q as in the previous deﬁnition. It is possible, though, that
+D1(P ‖Q) thus deﬁned is ﬁnite whereas Dα(P ‖Q) = + ∞
+for all α > 1.
+Likewise,
+D∞(P ‖Q) = sup
+x∈supp Q
+log P (x) Q(x) .
+For completeness, we reproduce in the Appendix proper-
+ties of the R´ enyi divergence important to the sequel: non-
+negativity, monotonicity, probability preservation, and a weak
+triangle inequality (Propositions 8–11).
+The relationship between the R´ enyi divergence with α = ∞
+and differential privacy is immediate. A randomized mecha-
+nism f is ǫ-differentially private if and only if its distribution
+over any two adjacent inputs D and D′ satisﬁes
+D∞ (f (D)‖f (D′)) ≤ ǫ.
+It motivates exploring a relaxation of differential privac y
+based on the R´ enyi divergence.
+Deﬁnition 4 ((α, ǫ)-RDP). A randomized mechanism f : D ↦→
+R is said to have ǫ-R´ enyi differential privacy of order α, or
+(α, ǫ)-RDP for short, if for any adjacent D, D′ ∈ D it holds
+that
+Dα (f (D)‖f (D′)) ≤ ǫ.
+Remark 1. Similarly to the deﬁnition of differential privacy, a
+ﬁnite value for ǫ-RDP implies that feasible outcomes of f (D)
+for some D ∈ D are feasible, i.e., have a non-zero density,
+for all inputs from D except for a set of measure 0. Assuming
+that this is the case, we let the event space be the support of
+the distribution.
+Remark 2. The R´ enyi divergence can be deﬁned for α smaller
+than 1, including negative orders. We are not using these ord ers
+in our deﬁnition of R´ enyi differential privacy.
+The standard deﬁnition of differential privacy has been
+successful as a privacy measure because it simultaneously
+meets several important criteria. We verify that the relaxe d
+deﬁnition inherits many of the same properties. The results of
+this section are summarized in Table I.
+“BAD OUTCOMES ” GUARANTEE . A privacy deﬁnition is only
+as useful as its guarantee for data contributors. The simple st
+such assurance is the “bad outcomes” interpretation. Consi der
+a person, concerned about some adverse consequences, de-
+liberating whether to withhold her record from the database .
+Let us say that some outputs of the mechanism are labeled
+as “bad.” The differential privacy guarantee asserts that t he
+probability of observing a bad outcome will not change (eith er
+way) by more than a factor of eǫ whether anyone’s record is
+part of the input or not (for appropriately deﬁned “adjacent ”
+inputs). This is an immediate consequence of the deﬁnition o f
+differential privacy, where the subset S is the union of bad
+outcomes.
+This guarantee is relaxed for R´ enyi differential privacy.
+Concretely, if f is (α, ǫ)-RDP , then by Proposition 10:
+e−ǫ Pr[f (D′) ∈ S]α/(α−1) ≤ Pr[f (D) ∈ S]
+≤ (eǫ Pr[f (D′) ∈ S])(α−1)/α .
+We discuss consequences of this relaxation in Section VII.
+ROBUSTNESS TO AUXILIARY INFORMATION . Critical to the
+adoption of differential privacy as an operationally usefu l
+deﬁnition is its lack of assumptions on the adversary’s know l-
+edge. More formally, the property is captured by the Bayesia n
+interpretation of privacy guarantees, which compares the a d-
+versary’s prior with the posterior.
+Assume that the adversary has a prior p(D) over the set
+of possible inputs D ∈ D , and observes an output X of an
+ǫ-differentially private mechanism f . Its posterior satisﬁes the
+following guarantee for all pairs of adjacent inputs D, D′ ∈ D
+and all X ∈ R:
+p(D |X)
+p(D′|X) ≤ eǫ p(D) p(D′) .
+In other words, evidence obtained from an ǫ-differentially
+private mechanism does not move the relative probabilities
+assigned to adjacent inputs (the odds ratio) by more than eǫ.
+The guarantee implied by RDP is a probabilistic statement
+about the change in the Bayes factor. Let the random variable
+R(D, D′) be deﬁned as follows:
+R(D, D′) ∼ p(D′|X) p(D |X) = p(X|D′) · p(D′) p(X|D ) · p(D ) ,
+where X ∼ f (D).
+It follows immediately from deﬁnition that the R´ enyi diver -
+gence of order α between P = f (D′) and Q = f (D) bounds
+the α-th moment of the change in R:
+EQ
+[{ Rpost(D, D′)
+Rprior(D, D′)
+}α]
+= E Q
+[
+P (x)αQ(x)−α] =
+exp[(α − 1)Dα(f (D′)‖f (D))].
+By taking the logarithm of both sides and applying Jensen’s
+inequality we obtain that
+Ef (D) [log Rpost(D, D′) − log Rprior(D, D′)] ≤
+Dα(f (D)‖f (D′)). (1)
+(This can also be derived by observing that
+Ef (D) [log Rpost(D, D′) − log Rprior(D, D′)] =
+D1(f (D)‖f (D′))
+and by monotonicity of the R´ enyi divergence.)
+Compare (1) with the guarantee of pure differential privacy ,
+which states that log Rpost(D, D′) − log Rprior(D, D′) ≤ ǫ
+everywhere, not just in expectation.
+POST-PROCESSING . A privacy guarantee that can be dimin-
+ished by manipulating output is unlikely to be useful. Con-
+sider a randomized mapping g : R ↦→ R ′. We observe that
+Dα(P ‖Q) ≥ Dα(g(P )‖g(Q)) by the analogue of the data
+processing inequality [19, Theorem 9]. It means that if f (·)
+is (α, ǫ)-RDP , so is g(f (·)). In other words, R´ enyi differential
+privacy is preserved by post-processing.
+PRESERVATION UNDER ADAPTIVE SEQUENTIAL COMPOSI -
+TION . The property that makes possible modular construction
+of differentially private algorithms is self-composition : if f (·)
+is ǫ1-differentially private and g(·) is ǫ2-differentially private,
+then simultaneous release of f (D) and g(D) is ǫ1 + ǫ2-
+differentially private. The guarantee even extends to when
+g is chosen adaptively based on f ’s output: if g is indexed
+by elements of R and gX (·) is ǫ2-differentially private for
+any X ∈ R , then publishing (X, Y ), where X ∼ f (D) and
+Y ∼ gX (D), is ǫ1 + ǫ2-differentially private.
+We prove a similar statement for the composition of two
+RDP mechanisms.
+Proposition 1. Let f : D ↦→ R 1 be (α, ǫ1)-RDP and g : R1 ×
+D ↦→ R 2 be (α, ǫ2)-RDP , then the mechanism deﬁned as
+(X, Y ), where X ∼ f (D) and Y ∼ g(X, D), satisﬁes
+(α, ǫ1 + ǫ2)-RDP .
+Proof. Let h : D ↦→ R 1 × R2 be the result of running f and g
+sequentially. We write X, Y , and Z for the distributions f (D),
+g(X, D), and the joint distribution (X, Y ) = h(D). X ′, Y ′,
+and Z ′ are similarly deﬁned if the input is D′. Then
+exp [(α − 1)Dα(h(D)‖h(D′))]
+=
+∫
+R1×R2
+Z(x, y)αZ ′(x, y)1−α dx dy
+=
+∫
+R1
+∫
+R2
+(X(x)Y (x, y))α(X ′(x)Y ′(x, y))1−α dy dx
+=
+∫
+R1
+X(x)αX ′(x)1−α
+{∫
+R2
+Y (x, y)αY ′(x, y)1−α dy
+}
+dx
+≤
+∫
+R1
+X(x)αX ′(x)1−α dx · exp((α − 1)ǫ2)
+≤ exp((α − 1)ǫ1) exp((α − 1)ǫ2)
+= exp((α − 1)(ǫ1 + ǫ2)),
+from which the claim follows.
+Signiﬁcantly, the guarantee holds whether the releases of f
+and g are coordinated or not, or computed over the same or
+different versions of the input dataset. It allows us to oper ate
+with a well-deﬁned notion of a privacy budget associated with
+an individual, which is a ﬁnite resource consumed with each
+differentially private data release.
+Extending the concept of the privacy budget, we say that the
+R´ enyi differential privacy has abudget curve parameterized by
+the order α. We present examples illustrating this viewpoint
+in Section VI.
+GROUP PRIVACY . Although the deﬁnition of differential pri-
+vacy constrains a mechanism’s outputs on pairs of adjacent
+inputs, its guarantee extends, in a progressively weaker fo rm,
+to inputs that are farther apart. This property has two im-
+portant consequences. First, the differential privacy gua rantee
+degrades gracefully if our assumptions about one person’s
+inﬂuence on the input are (somewhat) wrong. For example,
+a single family contributing to a survey will likely share
+many socio-economic, demographic, and health characteris -
+tics. Rather than collapsing, the differential privacy gua rantee
+will scale down linearly with the number of family members.
+Second, the group privacy property allows preprocessing in put
+into a differentially private mechanism, possibly amplify ing (in
+a controlled fashion) one record’s impact on the output of th e
+computation.
+We deﬁne group privacy using a notion of c-stable transfor-
+mation [20]. We say that g : D ↦→ D ′ is c-stable if g(A) and
+g(B) are adjacent in D′ implies that there exists a sequence of
+length c + 1 so that D0 = A, . . . , Dc = B and all (Di, Di+1)
+are adjacent in D.
+The standard notion of differential privacy satisﬁes the
+following. If f is ǫ-differentially private and g : D′ ↦→ D is c-
+stable, then f ◦g is cǫ-differentially private. A similar statement
+holds for R´ enyi differential privacy.
+Proposition 2. If f : D ↦→ R is (α, ǫ)-RDP ,g : D′ ↦→ D is
+2c-stable and α ≥ 2c+1, then f ◦ g is (α/2c, 3cǫ)-RDP .
+Proof. We prove the statement for c = 1 , the rest follows by
+induction.
+Deﬁne h = f ◦ g. Since g is 2-stable, it means that for any
+adjacent D, D′ ∈ D ′ there exist A ∈ D, so that g(D) and A,
+A and g(D′) are adjacent in D.
+By Corollary 4 and monotonicity of the R´ enyi divergence,
+we have that h = f ◦ g satisﬁes
+Dα/2(h(D)‖h(D′)) ≤ α − 1 α − 2 Dα(h(D)‖h(A))+
+Dα−1(h(A)‖h(D′)) ≤ 3ǫ.
+IV. RDP AND (ǫ, δ)-DP
+As we observed earlier, the deﬁnition of ǫ-differential
+privacy coincides with (∞, ǫ)-RDP . By monotonicity of the
+R´ enyi divergence, (∞, ǫ)-RDP implies (α, ǫ)-RDP for all
+ﬁnite α.
+In turn, an (α, ǫ)-RDP implies (ǫδ, δ)-differential privacy
+for any given probability δ > 0.
+Proposition 3 (From RDP to (ǫ, δ)-DP). If f is an (α, ǫ)-RDP
+mechanism, it also satisﬁes (ǫ + log 1/δ α−1 , δ)-differential privacy
+for any 0 < δ < 1.
+Proof. Take any two adjacent inputs D and D′, and a subset
+of f ’s range S. To show that f is (ǫ′, δ)-differentially private,
+where ǫ′ = ǫ + 1 α−1 log 1/δ, we need to demonstrate that
+Pr[f (D) ∈ S] ≤ eǫ′ Pr[f (D′) ∈ S] + δ. In fact, we prove a
+stronger statement that Pr[f (D) ∈ S] ≤ max(eǫ′ Pr[f (D′) ∈
+S], δ).
+Recall that by Proposition 10
+Pr[f (D) ∈ S] ≤ {eǫ Pr[f (D′) ∈ S}1−1/α.
+Denote Pr[f (D′) ∈ S] by Q and consider two cases.
+Case I. eǫQ > δ α/(α−1). Continuing the above,
+Pr[f (D) ∈ S] ≤ {eǫQ}1−1/α = eǫQ · {eǫQ}−1/α
+≤ eǫQ · δ−1/(α−1)
+= exp
+(
+ǫ + log 1/δ α − 1 ) · Q.
+Case II. eǫQ ≤ δα/(α−1). This case is immediate since
+Pr[f (D) ∈ S] ≤ {eǫQ}1−1/α ≤ δ,
+which completes the proof.
+A more detailed comparison between the notions of RDP
+and (ǫ, δ)-differential privacy that goes beyond these reduc-
+tions is deferred to Section VII.
+V. A DVANCED COMPOSITION THEOREM
+The main thesis of this section is that the R´ enyi differenti al
+privacy curve of a composite mechanism is sufﬁcient to draw
+non-trivial conclusions about its privacy guarantees, sim ilar to
+the ones given by other advanced composition theorems, such
+as Dwork et al. [6] or Kairouz et al. [7]. Although our proof
+is structured similarly to Dwork et al. (for instance, Lemma 1
+is a direct generalization of [6, Lemma III.2]), it is phrase d
+entirely in the language of R´ enyi differential privacy wit hout
+making any (explicit) use of probability arguments.
+Lemma 1. If P and Q are such that D∞(P ‖Q) ≤ ǫ and
+D∞(Q‖P ) ≤ ǫ, then for α ≥ 1
+Dα(P ‖Q) ≤ 2αǫ2.
+Proof. If α ≥ 1 + 1/ǫ, then
+Dα(P ‖Q) ≤ D∞(P ‖Q) = ǫ ≤ (α − 1)ǫ2.
+Property Differential Privacy R ´enyi Differential Privacy
+Change in probability of outcome S Pr[f (D) ∈ S] ≤ eǫ Pr[f (D′) ∈ S] Pr[ f (D) ∈ S] ≤ (eǫ Pr[f (D′) ∈ S])(α−1)/α
+Pr[f (D) ∈ S] ≥ e−ǫ Pr[f (D′) ∈ S] Pr[ f (D) ∈ S] ≥ e−ǫ Pr[f (D′) ∈ S]α/(α−1)
+Change in the Bayes factor Rpost(D, D′) Rprior(D, D′) ≤ eǫ always E [{ Rpost(D, D′) Rprior(D, D′) }α] ≤ exp[(α − 1)ǫ]
+Change in log of the Bayes factor |∆ log R(D, D′)| ≤ ǫ always E[∆ log R(D, D′)] ≤ ǫ
+Post-processing f is ǫ-DP (or (α, ǫ)-RDP) ⇒ g ◦ f is ǫ-DP (or (α, ǫ)-RDP , resp.)
+Adaptive sequential composition (basic) f, g are ǫ-DP (or (α, ǫ)-RDP) ⇒ (f, g) is 2ǫ-DP (resp., (α, 2ǫ)-RDP)
+Group privacy, pre-processing f is ǫ-DP (or (α, ǫ)-RDP), g is 2c-stable ⇒ f ◦ g is 2cǫ-DP (resp., (α/2c, 3cǫ)-RDP)
+TABLE I
+SUMMARY OF PROPERTIES SHARED BY DIFFERENTIAL PRIVACY AND RDP.
+Consider the case when α < 1 + 1/ǫ. We ﬁrst observe that
+for any x > y > 0, λ = log( x/y), and 0 ≤ β ≤ 1/λ the
+following inequality holds:
+xβ+1y−β + x−βyβ+1 = x · eβλ + y · e−βλ
+≤ x(1 + βλ + (βλ)2) + y(1 − βλ + (βλ)2)
+= (1 + ( βλ)2)(x + y) + βλ(x − y). (2)
+Since all terms of the right hand side of (2) are positive, the
+inequality applies if λ is an upper bound on log x/y, which
+we use in the argument below.
+exp[(α − 1)Dα(P ‖Q)]
+=
+∫
+R
+P (x)αQ(x)1−α dx
+≤
+∫
+R
+{
+P (x)αQ(x)1−α + Q(x)αP (x)1−α} dx − 1
+(by nonnegativity of Dα(Q‖P ))
+≤
+∫
+R
+{
+(1 + (α − 1)2ǫ2)(P (x) + Q(x))+
+(α − 1)ǫ|P (x) − Q(x)|
+}
+dx − 1
+(by (2) for β = α − 1 ≤ 1/ǫ)
+= 1 + 2( α − 1)2ǫ2 + (α − 1)ǫ‖P − Q‖1.
+Taking the logarithm of both sides and using that log(1+ x) <
+x for positive x we ﬁnd that
+Dα(P ‖Q) ≤ 2(α − 1)ǫ2 + ǫ‖P − Q‖1. (3)
+Observe that
+‖P − Q‖1 =
+∫
+|P (x) − Q(x)| dx
+=
+∫
+R
+min(P (x), Q(x))
+⏐⏐⏐⏐ max(P (x), Q(x)) min(P (x), Q(x)) − 1 ⏐⏐⏐⏐ dx
+≤ min(2, eǫ − 1) ≤ 2ǫ2.
+Plugging the bound on ‖P −Q‖1 into (3) completes the proof.
+The claim for α = 1 follows by continuity.
+The constant in Lemma 1 can be improved to .5 via a
+substantially more involved analysis [10, Proposition 3.3 ] (see
+also )
+Proposition 4. Let f : D ↦→ R be an adaptive composition of
+n mechanisms all satisfying ǫ-differential privacy. Let D and
+D′ be two adjacent inputs. Then for any S ⊂ R:
+Pr[f (D) ∈ S] ≤ exp
+(
+2ǫ
+√
+n log 1/ Pr[f (D′) ∈ S]
+)
+· Pr[f (D′) ∈ S].
+Proof. By applying Lemma 1 to the R´ enyi differential privacy
+curve of the underlying mechanisms and Proposition 1 to thei r
+composition, we ﬁnd that for all α ≥ 1
+Dα(f (D)‖f (D′)) ≤ 2αnǫ2.
+Denote Pr[f (D′) ∈ S] by Q and consider two cases.
+Case I: log 1/Q ≥ ǫ2n. Choosing with some foresight α =√
+log 1/Q/(ǫ√n) ≥ 1, we have by Proposition 10 (probability
+preservation):
+Pr[f (D) ∈ S] ≤ {exp[Dα(f (D)‖f (D′)] · Q}1−1/α
+≤ exp(2(α − 1)nǫ2) · Q1−1/α
+< exp
+(
+ǫ
+√
+n log 1/Q − (log Q)/α
+)
+· Q
+= exp
+(
+2ǫ
+√
+n log 1/Q
+)
+· Q.
+Case II: log 1/Q < ǫ 2n. This case follows trivially, since
+the right hand side of the claim is larger than 1:
+exp
+(
+2ǫ
+√
+n log 1/Q
+)
+· Q ≥ exp (2 log 1/Q) · Q = 1/Q > 1.
+The notable feature of Proposition 4 is that its privacy
+guarantee—bounded probability gain—comes in the form that
+depends on the event’s probability. We discuss this type of
+guarantee in Section VII.
+The following corollary gives a more conventional (ǫ, δ)
+variant of advanced composition.
+Corollary 1. Let f be the composition of the n ǫ-differentially
+private mechanisms. Let 0 < δ < 1 be such that log(1/δ) ≥
+ǫ2n. Then f satisﬁes (ǫ′, δ)-differential privacy where
+ǫ′ ≜ 4ǫ √ 2n log(1/δ).
+Proof. Let D and D′ be two adjacent inputs, and S be some
+subset of the range of f . To argue (ǫ′, δ)-differential privacy
+of f , we need to verify that
+Pr[f (D) ∈ S] ≤ eǫ′ Pr[f (D′) ∈ S] + δ.
+In fact, we prove a somewhat stronger statement, namely that
+Pr[f (D) ∈ S] ≤ max(eǫ′ Pr[f (D′) ∈ S], δ).
+By Proposition 4
+Pr[f (D) ∈ S] ≤ exp
+(
+2ǫ
+√
+n log 1/ Pr[f (D′) ∈ S]
+)
+· Pr[f (D′) ∈ S].
+Denote Pr[f (D′) ∈ S] by Q and consider two cases.
+Case I: 8 log 1/δ > log 1/Q. Then
+Pr[f (D) ∈ S] ≤ exp
+(
+2ǫ
+√
+n log 1/Q
+)
+· Q
+< exp
+(
+2ǫ
+√
+8n log 1/δ
+)
+· Q
+(by 8 log 1/δ > log 1/Q)
+= exp (ǫ′) · Q.
+Case II: 8 log 1/δ ≤ log 1/Q. Then
+Pr[f (D) ∈ S] ≤ exp
+(
+2ǫ
+√
+n log 1/Q
+)
+· Q
+≤ exp
+(
+2
+√
+log 1/δ · log 1/Q
+)
+· Q
+(since log(1/δ) ≥ ǫ2n)
+≤ exp
+(√
+1/2 log 1/Q
+)
+· Q
+(since 8 log 1/δ ≤ log 1/Q)
+= Q1−1/
+√
+2 ≤ Q1/8
+≤ δ. (ditto)
+Remark 3. The condition log(1/δ) ≥ ǫ2n corresponds to the
+so-called “high privacy” regime of the advanced compositio n
+theorem [7], where ǫ′ < (1+ √ 2) log(1/δ). Since δ is typically
+chosen to be small, say, less than 1%, it covers the case of
+ǫ′ < 11. In other words, if log(1/δ) > ǫ 2n, this and other
+composition theorems are unlikely to yield strong bounds.
+VI. B ASIC MECHANISMS
+In this section we analyze R´ enyi differential privacy of three
+basic mechanisms and their self-composition: randomized
+response, Laplace and Gaussian noise addition. The results
+are summarized in Table II and plotted for select parameters
+in Figures 1 and 2.
+A. Randomized response
+Let f be a predicate, i.e., f : D ↦→ { 0, 1}. The Randomize
+Response mechanism for f is deﬁned as
+RRp f (D) ≜
+{
+f (D) with probability p
+1 − f (D) with probability 1 − p .
+The following statement can be veriﬁed by direct applicatio n
+of the deﬁnition of R´ enyi differential privacy:
+Proposition 5. Randomized Response mechanism RRp(f )
+satisﬁes
+(
+α, 1 α − 1 log { pα(1 − p)1−α + (1 − p)αp1−α)) -RDP
+if α > 1, and
+(
+α, (2p − 1) log p 1 − p ) -RDP
+if α = 1.
+B. Laplace noise
+Through the rest of this section we assume that f : D ↦→ R
+is a function of sensitivity 1, i.e., for any two adjacent D, D′ ∈
+D: |f (D) − f (D′)| ≤ 1.
+Deﬁne the Laplace mechanism for f of sensitivity 1 as
+Lλ f (D) = f (D) + Λ(0, λ),
+where Λ(µ, λ) is Laplace distribution with mean µ and scale
+λ, i.e., its probability density function is 1 2λ exp(−|x − µ|/λ).
+To derive the RDP budget curve for the exponential mech-
+anism we compute the R´ enyi divergence for Laplace distribu -
+tion and its offset.
+Proposition 6. F or any α ≥ 1 and λ > 0:
+Dα(Λ(0, λ)‖Λ(1, λ)) = 1 α − 1 log { α 2α − 1 exp ( α − 1 λ )
++ α − 1 2α − 1 exp ( −α λ )} .
+Proof. For continuous distributions P and Q deﬁned over the
+real interval with densities p and q
+Dα(P ‖Q) = 1 α − 1 log ∫ ∞ −∞ p(x)αq(x)1−α dx.
+Mechanism Differential Privacy R ´enyi Differential Privacy for α
+Randomized Response
+⏐⏐⏐log p 1−p ⏐⏐⏐ α > 1: 1 α−1 log ( pα(1 − p)1−α + (1 − p)αp1−α) α = 1: (2p − 1) log p 1−p
+Laplace Mechanism 1/λ α > 1: 1 α−1 log { α 2α−1 exp( α−1 λ ) + α−1 2α−1 exp(− α λ ) }
+α = 1: 1/λ + exp(−1/λ) − 1 = .5/λ2 + O(1/λ3)
+Gaussian Mechanism ∞ α/(2σ2)
+TABLE II
+SUMMARY OF RDP PARAMETERS FOR BASIC MECHANISMS .
+To compute the integral for p(x) = 1 2λ exp(−|x|/λ) and
+q(x) = 1 2λ exp(−|x − 1|/λ), we evaluate it separately over
+the intervals (−∞, 0], [0, 1] and [1, +∞].
+∫ +∞
+−∞
+p(x)αq(x)1−α dx =
+1
+2λ
+∫ 0
+−∞
+exp(αx/λ + (1 − α)(x − 1)/λ) dx
++ 1 2λ ∫ 1 0 exp(−αx/λ + (1 − α)(x − 1)/λ) dx
++ 1 2λ ∫ +∞ 1 exp(−αx/λ − (1 − α)(x − 1)/λ) dx
+= 1 2 exp((α − 1)/λ)
++ 1 2(2α − 1) (exp((α − 1)/λ) − exp(−α/λ))
++ 1 2 exp(−α/λ)
+= α 2α − 1 exp((α − 1)/λ) + α − 1 2α − 1 exp(−α/λ),
+from which the claim follows.
+Since the Laplace mechanism is additive, the R´ enyi diver-
+gence between Lλ f (D) and Lλ f (D′) depends only on α
+and the distance |f (D) − f (D′)|. Proposition 6 implies the
+following:
+Corollary 2. If real-valued function f has sensitiv-
+ity 1, then the Laplace mechanism Lλ f satisﬁes (α,
+1
+α−1 log
+{
+α
+2α−1 exp( α−1 λ ) + α−1 2α−1 exp(− α λ ) } )-RDP .
+Predictably,
+lim
+α→∞
+Dα(Λ(0, λ)‖Λ(1, λ)) = D∞(Λ(0, λ)‖Λ(1, λ)) = 1 λ .
+This is, of course, consistent with the Laplace mechanism sa t-
+isfying 1/λ-differential privacy. The other extreme evaluates
+to the following expression limα→1 Dα(Λ(0, λ)‖Λ(1, λ)) =
+1/λ + exp(−1/λ) − 1, which is well approximated by .5/λ2
+for large λ.
+C. Gaussian noise
+Assuming, as before, that f is a real-valued function, the
+Gaussian mechanism for approximating f is deﬁned as
+Gσ f (D) = f (D) + N (0, σ2),
+where N (0, σ2) is normally distributed random variable with
+standard deviation σ2 and mean 0.
+The following statement is a closed-form expression of the
+R´ enyi divergence between a Gaussian and its offset (for a more
+general version see [19], [21]).
+Proposition 7. Dα(N (0, σ2)‖N (µ, σ2)) = αµ2/(2σ2).
+Proof. By direct computation we verify that
+Dα(N (0, σ2)‖N (µ, σ2))
+= 1 α − 1 log ∫ ∞ −∞ 1 σ √ 2π exp(−αx2/(2σ2))
+· exp(−(1 − α)(x − µ)2/(2σ2)) dx
+= 1 α − 1 log 1 σ √ 2π ∫ ∞ −∞ exp[(−x2+
+2(1 − α)µx − (1 − α)µ2)/(2σ2)] dx
+= 1 α − 1 log
+{
+σ
+√
+2π
+σ
+√
+2π exp
+[
+(α2 − α)µ2/(2σ2) ]
+}
+= αµ2/(2σ2).
+The following corollary is immediate:
+Corollary 3. If f has sensitivity 1, then the Gaussian mech-
+anism Gσ f satisﬁes (α, α/(2σ2))-RDP .
+Observe that the RDP budget curve for the Gaussian mech-
+anism is particularly simple—a straight line (Figure 1). Re call
+that the (adaptive) composition of RDP mechanisms satisﬁes
+R´ enyi differential privacy with the budget curve that is the sum
+of the mechanisms’ budget curves. It means that a compositio n
+of Gaussian mechanisms will behave, privacy-wise, “like” a
+Gaussian mechanism. Concretely, a composition of n Gaussian
+mechanisms each with parameter σ will have the RDP curve
+of a Gaussian mechanism with parameter σ/√n.
+D. Privacy of basic mechanisms under composition
+The “bad outcomes” interpretation of R´ enyi differential
+privacy ties the probabilities of seeing the same outcome
+under runs of the mechanism applied to adjacent inputs. The
+dependency of the upper bound on the increase in probability
+on its initial value is complex, especially compared to the
+standard differential privacy guarantee. The main advanta ge
+1 4 7 10
+α
+0.0
+0.5
+1.0
+1.5
+2.0
+2.5
+ǫ
+Randomized Response
+p = 0.55
+p = 0.6
+p = 0.75
+1 4 7 10
+α
+ǫ
+Laplace Mechanism
+1/λ = 0.25
+1/λ = 0.5
+1/λ = 1.0
+1 4 7 10
+α
+ǫ
+Gaussian Mechanism
+σ = 4
+σ = 3
+σ = 2
+Fig. 1. (α, ǫ)-R´ enyi differential privacy budget curve for three basic m echanisms with varying parameters.
+1 50 100 150 200 250100
+101
+Randomized Response
+Pr[S] = 10 −6
+1 50 100 150 200 250
+Pr[S] = 10 −3
+1 50 100 150 200 250
+Pr[S] = 10 −1
+Na¨ ıve bound
+Generic R´ enyi
+Generic (ǫ, δ)
+RDP analysis
+1 50 100 150 200 250100
+101
+Laplace Mechanism
+Pr[S] = 10 −6
+1 50 100 150 200 250
+Pr[S] = 10 −3
+1 50 100 150 200 250
+Pr[S] = 10 −1
+Na¨ ıve bound
+Generic R´ enyi
+Generic (ǫ, δ)
+RDP analysis
+Fig. 2. V arious privacy guarantees of the randomized respon se with parameter p = 51% (top row) and the Laplace mechanism with parameter λ = 20
+(bottom row) under self-composition. The x-axis is the number of compositions (1–250). The y-axis, in log scale, is the upper bound on the multiplicative
+increase in probability of event S, where S’s initial mass is either 10−6 (left), 10−3 (center), or .1 (right). The four plot lines are the “na¨ ıve” nǫ bound
+(blue); optimal choice (ǫ, δ) in the standard advanced composition theorem (red); generi c bound of Proposition 4 (blue); optimal choice of α in Proposition 10
+(cyan).
+of this more involved analysis is that for most parameters th e
+bound becomes tighter.
+In this section we compare numerical bounds for several
+analyses of self-composed mechanisms (see Figure 2), pre-
+sented as three sets of graphs, where Pr[f (D) ∈ S] takes
+values 10−6, 10−3, and 10−1.
+Each of the six graphs in Figure 2 (three probability
+values × { randomized response, Laplace }) plots bounds in
+logarithmic scale on the relative increase in probability o f S
+(i.e., Pr[f (D′) ∈ S]/ Pr[f (D) ∈ S]) offered by four analyses.
+The ﬁrst, “na¨ ıve”, bound follows from the basic compositio n
+theorem for differential privacy and, as expected, is very
+pessimistic for all but a handful of parameters. A tighter,
+advanced composition theorem [6], gives a choice of δ, from
+which one computes ǫ′ so that the n-fold composition satisﬁes
+(ǫ′, δ)-differential privacy. The second curve plots the bound
+for the optimal (tightest) choice of (ǫ′, δ). Two other bounds
+come from R´ enyi differential privacy analysis: our generi c
+advanced composition theorem (Proposition 4) and the bound
+of Proposition 10 for the optimal combination of (α, ǫ) from
+the RDP curve of the composite mechanism.
+Several observations are in order. The RDP-speciﬁc analysi s
+for both mechanisms is tighter than all generic bounds whose
+only input is the mechanism’s differential privacy paramet er.
+On the other hand, our version of the advanced composition
+bound (Proposition 4) is consistently outperformed by the
+standard (ǫ, δ)-form of the composition theorem, where δ is
+chosen optimally. We elaborate on this distinction in the next
+section.
+VII. D ISCUSSION
+R´ enyi differential privacy is a natural relaxation of the
+standard notion of differential privacy that preserves man y
+of its essential properties. It can most directly be compare d
+with (ǫ, δ)-differential privacy, with which it shares several
+important characteristics.
+PROBABILISTIC PRIVACY GUARANTEE . The standard “bad
+outcomes” guarantee of ǫ-differential privacy is independent
+of the probability of a bad outcome: it may increase only by
+a factor of exp(ǫ). Its relaxation, (ǫ, δ)-differential privacy,
+allows for an additional δ term, which allows for a complete
+privacy compromise with probability δ.
+In stark contrast, R´ enyi differential privacy even with ve ry
+weak parameters never allows a total breach of privacy with
+no residual uncertainty. The following analysis quantiﬁes this
+assurance.
+Let f be (α, ǫ)-RDP with α > 1. Recall that for
+any two adjacent inputs D and D′, and an arbitrary prior
+p the odds function R(D, D′) ∼ p(D)/p(D′) satisﬁes
+E
+[{
+Rpost(D,D′)
+Rprior(D,D′)
+}α−1]
+≤ exp((α − 1)ǫ). By Markov’s in-
+equality Pr[Rpost(D, D′) > βR prior(D, D′)] < e ǫ/β1/(α−1).
+For instance, if α = 2 , the probability that the ratio between
+two posteriors increases by more than the β factor drops off
+as O(1/β).
+BASELINE -DEPENDENT GUARANTEES . The R´ enyi differen-
+tial privacy bound gets weaker for less likely outcomes. For
+instance, if f is a (10.0, .1)-RDP mechanism, an event of
+probability .5 under f (D) can be as large as .586 and as
+small as .419 under f (D′). For smaller events the range is (in
+relative terms) wider. If the probability under f (D) is .001,
+then Pr[f (D′) ∈ S] ∈ [.00042, 0.00218]. For Pr[f (D) ∈
+S] = 10 −6 the range is wider still: Pr[f (D′) ∈ S] ∈
+[.195 · 10−6, 4.36 · 10−6].
+Contrasted with the pure ǫ-differential privacy this type
+of guarantee is conceptually weaker and more onerous in
+application: in order to decide whether the increased risk i s
+tolerable, one is required to estimate the baseline risk ﬁrs t.
+However, in comparison with (ǫ, δ)-DP the analysis via
+R´ enyi differential privacy is simpler and, especially for prob-
+abilities that are smaller than δ, leads to stronger bounds.
+The reason is that (ǫ, δ)-differential privacy often arises as
+a result of some analysis that implicitly comes with an ǫ-δ
+tradeoff. Finding an optimal value of (ǫ, δ) given the baseline
+risk may be non-trivial, especially in closed form. Contras t the
+following two, basically equivalent, statements of advanc ed
+composition theorems (Proposition 4 and its Corollary 1):
+Let f : D ↦→ R be an adaptive composition of n
+mechanisms all satisfying ǫ-differential privacy for
+ǫ ≤ 1. Let D and D′ be two adjacent inputs. Then
+for any S ⊂ R, by Proposition 4:
+Pr[f (D′) ∈ S] ≤ exp ( 2ǫ √ n log 1/ Pr[f (D) ∈ S] )
+· Pr[f (D) ∈ S].
+or, by Corollary 1,
+Pr[f (D′) ∈ S] ≤ exp ( 4ǫ √ 2n log 1/δ )
+· Pr[f (D) ∈ S] + δ,
+where 0 < ǫ, δ < 1 such that log(1/δ) ≥ ǫ2n.
+Given some value of baseline risk Pr[f (D) ∈ S], which
+formulation is easier to interpret? We argue that it is the
+former, since the (ǫ, δ) form has a free parameter ( δ) that
+ought to be optimized in order to extract a tight bound that
+Proposition 4 gives directly.
+The use of (ǫ, δ) bounds gets even more complex if we con-
+sider a composition of heterogeneous mechanisms. It brings
+us to the last point of comparison between (ǫ, δ)- and R´ enyi
+differential privacy measures.
+KEEPING TRACK OF ACCUMULATED PRIVACY LOSS . A ﬁnite
+privacy budget associated with an individual is an intuitiv e and
+appealing concept, to which ǫ-differential privacy gives a rig-
+orous mathematical expression. Cumulative loss of differe ntial
+privacy over the cause of a mechanism run, a protocol, or one’ s
+lifetime can be tracked easily thanks to the additivity prop erty
+of differential privacy. Unfortunately, doing so na¨ ıvely likely
+exaggerates privacy loss, which grows sublinearly in the nu m-
+ber of queries with all but negligible probability (via adva nced
+composition theorems).
+20 40 60 80 100
+iterations
+1
+50
+100
+probability ratio
+S = .1
+S = 10 −3
+S = 10 −6
+20 40 60 80 100
+iterations
+α
+1.5
+1.752
+2.5
+3
+4
+5
+6
+8
+16
+32
+64
+optimal α, S = .1
+restricted α, S = .1
+optimal α, S = 10 −3
+restricted α, S = 10 −3
+optimal α, S = 10 −6
+restricted α, S = 10 −6
+Fig. 3. Left: Bounds on the ratio Pr[f (D′) ∈ S]/ Pr[f (D) ∈ S] for Pr[f (D) ∈ S] ∈ { .1, 10−3, 10−6} for up to 100 iterations of a mixed mechanism
+(randomized response with p = .52, Laplace with λ = 20 and Gaussian with σ = 10). Each bound is computed twice: once for an optimal choice of α and
+once for α restricted to {1.5, 1.75, 2, 2.5, 3, 4, 5, 6, 8, 16, 32, 64, +∞}. The curves for two choices of α are nearly identical. Right: corresponding values of
+α in log scale.
+Critically, applying advanced composition theorems break s
+the convenient abstraction of privacy as a non-negative rea l
+number. Instead, the guarantee comes in the (ǫ, δ) form that
+effectively corresponds to a single point on an implicitly
+deﬁned curve. Composition of multiple, heterogeneous mech -
+anisms makes applying the composition rule optimally much
+more challenging, as one may choose various (ǫ, δ) points to
+represent their privacy (in the analysis, not during the mec h-
+anisms’ run time!). It begs the question of how to represent
+the privacy guarantee of a complex mechanism: distilling it
+to a single number throws away valuable information, while
+publishing the entire (ǫ, δ) curve shifts the problem to the
+aggregation step. (See Kairouz et al. [7] for an optimal boun d
+on composition of homogeneous mechanisms and Murtagh
+and V adhan [8] for hardness results and an approximation
+scheme for composition of mechanisms with heterogeneous
+privacy guarantees.)
+R´ enyi differential privacy restores the concept of a pri-
+vacy budget, thanks to its composition rule: RDP curves for
+composed mechanisms simply add up. Importantly, the α’s
+of (α, ǫ)-R´ enyi differential privacy do not change. If RDP
+statements are reported for a common set of α’s (which
+includes +∞, to keep track of pure differential privacy), RDP
+of the aggregate is the sum of the reported vectors. Since the
+composition theorem of Proposition 4 takes as an input the
+mechanism’s RDP curve, it means that the sublinear loss of
+privacy as a function of the number of queries will still hold .
+For an example of this approach we tabulate the bound
+on privacy loss for an iterative mechanism consisting of
+three basic mechanisms: randomized response, Gaussian, an d
+Laplace. Its RDP curve is given, in the closed form, by
+application of the basic composition rule to RDP curves of
+the underlying mechanisms (Table II). The privacy guarante e
+is presented in Figure 3 for three values of the baseline risk :
+.1, .001, and 10−6. For each set of parameters two curves
+are plotted: one for an optimal value of α from (1, +∞],
+the other for an optimal α restricted to the set of 13 values
+{1.5, 1.75, 2, 2.5, 3, 4, 5, 6, 8, 16, 32, 64, +∞}. The two curves
+are nearly identical, which illustrates our thesis that rep orting
+RDP curves for a restricted set of α’s preserves tightness of
+privacy analysis.
+VIII. C ONCLUSIONS AND OPEN QUESTIONS
+We put forth the proposition that R´ enyi divergence yields
+useful insight into analysis of differentially private mec ha-
+nisms. Among our ﬁndings
+• R´ enyi differential privacy (RDP) is a natural generaliza-
+tion of pure differential privacy.
+• RDP shares, with some adaptations, many properties that
+make differential privacy a useful and versatile tool.
+• RDP analysis of Gaussian noise is particularly simple.
+• A composition theorem can be proved based solely on
+the properties of RDP , which implies that RDP packs
+sufﬁcient information about a composite mechanism as
+to enable its analysis without consideration of its compo-
+nents.
+• Furthermore, an RDP curve may be sampled in just a few
+points to provide useful guarantees for a wide range of
+parameters. If these points are chosen consistently across
+multiple mechanisms, this information can be used to
+estimate aggregate privacy loss.
+Naturally, multiple questions remain open. Among those
+• As Lemma 1 demonstrates, the RDP curve of a differen-
+tially private mechanism is severely constrained. Making
+fuller use of these constraints is a promising direction,
+in particular towards formal bounds on tightness of RDP
+guarantees from select α values.
+• Proposition 10 (probability preservation) is not tight whe n
+Dα(P ‖Q) → 0. We expect that P (A) → Q(A) but the
+bound does not improve beyond P (A)(α−1)/α.
+ACKNOWLEDGMENTS
+We would like to thank Cynthia Dwork, Kunal Talwar, Salil
+V adhan, and Li Zhang for numerous fruitful discussions, the
+CSF reviewers, Nicolas Papernot and Damien Desfontaines fo r
+their helpful comments, and Mark Bun and Thomas Steinke
+for sharing a draft of [10].
+REFERENCES
+[1] C. Dwork, F. McSherry, K. Nissim, and A. D. Smith, “Calibr ating noise
+to sensitivity in private data analysis,” in Third Theory of Cryptography
+Conference, TCC 2006 , S. Halevi and T. Rabin, Eds. Springer, 2006,
+pp. 265–284.
+[2] C. Dwork, K. Kenthapadi, F. McSherry, I. Mironov, and M. N aor, “Our
+data, ourselves: Privacy via distributed noise generation ,” in Advances
+in Cryptography—Eurocrypt ’06 . Springer, 2006, pp. 486–503.
+[3] I. Mironov, O. Pandey, O. Reingold, and S. P . V adhan, “Com puta-
+tional differential privacy,” in Advances in Cryptology—CRYPTO 2009 ,
+S. Halevi, Ed., 2009, pp. 126–142.
+[4] A. De, “Lower bounds in differential privacy,” in Theory of
+Cryptography—9th Theory of Cryptography Conference, TCC 2 012,
+R. Cramer, Ed., 2012, pp. 321–338.
+[5] F. D. McSherry, “How many secrets do you have?”
+https://github.com/frankmcsherry/blog/blob/master/posts/2017-02-08.md,
+Feb. 2017.
+[6] C. Dwork, G. N. Rothblum, and S. V adhan, “Boosting and dif ferential
+privacy,” in 51st Annual IEEE Symposium on F oundations of Computer
+Science (FOCS) , L. Trevisan, Ed. IEEE, Oct. 2010, pp. 51–60.
+[7] P . Kairouz, S. Oh, and P . Viswanath, “The composition the orem for dif-
+ferential privacy,” in Proceedings of the 32nd International Conference
+on Machine Learning (ICML) , 2015, pp. 1376–1385.
+[8] J. Murtagh and S. V adhan, “The complexity of computing th e optimal
+composition of differential privacy,” in Theory of Cryptography—13th
+International Conference, TCC 2016-A, Part I , E. Kushilevitz and
+T. Malkin, Eds., 2016, pp. 157–175.
+[9] C. Dwork and G. N. Rothblum, “Concentrated differential privacy,”
+CoRR, vol. abs/1603.01887, 2016.
+[10] M. Bun and T. Steinke, “Concentrated differential priv acy: Simpliﬁca-
+tions, extensions, and lower bounds,” in Theory of Cryptography—14th
+International Conference, TCC 2016-B, Part I , M. Hirt and A. D. Smith,
+Eds., 2016, pp. 635–658.
+[11] M. Abadi, A. Chu, I. Goodfellow, H. B. McMahan, I. Mirono v,
+K. Talwar, and L. Zhang, “Deep learning with differential pr ivacy,” in
+Proceedings of the 2016 ACM SIGSAC Conference on Computer an d
+Communications Security (CCS) . ACM, 2016, pp. 308–318.
+[12] A. McGregor, I. Mironov, T. Pitassi, O. Reingold, K. Tal war, and S. V ad-
+han, “The limits of two-party differential privacy,” in 51st Annual IEEE
+Symposium on F oundations of Computer Science (FOCS) , L. Trevisan,
+Ed. IEEE, 2010, pp. 81–90.
+[13] A. Groce, J. Katz, and A. Y erukhimovich, “Limits of comp uta-
+tional differential privacy in the client/server setting, ” in Theory of
+Cryptography—8th Theory of Cryptography Conference, TCC 2 011,
+Y . Ishai, Ed., 2011, pp. 417–431.
+[14] M. Bun, Y . Chen, and S. P . V adhan, “Separating computati onal and
+statistical differential privacy in the client-server mod el,” in Theory
+of Cryptography—14th International Conference, TCC 2016- B, Part I ,
+M. Hirt and A. D. Smith, Eds., 2016, pp. 607–634.
+[15] D. Kifer and A. Machanavajjhala, “Pufferﬁsh: A framewo rk for math-
+ematical privacy deﬁnitions,” ACM Transactions on Database Systems
+(TODS), vol. 39, no. 1, pp. 3:1–3:36, Jan. 2014.
+[16] R. Bassily, A. Groce, J. Katz, and A. D. Smith, “Coupled- worlds privacy:
+Exploiting adversarial uncertainty in statistical data pr ivacy,” in 54th
+Annual IEEE Symposium on F oundations of Computer Science , 2013,
+pp. 439–448.
+[17] J. C. Duchi, M. I. Jordan, and M. J. Wainwright, “Local pr ivacy
+and statistical minimax rates,” in 54th Annual IEEE Symposium on
+F oundations of Computer Science (FOCS) . IEEE, Oct. 2013, pp. 429–
+438.
+[18] A. R´ enyi, “On measures of entropy and information,” in Proceedings of
+the fourth Berkeley symposium on mathematical statistics a nd probabil-
+ity, vol. 1, 1961, pp. 547–561.
+[19] T. van Erven and P . Harremo¨ es, “R´ enyi divergence and Kullback-Leibler
+divergence,” IEEE Transactions on Information Theory , vol. 60, no. 7,
+pp. 3797–3820, Jul. 2014, arxiv.org/abs/1206.2459.
+[20] F. D. McSherry, “Privacy integrated queries: an extens ible platform
+for privacy-preserving data analysis,” in Proceedings of the 2009 ACM
+SIGMOD International Conference on Management of Data , C. Binnig
+and B. Dageville, Eds., 2009, pp. 19–30.
+[21] F. Liese and I. V ajda, Convex Statistical Distances . Teubner, 1987.
+[22] O. Shayevitz, “On R´ enyi measures and hypothesis testing,” in 2011 IEEE
+International Symposium on Information Theory Proceeding s. IEEE,
+Jul. 2011, pp. 894–898.
+[23] A. Langlois, D. Stehl´ e, and R. Steinfeld, “GGHLite: Mo re efﬁcient
+multilinear maps from ideal lattices,” in Advances in Cryptology—
+EUROCRYPT 2014, P . Q. Nguyen and E. Oswald, Eds. Springer Berlin
+Heidelberg, 2014, pp. 239–256.
+[24] V . Lyubashevsky, C. Peikert, and O. Regev, “On ideal lat tices and
+learning with errors over rings,” J. ACM, vol. 60, no. 6, pp. 43:1–43:35,
+Nov. 2013.
+[25] Y . Mansour, M. Mohri, and A. Rostamizadeh, “Multiple so urce adapta-
+tion and the R´ enyi divergence,” in UAI ’09 Proceedings of the Twenty-
+Fifth Conference on Uncertainty in Artiﬁcial Intelligence . AUAI Press,
+Jun. 2009, pp. 367–374.
+APPENDIX
+For comprehensive exposition of properties of the R´ enyi
+divergence we refer to two recent papers [19], [22]. Here we
+recall and re-prove several facts useful for our analysis.
+Proposition 8 (Non-negativity). F or 1 ≤ α and arbitrary
+distributions P, Q
+Dα(P ‖Q) ≥ 0.
+Proof. Assume that α > 1. Deﬁne φ(x) ≜ x1−α and g(x) ≜
+Q(x)/P (x). Then
+Dα(P ‖Q) = 1 α − 1 log EP [φ(g(x))]
+≥ 1 α − 1 log φ(EP [g(x)])
+= 0
+by the Jensen inequality applied to the convex function φ. The
+case of α = 1 follows by letting φ to be log 1/x.
+Proposition 9 (Monotonicity). F or1 ≤ α < β and arbitrary
+P, Q
+Dα(P ‖Q) ≤ Dβ(P ‖Q).
+Proof (following [19]). Assume that α > 1. Observe that the
+function x ↦→ x
+α−1
+β−1 is concave. By Jensen’s inequality
+Dα(P ‖Q) = 1 α − 1 log EP
+( P (x)
+Q(x)
+)α−1
+= 1 α − 1 log EP
+( P (x)
+Q(x)
+)(β−1) α−1 β−1
+≤ 1 α − 1 log
+{
+EP
+( P (x)
+Q(x)
+)β−1} α−1 β−1
+= Dβ(P ‖Q).
+The case of α = 1 follows by continuity.
+The following proposition appears in Langlois et al. [23],
+generalizing Lyubashevsky et al. [24].
+Proposition 10 (Probability preservation [23]) . Let α > 1,
+P and Q be two distributions deﬁned over R with identical
+support, A ⊂ R be an arbitrary event. Then
+P (A) ≤ (exp[Dα(P ‖Q)] · Q(A))(α−1)/α .
+Proof. The result follows by application of H¨ older’s inequal-
+ity, which states that for real-valued functions f and g, and
+real p, q > 1, such that 1/p + 1/q = 1,
+‖f g‖1 ≤ ‖f ‖p‖g‖q.
+By setting p ≜ α, q ≜ α/(α − 1), f (x) ≜ P (x)/Q(x)1/q,
+g(x) ≜ Q(x)1/q, and applying H¨ older’s, we have
+∫
+A
+P (x) dx ≤
+(∫
+A
+P (x)αQ(x)1−α dx
+) 1
+α
+(∫
+A
+Q(x) dx
+) α−1
+α
+≤ exp[Dα(P ‖Q)](α−1)/αQ(A)(α−1)/α,
+completing the proof.
+The most salient feature of the bound is its (often non-
+monotone) dependency on α: as α approaches 1, Dα(P ‖Q)
+shrinks (by monotonicity of the R´ enyi divergence) but the
+power to which it is raised goes to 0, pushing the result in the
+opposite direction. Several our proofs proceed by ﬁnding th e
+optimal, or approximately optimal, α minimizing the bound.
+The R´ enyi divergence is not a metric: it is not symmetric
+and it does not satisfy the triangle inequality. A weaker var iant
+of the triangle inequality tying together the R´ enyi diverg ence
+of different orders does hold. Its general version is presen ted
+below.
+Proposition 11 (Weak triangle inequality) . Let P, Q, R be
+distributions on R. Then for α > 1 and for any p, q > 1
+satisfying 1/p + 1/q = 1 it holds that
+Dα(P ‖Q) ≤ α − 1/p α − 1 Dpα(P ‖R) + Dq(α−1/p)(R‖Q).
+Proof. By H¨ older’s inequality we have:
+exp[(α − 1)Dα(P ‖Q)]
+=
+∫
+R
+P (x)αQ(x)1−α dx
+=
+∫
+R
+P (x)α
+R(x)α−1/p
+R(x)α−1/p
+Q(x)α−1 dx
+≤
+{∫
+R
+P (x)pα
+R(x)pα−1 dx
+}1/p {∫
+R
+R(x)qα−q/p
+Q(x)qα−q dx
+}1/q
+= exp[(α − 1/p)Dpα(P ‖R)]·
+exp[(α − 1)Dqα−q/p(R‖Q)].
+By taking the logarithm and dividing both sides by α − 1 we
+establish the claim.
+Several important special cases of the weak triangle inequa l-
+ity can be obtained by ﬁxing parameters p and q (compare it
+with [25, Lemma 12] and [23, Lemma 4.1]):
+Corollary 4. F orP, Q, R with common support we have
+1) Dα(P ‖Q) ≤ α−1/2 α−1 D2α(P ‖R) + D2α−1(R‖Q).
+2) Dα(P ‖Q) ≤ α α−1 D∞(P ‖R) + Dα(R‖Q).
+3) Dα(P ‖Q) ≤ Dα(P ‖R) + D∞(R‖Q).
+4) Dα(P ‖Q) ≤ α−α/β α−1 Dβ(P ‖R) + Dβ(R‖Q), for some
+explicit β = 2α − .5 + O(1/α).
+Proof. All claims follow from the weak triangle inequality
+(Proposition 11) where p and q are chosen, respectively, as
+1) p = q = 2.
+2) p → ∞ and q ≜ p/(p − 1) → 1.
+3) q → ∞ and p ≜ q/(q − 1) → 1.
+4) such that αp = αq − 1 and 1/p + 1/q = 1.
+In the last case β ≜ pα = 2α − .5 + O(1/α).

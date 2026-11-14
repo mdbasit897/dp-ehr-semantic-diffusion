@@ -1,0 +1,92 @@
+{
+  "8": {
+    "noise_0.0": {
+      "vocab_codes": 100.0,
+      "train_rows_diag_1": 100.0,
+      "train_rows_diag_2": 100.0,
+      "train_rows_diag_3": 100.0,
+      "train_unique_codes": 100.0
+    },
+    "noise_0.1": {
+      "vocab_codes": 99.14396887159533,
+      "train_rows_diag_1": 99.34002628708856,
+      "train_rows_diag_2": 99.1023238904891,
+      "train_rows_diag_3": 99.19460835034538,
+      "train_unique_codes": 99.2691839220463
+    },
+    "noise_0.25": {
+      "vocab_codes": 80.07782101167315,
+      "train_rows_diag_1": 81.97376884141056,
+      "train_rows_diag_2": 81.21032467350877,
+      "train_rows_diag_3": 79.174473559104,
+      "train_unique_codes": 78.80633373934226
+    },
+    "noise_0.5": {
+      "vocab_codes": 29.961089494163424,
+      "train_rows_diag_1": 32.60158281831148,
+      "train_rows_diag_2": 31.085880477641993,
+      "train_rows_diag_3": 30.962834531166976,
+      "train_unique_codes": 28.745432399512787
+    }
+  },
+  "16": {
+    "noise_0.0": {
+      "vocab_codes": 100.0,
+      "train_rows_diag_1": 100.0,
+      "train_rows_diag_2": 100.0,
+      "train_rows_diag_3": 100.0,
+      "train_unique_codes": 100.0
+    },
+    "noise_0.1": {
+      "vocab_codes": 99.92217898832685,
+      "train_rows_diag_1": 99.99440700243295,
+      "train_rows_diag_2": 99.96084901703067,
+      "train_rows_diag_3": 99.96923851338124,
+      "train_unique_codes": 100.0
+    },
+    "noise_0.25": {
+      "vocab_codes": 98.75486381322958,
+      "train_rows_diag_1": 98.78631952795101,
+      "train_rows_diag_2": 98.3248972286697,
+      "train_rows_diag_3": 98.47311166419642,
+      "train_unique_codes": 99.02557856272838
+    },
+    "noise_0.5": {
+      "vocab_codes": 84.98054474708171,
+      "train_rows_diag_1": 83.84462652758747,
+      "train_rows_diag_2": 82.84627646186973,
+      "train_rows_diag_3": 81.238289661344,
+      "train_unique_codes": 83.92204628501827
+    }
+  },
+  "32": {
+    "noise_0.0": {
+      "vocab_codes": 100.0,
+      "train_rows_diag_1": 100.0,
+      "train_rows_diag_2": 100.0,
+      "train_rows_diag_3": 100.0,
+      "train_unique_codes": 100.0
+    },
+    "noise_0.1": {
+      "vocab_codes": 100.0,
+      "train_rows_diag_1": 100.0,
+      "train_rows_diag_2": 100.0,
+      "train_rows_diag_3": 100.0,
+      "train_unique_codes": 100.0
+    },
+    "noise_0.25": {
+      "vocab_codes": 100.0,
+      "train_rows_diag_1": 99.89373304622613,
+      "train_rows_diag_2": 99.70636762773009,
+      "train_rows_diag_3": 99.8545820632568,
+      "train_unique_codes": 100.0
+    },
+    "noise_0.5": {
+      "vocab_codes": 98.59922178988327,
+      "train_rows_diag_1": 98.7387790486311,
+      "train_rows_diag_2": 97.82712044520261,
+      "train_rows_diag_3": 97.89143991722364,
+      "train_unique_codes": 99.39098660170524
+    }
+  }
+}

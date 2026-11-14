@@ -1,0 +1,2679 @@
+DP-TLDM: Differentially Private Tabular Latent
+Diffusion Model
+Chaoyi Zhu1[0000−0001−6895−7237] , Jiayi Tang1[0009−0005−4827−6406] , Juan F.
+Pérez3[0000−0003−4732−1621] , Marten van Dijk4[0000−0001−9388−8050] , and Lydia
+Y. Chen1,2⋆[0000−0002−4228−6735]
+1
+
+arXiv:2403.07842v2 [cs.LG] 21 Jul 2025
+
+TU Delft, Delft, Netherlands
+c.zhu-2@tudelft.nl, j.tang-14@student.tudelft.nl
+2
+University of Neuchâtel, Neuchâtel, Switzerland
+lydiaychen@ieee.org
+3
+Universidad de los Andes, Bogotá, Colombia
+jf.perez33@uniandes.edu.co
+4
+Centrum Wiskunde & Informatica, Amsterdam, Netherlands
+marten.van.dijk@cwi.nl
+
+Abstract. Synthetic data from generative models emerges as the privacypreserving data sharing solution. Such a synthetic data set shall resemble
+the original data without revealing identifiable private information. Till
+date, the prior focus on limited types of tabular synthesizers and small
+number of privacy attacks, particularly on Generative Adversarial Networks, and overlooks membership inference attacks and defense strategies, i.e., differential privacy. Motivated by the conundrum of keeping
+high data quality and low privacy risk of synthetic data tables, we propose DP-TLDM, Differentially Private Tabular Latent Diffusion Model,
+which is composed of an autoencoder network to encode the tabular data
+and a latent diffusion model to synthesize the latent tables. Following the
+emerging f -DP framework, we apply DP-SGD to train the auto-encoder
+in combination with batch clipping and use the separation value as the
+privacy metric to better capture the privacy gain from DP algorithms.
+Our empirical evaluation demonstrates that DP-TLDM is capable of achieving a meaningful theoretical privacy guarantee while also significantly
+enhancing the utility of synthetic data. Specifically, compared to other
+DP-protected tabular generative models, DP-TLDM improves the synthetic
+quality by an average of 35% in data resemblance, 15% in the utility for
+downstream tasks, and 50% in data discriminability, all while preserving
+a comparable level of privacy risk.
+
+Keywords: synthetic tabular data, deep generative models, differential privacy
+
+1
+
+Introduction
+
+High-quality synthetic data obtained from generative models are increasingly
+used to augment and substitute real data, boosting data utility for individuals
+⋆
+
+Corresponding Author.
+
+2
+
+Chaoyi Zhu, Jiayi Tang, Juan F. Pérez, Marten van Dijk, and Lydia Y. Chen
+
+and enterprises [2, 6, 7]. As synthetic data resembles real data, it can be used
+to accelerate data-driven knowledge discovery and still abide by data protection
+regulations, e.g., GDPR [16], which restricts the collection and accessibility of
+real data. A key requirement for the adoption of these models in the industry is their ability to preserve the privacy of the real data [49, 19]. Consider
+for instance medical institutes that own a subset of patients’ data that cannot
+be shared freely and are subject to lengthy regulatory auditing. Alternatively,
+through a trusted party that first trains the generative model, a complete set of
+patients’ synthetic data can be generated and distributed to all institutes that
+in turn design their own medical analysis based on these data. While the focus
+of generative models lies on producing synthetic data highly similar to and indiscernible from the real data, a rising concern is the real data privacy leakage
+caused by the synthetic data [5, 27, 14]. These studies highlight privacy vulnerabilities associated with synthetic data across specific domains, especially in
+image processing, and pertain to various generative models, including Bayesian
+networks, generative adversarial networks (GANs), and, more recently, diffusion
+processes. These privacy risks are materialized in attacks that are able to obtain
+training data, under various assumptions on the availability of model knowledge,
+i.e., white-box v.s. black-box attacks.
+In the tabular data domain, Anonymeter [19] is the first framework that focuses on the privacy and utility trade-off of synthetic tables and introduces three
+privacy attacks relevant to tabular data: singling out attacks, linkability attacks,
+and attribute inference attacks. While it sheds light on quantifying the privacyutility trade-off, [19] focuses on tabular GAN models, i.e., CTGANs [48], leaving
+the question of how this tradeoff behaves for different tabular generative models
+unaddressed. More importantly, the critically important category of Membership
+Inference Attacks (MIA) [21, 9, 33], which present stronger adversarial assumptions and infer whether specific data records are present in the training set, is
+overlooked. Last but not least, the impact of adopting privacy-enhancing strategies, such as differential privacy, on synthetic tabular data is largely unexplored
+by prior art.
+Differential privacy (DP) [15] has received much attention as a solution to
+the problem of preserving individual privacy when releasing data. To incorporate DP in the training of deep neural models with stochastic gradient descent
+(SGD), DP-SGD [1] obfuscates gradient updates by adding calibrated statistical
+noise that is controlled by a privacy budget. There are two main DP analysis
+frameworks, (ϵ, δ)-DP [15], and emerging f-DP [13], where the former uses ϵ to
+define the privacy budget and the latter uses the separation value, which is the
+distance between the actual trade-off function of false positive and false negative
+and the ideal one, where no privacy leaks. A smaller privacy budget or separation value leads to adding more obfuscation noise to the gradients, degrading the
+performance of the underlying models. It is a long-standing challenge to apply
+meaningful ϵ or separation value while achieving satisfactory learning outcomes
+for image classification [1] and synthesizing [28]. The privacy enhancement of
+
+DP-TLDM: Differentially Private Tabular Latent Diffusion Model
+
+3
+
+DP on tabular generative models is yet to be explored, especially concerning
+different genres of generative models.
+Based on the insights from our empirical study, we propose a novel differentially private latent tabular diffusion model, DP-TLDM, composed of an autoencoder and a diffusion model. Different from the existing TabDDPM, we first
+encode the tabular data into a continuous latent space, using the autoencoder
+network. This brings the advantage of a unified and compact representation of
+categorical variables, in contrast to the typical one-hot encoding. We then use the
+latent representation as input to the backbone diffusion model, which captures
+the data synthesis as a sequence of denoising processes [30]. To guard the proposed latent tabular diffusion against privacy attacks, we train the auto-encoder
+using DP-SGD. We follow the f -DP framework [13], which provides a precise
+parameterization of DP-SGD, specifically through the separation measure — a
+metric quantifying the maximum difference between false positive and false negatives when comparing a random guess and DP-protected algorithm. Thanks to
+the post-processing guarantees of DP, the backbone latent diffusion training is
+also protected by the DP. We extensively evaluate the proposed DP-TLDM against
+DP-CTGAN and DP-TabDDPM, where DP-SGD is used to train CTGAN and
+TabDDPM, showing a remarkable performance — reducing the privacy risk especially against MIA while maintaining a significant high data utility compared
+to the other two synthesizers. We make the following concrete contributions:
+– We design DP-TLDM, a novel latent tabular diffusion model trained by DP-SGD
+that uses batch clipping on gradients and Gaussian noising mechanism. Our
+approach leverages the f -DP framework, where we propose a new theoretical
+privacy metric, termed separation, to enhance privacy guarantees.
+– Our evaluation of DP-TLDM against DP-CTGAN and DP-TabDDPM shows that
+DP-TLDM can effectively reduce the privacy risks while maintaining high synthetic data quality across all privacy budget values. As a result DP-TLDM displays similar privacy risks levels than other synthesizers, but outperforms them
+by an average of 35% in data resemblance, 15% in the utility for downstream
+tasks, and a 50% in data discriminability.
+
+2
+
+Related Studies
+
+In this section, we provide a general overview of the generative models and
+privacy on the tabular data.
+Tabular generative models Current state-of-the-art introduces several
+deep generative models for tabular data synthesis. TableGAN [36] implements an
+auxiliary classification model along with discriminator training to enhance column dependency in the synthetic data. CTGAN [48] improves data synthesis by
+introducing several preprocessing steps for categorical, continuous or mixed data
+types which encode data columns into suitable form for GAN training. The conditional vector designed by CTGAN [48] and later improved by Ctab-GAN [51]
+also helps the GAN training to reduce mode-collapse on minority categories.
+Drawback of these methods is also clear that there is loss of information during
+
+4
+
+Chaoyi Zhu, Jiayi Tang, Juan F. Pérez, Marten van Dijk, and Lydia Y. Chen
+
+the transformation from table to latent vector. Therefore, GAN cannot learn
+the knowledge from the information that loses during this compression. TabDDPM [30] is based on denoising diffusion probabilistic models (DDPM) [22],
+it uses two different diffusion models to synthesize categorical and continuous
+columns. Privacy attacks Despite the impressive performance and application
+of deep generative models, recent works have also raised significant concerns regarding the potential privacy risks of these models. A vast body of related studies
+on privacy attacks can be categorized by various attack types, including (i)
+membership inference attacks (MIA) [38, 5, 9, 21], inferring whether a certain
+data record is in the training set; (ii) attribute inference attacks [20, 19], deducing sensitive attributes of the training data; (iii) replication attacks [5, 26, 39],
+reproducing the training data or hidden generative models; (iv) adversarial attacks [42, 32, 17], deceiving generative models through crafted input data at the
+inference stage. Membership inference attacks can be further categorized
+into white-box, no-box and black-box attacks based on the availability of model
+information. In white-box attacks, where attackers have access to the internals of
+generators, several works [5, 27, 52] have proposed loss-based techniques for conducting MIA on diffusion models. Black-box setting assumes the prior knowledge
+of attackers is limited only to generated samples [52, 46].
+Privacy enhancing methodologies have been studied to address potential
+privacy risks. DP-SGD and its variants have been widely adopted for privately
+training deep generative models. DPGAN [47] applies the DP-SGD algorithm
+directly to the discriminator component within GANs. In contrast, GS-WGAN
+[8] implements DP-SGD on the gradients transferred from the discriminator
+to the generator. The utility of DP-SGD is also extended beyond GANs and
+applied in normalizing flows for tabular data synthesis [44, 31]. Moreover, in the
+context of emerging diffusion models, adaptions of DP-SGD are considered as
+well. One study [12] applied the classic DP-SGD algorithm with one modification
+involving sampling multiple time steps of a single data point when computing
+the loss. Building on this, another study [18] further presented the effectiveness
+of three other techniques, namely pre-training, augmentation multiplicity, and
+modified time step sampling. While DP-SGD is deemed a strong countermeasure
+for privacy leaks, it comes at the cost of sample quality and longer training times.
+
+3
+
+Empirical Analysis
+
+In this section, we put our risk-utility quantification framework described in Appendix B.3 to the test on publicly available datasets that have been extensively
+employed in tabular data analysis and synthesis.
+3.1
+
+Datasets
+
+We employ four datasets, two small (up to 20000 samples) and two larger. Since
+small datasets usually make models prone to overfitting, by comparing these
+datasets, we can understand how dataset size and overfitting affect the quality
+
+DP-TLDM: Differentially Private Tabular Latent Diffusion Model
+
+5
+
+and privacy of synthetic data. Some characteristics of the datasets are listed in
+Table 4 in the appendix.
+The Loan dataset [3] contains demographic information on 5000 customers.
+It holds 14 features divided into 4 different measurement categories, including binary, interval, ordinal, and nominal features. The Housing dataset [43] relates
+to houses in a given California district and provides summary statistics based
+on the 1990 Census data. It comprises 20,640 instances with 1 categorical and
+9 numerical features and a total of 207 missing values. The Adult dataset [4]
+contains information on individuals’ annual incomes and related variables. It
+consists of 48842 instances with 14 mixed datatype features in total, and a total
+of 6465 missing values. The Cardiovascular Heart Disease dataset [11] contains detailed information on the risk factors for cardiovascular disease, including
+70000 instances with 13 mixed-type columns.
+For all datasets, each synthesizer generated a synthetic dataset with the
+same size as the training dataset for evaluation. For the privacy evaluation, 1000
+records are randomly sampled from each training set for every attack.
+3.2
+
+Privacy-utility Trade-off
+
+Table 3 presents detailed results quantifying both utility and risk aspects of synthetic data for all four datasets employing the five generative models described
+in Appendix B.1. We present the three utility metrics discussed before (i.e., resemblance, discriminability, and utility), where a higher score indicates better
+performance, as well as the privacy risk for the four attacks considered (Singling
+out, Linkability, AIA, MIA), where a lower risk indicates better performance.
+Due to space reasons, we keep the detailed statistics of the five MIA attacks in
+the appendix. Comparing the synthesizers, TabDDPM generates synthetic
+data of the highest quality, outperforming other synthesizers. Across all four
+datasets, TabDDPM consistently secures top-three rankings in terms of resemblance, discriminability, and utility. CopulaGAN displays very good results in
+resemblance and discriminability but scores relatively low in utility. The Gaussian Copula sits at the other end of the spectrum, being outperformed by the
+other synthesizers across all datasets.
+Despite the excellent performance of TabDDPM in generating high-quality
+synthetic data, it presents the highest risk, particularly in relation to Linkability
+and MIA. Its risk is especially high in terms of MIA attacks, where it displays a
+significantly higher risk than the other synthesizers.
+On the contrary, the GAN family and Gaussian Copula, while not achieving
+superior synthetic data quality, showcase greater resilience to Linkability, AIA,
+and MIA attacks. This suggests that:
+Synthetic data with higher quality tend to closely resemble the original data,
+potentially resulting in heightened exposure of the genuine data and increased
+susceptibility to exploitation by attackers, especially shown in TabDDPM.
+Across all types of attacks, AIA and MIA consistently display greater efficacy, as evidenced by their higher average risk observed across the four datasets.
+
+6
+
+Chaoyi Zhu, Jiayi Tang, Juan F. Pérez, Marten van Dijk, and Lydia Y. Chen
+Dataset
+
+Method
+
+Quality Score ↑
+Privacy Risk ↓
+Resem. Discri. Utility S-out Link AIA MIA
+
+CopulaGAN
+CTGAN
+ADS-GAN
+GC
+TabDDPM
+
+92
+92
+93
+86
+98
+
+95
+85
+95
+82
+100
+
+70
+93
+73
+78
+97
+
+52.81 2.31 6.98 2.86
+54.90 0.00 8.11 2.86
+17.23 0.00 0.00 22.86
+28.68 0.00 0.00 5.72
+26.31 2.23 16.68 45.72
+
+CopulaGAN
+CTGAN
+ADS-GAN
+Housing
+GC
+TabDDPM
+
+94
+94
+93
+91
+96
+
+90
+92
+87
+84
+98
+
+62
+64
+74
+32
+93
+
+8.14 0.00 1.54 20.00
+12.55 0.45 0.00 20.00
+1.73 1.43 0.98 48.58
+4.16 0.00 0.00 5.72
+1.30 0.16 0.00 88.58
+
+CopulaGAN
+CTGAN
+ADS-GAN
+Adult
+GC
+TabDDPM
+
+93
+90
+88
+80
+96
+
+97
+79
+59
+50
+98
+
+81
+83
+83
+56
+98
+
+10.25 0.05 5.08 17.14
+20.18 0.55 3.16 10.00
+19.74 0.00 0.00 20.00
+32.80 0.38 2.86 8.58
+22.72 0.46 0.00 94.28
+
+CopulaGAN
+CTGAN
+ADS-GAN
+Cardio
+GC
+TabDDPM
+
+87
+84
+90
+81
+95
+
+93
+68
+71
+63
+99
+
+96
+97
+100
+86
+100
+
+66.54 1.13 28.75 0.00
+62.04 1.11 24.07 11.42
+59.76 0.89 15.21 31.42
+61.02 0.44 6.30 22.86
+60.77 1.31 23.08 94.28
+
+Loan
+
+Table 1: Quantification of Risk-Utility for Five Generative Models Across Various
+Datasets. Here, “Resem.” stands for Resemblance,“Distrim.” refers to Discriminability, “S-out” denotes singling out attacks, and ”Link” represents linkability
+attacks.
+
+Notably, Linkability, AIA, and MIA attacks consistently manifest more detrimental effects on synthesizers that demonstrate superior utility, such as TabDDPM
+and ADS-GAN. Conversely, the Singling Out attack emerges as the predominant
+threat to synthesizers with lower utility, as exemplified by Gaussian Copula and
+Copula GAN.
+This divergence underscores the intricate vulnerabilities of synthesizers to
+distinct attack methodologies. While Linkability, AIA, and MIA generally rely
+on the comprehensive attributes of synthetic data, the Singling Out Attack is
+based upon identifying outlier values within the synthetic dataset. This suggests
+that:
+Synthetic data of suboptimal quality may disclose more information about outliers to potential attackers as in Singling Out attacks. Conversely, high-quality
+synthetic data are prone to reveal more comprehensive and overall information
+of the original data as shown in Linkability, AIA and MIA attacks.
+Regarding MIA strategies, notable effectiveness is achieved by the NaiveGroundhog (NG), HistGroundhog (HG), and Closest Distance-Hamming (CDH) strategies, which are able to reach success rates of 60% or higher in some
+cases. These results are detailed in Table 5 in Appendix D.1. Remarkably, HistGroundhog consistently outperforms other MIA strategies when applied to the
+TabDDPM synthesizer. In contrast, the NaiveGroundhog and Closest DistanceHamming strategies demonstrate better efficacy when employed on other synthesizers.
+
+DP-TLDM: Differentially Private Tabular Latent Diffusion Model
+
+7
+
+In contrast, Closest Distance-L2 (CD-L) and Kernel Estimator (KE) strategies, exhibit a comparatively lower level of effectiveness. Given that half of the
+target records for MIA are from the training data, and both strategies consistently attain success rates close to 50%, the performance of these two strategies
+closely aligns with random guessing. This observation underscores the nuanced
+variations in the efficacy of MIA strategies for different synthesizer models. It
+indicates that:
+Sophisticated shadow modeling approaches (HistGroundhog) exhibit heightened
+effectiveness when applied to high-quality synthetic data. In contrast, simpler shadow modeling methods (NaiveGroundhog) and distance-based strategies
+(Closest Distance-Hamming) may prove more effective when the synthetic data
+quality is suboptimal.
+Across all data sets, the Linkability attack demonstrates higher average
+privacy risk, particularly when applied to smaller datasets such as Loan and
+Housing. As for other attacks, trends related to different dataset sizes are less
+evident.
+In terms of synthetic data utility, larger datasets (Adult and Cardio) exhibit,
+on average, lower resemblance and discriminability scores compared to smaller
+ones (Loan and Housing). These findings prompt that larger datasets pose more
+challenges to the synthesizers, as increased dataset sizes may introduce greater
+diversity and complexity, thereby making data synthesis more difficult.
+However, the utility scores are higher when dataset sizes increase. This phenomenon may be attributed to the fact that the utility metric is measured on
+the performance of downstream machine learning tasks, which are inherently
+influenced by the size of training data. In our experiments, the synthetic dataset
+size remains the same as the corresponding real dataset. Consequently, small
+real datasets result in small synthetic datasets, which may potentially engender
+suboptimal performance in machine learning tasks and lower utility scores.
+This leads us to conclude that in our experiments:
+The larger datasets are more challenging with regard to the data synthesis task
+and potentially less vulnerable to adversarial privacy attacks.
+
+4
+
+DP-TLDM
+
+In this section, we introduce our latent tabular diffusion model (DP-TLDM), which
+effectively incorporates robust privacy protections by integrating Differential Privacy (DP) techniques. Illustrated in Figure 1, our model consists of two components: the Autoencoder and the Latent Diffusion Model. Initially, the autoencoder performs the task of encoding both continuous and categorical features
+in the original tabular data into a unified latent space, meanwhile ensuring DP
+protection is applied throughout this transformation. Subsequently, the Latent
+Diffusion Model conducts a Gaussian diffusion process within the latent space.
+The essential background of diffusion models for tabular data is introduced
+in Section 4.1. Following this, in Section 4.2, we delineate the motivation behind
+
+8
+
+Chaoyi Zhu, Jiayi Tang, Juan F. Pérez, Marten van Dijk, and Lydia Y. Chen
+Latent space
+
+Original tabular
+data space
+
+Forward process
+
+DP
+protection
+
+...
+
+...
+
+...
+
+...
+
+Normal
+distribution
+heads
+
+Multinomial
+distribution
+heads
+
+DP
+protection
+Reverse process
+
+Autoencoder
+
+Latent Diffusion Model
+
+Fig. 1: The latent tabular diffusion model. Given the original tabular data with
+both continuous and categorical features, the autoencoder first encodes both
+features into a cohesive latent space, with the protection of Differential Privacy
+(DP). The Latent Diffusion Model then executes a Gaussian diffusion process
+within the latent space.
+
+the development of our latent tabular diffusion model, as well as details regarding
+the two components. Furthermore, the inclusion of DP-enhanced training and
+Differential Privacy measures are presented in Sections 4.4 and 4.3, respectively.
+4.1
+
+Diffusion Primer
+
+Diffusion models work with a forward process perturbing the data into Gaussian
+noise and a reverse process learning to recover the data from the pure noise.
+Typically, given the original data x0 , and a total of T steps, the forward
+process q(xt |xt−1 ) at step t is modeled as a Markov chain that adds pure noise
+to the data. The whole forward process eventually ends at a simple distribution
+(e.g., standard Gaussian distribution) p(xT ). The reverse process, starting at
+p(xT ), is another Markov Chain with learned transitions pθ (xt−1 |xt ), which are
+unknown and estimated by a neural network.
+In the realm of modeling tabular data, the inherent heterogeneity among
+features necessitates tailored approaches for accurate modeling. TabDDPM [30]
+addresses this challenge by adopting different methods for noising and denoising
+continuous and categorical features, as shown in Figure 2. TabDDPM employs
+Gaussian diffusion following [22], where the forward process gradually adds Gaussian noise to the input data, which eventually ends at pcon (xT ) = N (xT ; 0, I).
+Conversely, in the reverse process, a neural network is trained to predict the
+added noise, thereby facilitating the denoising of the data.
+Meanwhile, categorical features are handled using Multinomial diffusion, as
+proposed by [23], with each categorical feature having a distinct Multinomial dif-
+
+DP-TLDM: Differentially Private Tabular Latent Diffusion Model
+
+Normalization
+Transformation
+
+Gaussian diffusion on continuous features
+
+One-hot
+Encoder
+
+Multinomial diffusion on categorical features
+
+...
+...
+...
+...
+...
+...
+
+9
+
+...
+...
+...
+...
+...
+...
+
+Fig. 2: The architecture of TabDDPM where different methods are adopted for
+continuous and discrete features separately. Continuous features are handled by
+the Gaussian diffusion process, whereas categorical features are one-hot encoded
+and diffused using the Multinomial diffusion process.
+
+fusion process. For a categorical feature with K classes, during the forward process, uniform noise over the K classes is applied to corrupt the one-hot encoded
+categorical feature, ending at the categorical distribution pdis (xT ) = C(xT ; 1/K).
+Subsequently, the reverse process leverages a neural network to predict the probability vector to recover the noised data.
+TabDDPM employs one multi-layer neural network for both the Gaussian
+diffusion and the Multinomial diffusions. The input to the network is the concatenated representation of both the normalized continuous features and one-hot
+encoded categorical features. The output has the same dimensionality as the input, with the first few coordinates being the predicted Gaussian noise and the
+rest being the predictions of probability vectors. The model is trained by minimizing a sum of the mean-squared error for the Gaussian diffusion and the KL
+divergences for each multinomial diffusion.
+4.2
+
+Tabular Latent Diffusion Model (TLDM)
+
+While different diffusion processes for continuous and categorical features in
+TabDDPM underscore a strategy to accommodate the diverse nature of tabular data, there are two potential drawbacks. First, the utilization of one-hot
+encoded representations for categorical columns in tabular data introduces significant complexity. For instance, in the Adult dataset, the Educational Level
+column consists of 16 distinct categories, resulting in the transformation of a
+single column into a one-hot encoded feature vector with a dimensionality of 16.
+Second, the separation and discrepancy in the diffusion processes for continuous and categorical features could also lead to a potential loss of inter-feature
+relationships and dependencies. By treating continuous and categorical features
+with independent diffusion processes, the model may overlook the intricate correlations that could exist between features.
+
+10
+
+Chaoyi Zhu, Jiayi Tang, Juan F. Pérez, Marten van Dijk, and Lydia Y. Chen
+
+To address the mentioned limitations, we propose the latent tabular diffusion
+model following [37]. In our latent tabular diffusion model, both the continuous
+and categorical features are transferred to a unified continuous latent space by
+training an autoencoder. Subsequently, a unified diffusion model is deployed to
+noise and denoise the continuous latent features. The decoder component of the
+autoencoder is then employed to convert the denoised latent representation back
+to the original features.
+Consequently, our model mitigates the sparsity and dimensional complexity
+associated with the one-hot encoding technique used in TabDDPM. With a unified continuous latent space, the diffusion model benefits from a more compact
+and streamlined input structure. Besides, jointly embedding both types of features into a latent representation also facilitates the preservation of inter-feature
+correlations within the original data.
+Incorporating the autoencoder component provides an additional benefit in
+safeguarding the model through differential privacy (DP). In DP, a limited number of training epochs is set for a certain privacy budget. By decoupling the
+training procedures of the autoencoder and diffusion model components in our
+model, we are able to introduce DP mechanisms specifically to the training phase
+of the autoencoder. Thereby, only the autoencoder component will undergo a
+reduction in training epochs while the diffusion model can still be sufficiently
+trained. This deliberate separation of training procedures effectively balances
+privacy preservation and model efficacy for generating tabular data.
+Autoencoder The autoencoder component in our model comprises two parts:
+the encoder E and the decoder D. Initially, given the original tabular data X,
+containing both continuous and categorical features, the encoder E jointly transforms the entire X into a continuous latent representation Z = E(X). Subsequently, the decoder D reconstructs the latent representation Z back into the
+original data space, yielding X̃ = D(Z).
+To handle the heterogeneity of features in tabular data, rather than treating
+continuous and categorical features with separate diffusion processes like TabDDPM, we add distinct heads in the output layer of the decoder to map each
+feature to a probability distribution.
+For continuous features X con , the Gaussian distribution is chosen and the
+head outputs the mean and variance of the distribution, representing the spread
+of different feature values. For categorical features X cat , the distribution head
+is a multinomial distribution and each node outputs probabilities corresponding
+to different categories.
+To train the autoencoder, we follow the common setting in Variational AutoEncoders [29], minimizing as loss function the negative Evidence Lower-Bound
+(ELBO), defined as
+LAE = Ez∼qE (z|x) [− log pD (x|z)] + DKL (qE (z|x)||p(z)).
+Here qE (z|x) is the posterior distribution of the latent space given the input X
+after the encoder E, and pD (x|z) is the output distribution of the decoder D
+
+DP-TLDM: Differentially Private Tabular Latent Diffusion Model
+
+11
+
+given the latent space Z. DKL refers to the KL-divergence and p(z) is a fixed
+prior distribution over the latent space Z. By setting p(z) to a standard Gaussian
+distribution, the KL-divergence term serves as a regularizer that helps to avoid
+arbitrarily high-variance latent spaces.
+Latent Diffusion Model Once the input is mapped into the continuous latent space Z, a Gaussian diffusion process is the next component of the model.
+Within this process, for a latent variable z 0 generated by the encoder E, the
+forward process in the diffusion model gradually adds Gaussian noise to the latent variable. Formally, with a total of T timesteps and a predefined variance
+schedule β 1 , . . . , β T , the forward process at timestep t is
+p
+q(z t |z t−1 ) = N (z t ; 1 − β t z t−1 , β t I).
+Notably, the sampling z t at an arbitrary timestep t can be expressed in closed
+form as
+√
+(1)
+q(z t |z 0 ) = N (z t ; ᾱt z 0 , (1 − ᾱt )I),
+Q
+t
+where αt = 1 − β t and ᾱt = s=1 αs .
+The progressive forward process eventually converges to a pure noise space,
+characterized by a standard Gaussian distribution p(z T ) = N (z T ; 0, I). Subsequently, the reverse process pθ (z t−1 |z t ) is another Markov Chain with learned
+Gaussian transitions starting at p(z T ).
+To learn the reverse denoising transitions, we adopt the methodology proposed in [22]. The crux of this approach involves estimating the added noise.
+Thus, the training objective of the diffusion component is formulated as minimizing the loss
+h
+i
+LDF = Et,z0 ,ϵ
+
+ϵ − ϵθ (z t , t)
+
+2
+
+.
+
+where ϵ is the true noise and ϵθ is the estimated noise given the sampling z t and
+timestep t.
+4.3
+
+Differential Privacy Framework
+
+To introduce a privacy protection in the latent space we employ the f -DP framework [13] since it is capable to provide better bounds on the privacy leakage
+under composition, which is key in the training of neural models, which is done
+iteratively by means of stochastic gradient descent. These better bounds result
+in a more faithful privacy-utility tradeoff analysis.
+f -DP background In our paper, we adopt the f -DP framework to elevate
+privacy protection. This approach offers a clearer and more intuitive privacy
+explanation, encapsulating all necessary details to derive established DP metrics.
+Moreover, f -DP achieves a tighter privacy bound than traditional (ε, δ)-DP,
+allowing for a more precise privacy evaluation [13, 45].
+
+12
+
+Chaoyi Zhu, Jiayi Tang, Juan F. Pérez, Marten van Dijk, and Lydia Y. Chen
+
+Differential Privacy (DP), as introduced by Dwork et al. [15], is a foundational
+framework for preserving the privacy of individuals’ data within datasets. It
+quantifies the impact of an individual’s data on the output of a randomized
+algorithm, ensuring minimal influence and thus protecting privacy.
+In the (ε, δ)-DP framework, a randomized mechanism M : D → R, where
+D is the domain and R the range, achieves (ε, δ)-DP if for any two neighboring
+datasets D and D′ , differing by only a single record, it holds that
+Pr(M(D) ∈ S) ≤ eε Pr(M(D′ ) ∈ S) + δ,
+where S is a subset of possible outputs. The parameters ε and δ quantify the
+privacy level, with lower values indicating stronger privacy guarantees.
+Transitioning from traditional (ε, δ)-DP analysis, the f -DP framework, proposed in [13], offers a refined perspective that relies on framing the adversary’s
+challenge as a hypothesis testing problem. This framework introduces a trade-off
+function f that represents the trade-off between false negatives (FN) and false
+positives (FP) in distinguishing between datasets D and D′ .
+The FN and FP errors are defined as
+αϕ = EM(D)∈S [ϕ(S)]
+
+and βϕ = 1 − EM(D′ )∈S [ϕ(S)],
+
+where ϕ ∈ [0, 1] denotes the rejection rule applied to the output of the DP
+mechanism M. The trade-off function is given by
+T (M(D), M(D′ ))(α) = inf {βϕ : αϕ ≤ α},
+ϕ
+
+for a significance level α ∈ [0, 1], signifying the optimal trade-off between FN
+and FP errors. A mechanism M is said to be f -DP if T (M(D), M(D′ )) ≥ f for
+all neighboring datasets D and D′ .
+Thanks to its functional definition, the f -DP framework can provide much
+tighter composition bounds than other existing definitions of DP. f -DP encompasses (ϵ, δ)-DP as a special case, wherein a mechanism is (ϵ, δ)-DP if and only
+if it conforms to fϵ,δ -DP, with fϵ,δ (α) = max{0, 1 − δ − eϵ α, (1 − δ − α)e−ϵ }.
+DP-SGD The Differentially Private Stochastic Gradient Descent algorithm
+(DP-SGD) [1] was designed for the differentially private training of neural networks. It achieves differential privacy by individually clipping (IC) the gradient
+of each individual sample within each mini-batch and adding Gaussian noise
+N (0, (Cσ)2 I) as to the gradient
+g̃r ←
+
+1 P
+( i∈B [gr (xi )]C + N (0, (Cσ)2 I)).
+|B|
+
+(2)
+
+Here [gr (xi )]C = gr (xi )/ max(1, ∥gr (xi )∥2 /C) is clipped from gr (xi ), the original
+gradient of sample xi at training round r, using the gradient norm bound C and
+a mini batch size B.
+
+DP-TLDM: Differentially Private Tabular Latent Diffusion Model
+
+13
+
+Separation metric To better illustrate the effectiveness of the f -DP guarantee,
+we introduce a novel metric called separation, which intuitively indicates the
+strength of DP in the hypothesis testing trade-off by measuring the distance
+between the ideal and actual trade-off functions.
+Let N be the dataset size, b = E[|B|] the sample (mini batch) size, and σ the
+standard deviation of the Gaussian noise used in DP-SGD 5 as in (2). Thus, N/b
+equals the number of rounds in a single epoch and letting E denote the total
+number of epochs, the total number of rounds is R = (N/b) · E.
+Then DP-SGD is Cb/N (Gσ−1 )⊗R -DP where Cb/N is an operator representing the effect of subsampling in DP-SGD, Gσ−1 is a Gaussian trade-off function
+characterizing the differential privacy (called Gaussian DP) due to adding Gaussian noise in DP-SGD, and the operator ⊗R describes composition (of privacy
+leakage) over R rounds.
+Following the asymptotic analysis in [13], DP-SGD converges to a µ-Gaussian
+DP defined as
+p
+Gc·h(σ) -DP for c = bE/N ,
+where the function h(σ) is calculated as
+s 
+h(σ) =
+
+2
+
+eσ−2 Φ
+
+
+
+3
+2σ
+
+
+
+
+
+
+1
++ 3Φ −
+−2 .
+2σ
+
+The ideal trade-off function is defined as f (α) = 1 − α, representing random
+guessing by the adversary; hence, it implies no privacy leakage. Since optimal
+trade-off functions are symmetric around the diagonal, separation between 1 − α
+and Gµ (α) can be measured as Euclidean distance between the point ( 21 , 21 ) on
+the curve 1 − α and the point (a, a) on the curve Gµ (α), i.e., where Gµ (a) = a.
+Here, Gµ (a) = Φ(Φ−1 (1 − a) − µ), with Φ(·) being the cumulative distribution
+function of the standard normal distribution. Thus the separation is denoted as
+sep =
+
+√
+
+2 a−
+
+1
+,
+2
+
+s.t. Gµ (a) = a.
+
+(3)
+
+For instance, taking the separation as 0.1, the µ calculated is 0.3563, and the
+distance between the trade-off function and the ideal curve is illustrated in Figure 3.
+We notice that DP guarantee is influenced by three hyperparameters: σ, Nb ,
+and E. Clearly, given a target utility, smaller values of E and larger values of
+N
+b enhance privacy protection. Based on these observations, we introduce the
+separation value as a novel term to evaluate privacy, which provides an intuitive
+explanation of the strength of DP.
+5
+
+We consider probabilistic sampling as in the Opacus library [50] and use noise parameter C · σ and normalize with C rather than 2C.
+
+14
+
+Chaoyi Zhu, Jiayi Tang, Juan F. Pérez, Marten van Dijk, and Lydia Y. Chen
+
+1.0
+
+Ideal Curve
+
+G ( )|sep = 0.1
+
+False Negative Rate
+
+0.8
+
+Separation line
+Ideal (1/2, 1/2)
+Fixed (a, a)|sep = 0.1
+
+0.6
+0.4
+0.2
+0.00.0
+
+0.2
+
+0.4
+0.6
+0.8
+False Positive Rate
+
+1.0
+
+Fig. 3: The separation between the ideal curve and the trade-off function.
+
+4.4
+
+Two-stage DP-SGD Training
+
+Instead of using the traditional individual clipping (IC) as in (2), as pointed out
+in [35], a better way is to utilize batch clipping (BC) for DP training, i.e.,
+g̃r ←
+
+h
+
+1
+|B|
+
+P
+
+i
+
+i∈B gr (xi )
+
++ N (0, (Cσ)2 I),
+
+(4)
+
+C
+
+In batch clipping, the average of the gradients within a batch is computed before
+applying clipping, as opposed to (2), which averages a sum of clipped individual
+gradients. This offers two key advantages. First, batch clipping allows for efficient
+computation of the sum of gradients across the entire mini-batch during both
+the forward and backward passes, thereby enhancing computational efficiency
+compared to individual clipping, which requires gradient computation for every
+single sample.
+Second, batch clipping enables training Batch Normalization Layers in neural
+networks with a robust DP guarantee. As highlighted in [35], current implementations for IC that use batch normalization on the extensive training dataset
+lead to correlations among the updates across training rounds. Since these correlations are not considered, IC does not yield a solid DP guarantee from a
+theoretical perspective. However, batch normalization with BC over corresponding mini-batches can provide a solid DP argument within the f −DP framework.
+Therefore, based on the mentioned advantages, we employ DP-SGD with
+batch clipping to enhance the differentially private training of our latent tabular
+diffusion model, as presented in Algorithm 1. The training procedure consists
+of two steps. First, given a privacy budget, we train the Autoencoder component utilizing batch clipping alongside the injection of DP noise. Second, the
+DP-trained encoder generates the latent features of the original data, and the
+Gaussian diffusion model is trained on this latent feature space.
+
+DP-TLDM: Differentially Private Tabular Latent Diffusion Model
+
+15
+
+Algorithm 1 DP enhanced two-stage training in DP-TLDM
+1: Input: Tabular data X = {x1 , . . . , xN }, epochs E1 , E2 , batch sizes B1 , B2 , noise
+scale σ, norm bound C, timestep T
+2: Output: Encoder E, decoder D, noise network ϵθ
+3: Initialize E, D, ϵθ
+4: for e1 = 1 to E1 do
+5:
+for r1 = 1 to ⌈N/B1 ⌉ do
+6:
+Compute ḡr1E ← B11 ∇E LAE (E, Xr1 ), ḡr1D ← B11 ∇D LAE (D, Xr1 )
+7:
+
+ḡr1
+
+Clip and add noise for E: g̃r1E ← max(1,∥ḡr E ∥2 /C) + N (0, (Cσ)2 I)
+1E
+
+8:
+
+ḡr1
+
+Clip and add noise for D: g̃r1D ← max(1,∥ḡr D ∥2 /C) + N (0, (Cσ)2 I)
+1D
+
+9:
+end for
+10: end for
+11: Z 0 = E(X)
+12: for e2 = 1 to E2 do
+13:
+for r2 = 1 to ⌈N/B2 ⌉ do
+14:
+Sample Zr02 ∼ q(Z 0 ), t ∼ Uniform({1, . . . , T }), ϵ ∼ N (0, I)
+15:
+Compute gϵθ ← ∇ϵθ LDF (ϵ, ϵθ , t, Zr02 ) and update ϵθ
+16:
+end for
+17: end for
+
+5
+
+Performance Evaluation
+
+In this section, we evaluate the proposed DP-TLDM on the aforementioned four
+datasets, employing the same quality and privacy risk metrics used in Section C.
+We aim to answer if DP-TLDM can take advantage of the privacy protection from
+the DP mechanism without degrading the synthetic data quality. We specifically
+compare DP-TLDM against two other baselines, DP-CTGAN and DP-TabDDPM,
+by applying the DP-SGD training algorithm on CTGAN and TabDDPM, which
+represent the state-of-the-art GAN and diffusion-based generative models, respectively.
+Evaluation setup. Identical to Section C, we use resemblance, discriminability and utility to measure synthetic data quality. We evaluate the privacy
+risk, ranging from 1-100, for four types of attacks, singling out, linkability, AIA
+and MIA. The privacy measure is the theoretical separation value in (3), representing the maximum difference of typeI-typeII error between the random guess
+and DP-SGD, illustrated in Fig 3. Three separation values are evaluated, namely
+[0.1, 0.15, 0.2], where lower values indicate a stronger privacy level. We conduct
+the DP-SGP training on each generator under a given σ value until the budget
+of separation depletes. For a fair comparison, we also apply batch clipping on
+all three synthesizers as outlined in (4).
+5.1
+
+Overview
+
+We first present the overall performance for DP-CTGAN, DP-TabDDPM, and
+DP-TLDM in Table 2. The specific separation value is 0.1, which is the most mean-
+
+16
+
+Chaoyi Zhu, Jiayi Tang, Juan F. Pérez, Marten van Dijk, and Lydia Y. Chen
+
+Dataset
+
+Method
+
+Quality Score ↑
+Privacy Risk ↓
+Resem. Discri. Utility S-out Link AIA MIA
+
+TLDM
+DP-CTGAN
+DP-TabDDPM
+DP-TLDM
+
+96
+40
+40
+63
+
+98
+11
+9
+57
+
+100
+54
+55
+63
+
+22.86 1.42 21.94 42.86
+0 0.15 1.18 2.86
+0 0.13 2.43 10.48
+16.48 0.63 2.7 5.72
+
+TLDM
+Housing DP-CTGAN
+DP-TabDDPM
+DP-TLDM
+
+98
+37
+47
+86
+
+98
+9
+9
+81
+
+85
+21
+8
+30
+
+2.53
+0.34
+0.24
+1.22
+
+TLDM
+DP-CTGAN
+DP-TabDDPM
+DP-TLDM
+
+95
+44
+49
+77
+
+88
+10
+9
+63
+
+100
+49
+48
+58
+
+18.80 0.82 2.52 80.00
+28.36 0.17 0.75 8.58
+0.3 0.27 2.7 5.72
+12.72 0.14 2.27 14.28
+
+TLDM
+DP-CTGAN
+DP-TabDDPM
+DP-TLDM
+
+100
+53
+43
+86
+
+95
+14
+9
+50
+
+100
+51
+71
+91
+
+68.52 0.39 18.51 97.14
+38.13 0.03 1.58 14.28
+0.99 0.15 1.06 0
+17.25 0.05 2.1 15.24
+
+Loan
+
+Adult
+
+Cardio
+
+0.12 0.98 97.14
+0.01 0.05 8.58
+0.14 0.62 4.48
+0.09 0.81 10.48
+
+Table 2: Impact of DP-SGD training on DP-CTGAN, DP-TabDDPM, and the
+proposed DP-TLDM. Here, “Resem.” stands for Resemblance, “Distrim.” refers
+to Discriminability, “S-out” denotes singling out attacks, and “Link” represents
+linkability attacks.
+
+ingful DP protection level in our evaluation. We summarize the key observations
+as follows.
+DP-TLDM achieves the optimal balance between data quality and privacy risk
+mitigation. Across all DP-protected synthesizers, DP-TLDM consistently demonstrates the most favorable trade-off. It excels at achieving the highest resemblance, discriminability and utility scores, with comparable empirical risks. In
+sharp contrast, the two baseline methods fail to achieve any meaningful data
+quality scores with DP added, while DP-TLDM outperforms its counterparts by
+up to 3X across all four datasets.
+DP protection yields a notable reduction in the risk of MIA on DP-TabDDPM
+and DP-TLDM. Notably, among all attacks considered, the most pronounced enhancement is found in MIA, where the risk diminishes substantially from approximately 90 to around 10. Given that MIA exploits additional information
+about the training dataset and model, its potential implications for the privacy
+of synthetic data are particularly severe. However, DP mechanism employed here
+effectively mitigates these risks, successfully defending against MIA.
+A discernible reduction in privacy risks and data quality measures is evident when comparing DP and non-DP versions. Across all three DP-protected
+synthesizers, the privacy risks demonstrably decrease at the expense of data
+quality, compared with their non-DP versions. This phenomenon is observed
+across all four datasets and against all four attacks. Particularly noteworthy is
+the significant enhancement observed in the cardio dataset. Specifically, notable
+
+DP-TLDM: Differentially Private Tabular Latent Diffusion Model
+
+0
+
+0
+
+0.1 0.15 0.2
+Separation
+
+20
+0
+
+0.1 0.15 0.2
+Separation
+
+1.00
+0.75
+0.50
+0.25
+0.00
+
+0.1 0.15 0.2
+Separation
+
+40
+
+10
+
+0
+
+0
+
+0.1 0.15 0.2
+Separation
+
+1
+
+0.1 0.15 0.2
+Separation
+
+30
+20
+0
+
+80
+
+60
+40
+20
+
+10
+
+0.1 0.15 0.2
+Separation
+
+0
+
+Average Privacy Risk Discriminability
+
+60
+40
+20
+0
+
+0.1 0.15 0.2
+Separation
+
+0.1 0.15 0.2
+Separation
+
+60
+40
+20
+0
+
+0.1 0.15 0.2
+Separation
+
+(c) Adult
+
+10
+8
+6
+4
+2
+0
+
+Utility
+
+60
+
+12
+Discriminability Score
+
+2
+
+40
+
+Resemblance
+
+Average Privacy Risk
+
+3
+
+50
+
+0.1 0.15 0.2
+Separation
+
+80
+
+0.1 0.15 0.2
+Separation
+
+(b) Housing
+Utility
+Resemblance Score
+
+4
+
+Utility Score
+
+5
+
+0
+
+80
+
+60
+Discriminability Score
+
+Average Privacy Risk
+
+6
+
+20
+
+20
+
+(a) Loan
+Average Privacy Risk Discriminability
+
+30
+
+60
+
+Resemblance
+
+0.1 0.15 0.2
+Separation
+
+80
+
+50
+40
+30
+20
+
+60
+40
+20
+
+10
+0
+
+Resemblance
+80
+Resemblance Score
+
+0.1 0.15 0.2
+Separation
+
+20
+
+40
+
+1.25
+
+Utility
+
+80
+
+Utility Score
+
+0
+
+20
+
+60
+
+Discriminability Score
+
+2
+
+40
+
+40
+
+Average Privacy Risk
+
+4
+
+60
+
+Resemblance Score
+
+6
+
+DP-TLDM
+
+Average Privacy Risk Discriminability
+1.50
+
+60
+Utility Score
+
+Discriminability Score
+
+Average Privacy Risk
+
+80
+
+8
+
+DP-TabDDPM
+
+Resemblance
+80
+
+Resemblance Score
+
+Utility
+
+Utility Score
+
+DP-CTGAN
+
+Average Privacy Risk Discriminability
+
+17
+
+0.1 0.15 0.2
+Separation
+
+0
+
+0.1 0.15 0.2
+Separation
+
+60
+40
+20
+0
+
+0.1 0.15 0.2
+Separation
+
+(d) Cardio
+
+Fig. 4: Comparison between three DP-enhanced synthesizers on various datasets.
+
+improvements are observed in the Singling Out attack (risk decreases from an
+average of 60 to approximately 20), AIA (from an average of 20 to 2), and MIA
+(from an average of 90 to 10).
+DP-TLDM exhibits the highest resilience to the DP mechanism considering
+data quality.. Among all three data synthesizers, both DP-CTGAN and DPTabDDPM experience substantial declines in data quality, particularly in discriminability, with scores dropping significantly from 92 (98) to 9 (9) in CTGAN
+(TabDDPM) on the housing dataset. In contrast, DP-TLDM manages to maintain
+a much higher data quality of synthetic data. We attribute the robust performance of DP-TLDM to its two-step training design. By implementing DP-SGD
+on the autoencoder networks and leveraging the diffusion backbone to offset
+the quality degradation in the autoencoder, DP-TLDM effectively preserves data
+utility despite the application of DP.
+5.2
+
+Impact of privacy budget
+
+Here, we study the impact of varying separation values and summarize the results
+in Figure 4. The notion of Average Privacy Risk refers to the average risk score
+of Singling Out, Linkability and AIA. A higher separation value offers limited
+privacy protection but also introduces a lower perturbation to the quality of
+synthetic data. Consequently, we present the following noteworthy observations.
+DP-TLDM consistently exhibits the best synthetic data quality across varying
+levels of privacy budget. Across all four datasets, a distinct hierarchy emerges
+among the three synthesizers, with DP-TLDM surpassing DP-TabDDPM and DP-
+
+18
+
+Chaoyi Zhu, Jiayi Tang, Juan F. Pérez, Marten van Dijk, and Lydia Y. Chen
+
+CTGAN. This can be explained by the two benefits of our two-stage training
+scheme: firstly, Diffusion Models (DDPM) inherently exhibit great resilience to
+noisy input [10, 25]. By integrating the autoencoder with DP, the algorithm
+outputs latent representations with added perturbations. The resilience of the
+diffusion model ensures the generation of high-quality synthetic data. Secondly,
+the isolated two-stage training approach, where the privacy budget is solely allocated to the autoencoder stage, ensures that the diffusion process can refine
+and generate synthetic data without further compromising privacy. This efficient use of the privacy budget allows for the production of synthetic data that
+is not only of high quality but also adheres strictly to the required privacy constraints. The diffusion stage, not requiring additional privacy budget, acts as a
+compensatory mechanism for any potential decrease in data utility due to the
+privacy-preserving perturbations introduced in the autoencoder stage.
+Across different datasets and separation values, DP-TLDM and DP-CTGAN
+generally have higher privacy risks. However, the significantly superior data
+quality produced by DP-TLDM does result in greater privacy leakage. Nonetheless, considering that the privacy risk is quantified on a scale from 0 to 100, all
+datasets demonstrate that our model maintains a privacy risk below 8. This indicates that algo successfully achieves an optimal balance between data quality
+and privacy protection.
+Overall, these findings underscore that: The two-stage training scheme of
+DP-TLDM, which leverages the inherent robustness of diffusion models to noisy
+inputs, achieves the optimal privacy-utility tradeoff among three DP-generators
+at equivalent privacy levels.
+
+6
+
+Conclusion
+
+Motivated by the increasing adoption of synthetic tables as a privacy-preserving
+data sharing solution,we design DP-TLDM, a latent tabular diffusion trained by
+DP-SGD, following the f -DP framework. Key components of DP-TLDM are i)
+an autoencoder network to transform tabular data into a compact and unified
+latent representation, and ii) a latent diffusion model to synthesize latent tables.
+Thanks to the two-component design, and by applying DP-SGD to train the
+autoencoder, DP-TLDM obtains a rigorous DP guarantee, measured by the separation value. Our evaluation results against tabular GAN and regular tabular
+diffusion models trained with DP-SGD show that DP-TLDM can effectively mitigate the empirical privacy risks of synthetic data while achieving 15-50% higher
+data quality than other synthesizers with a stringent theoretical privacy budget.
+
+Acknowledgments
+This research is part of the Priv-GSyn project, 200021E 229204 of Swiss National
+Science Foundation, and the DEPMAT project, P20-22 / N21022, of the research
+programme Perspectief which is partly financed by the Dutch Research Council
+(NWO).
+
+Bibliography
+
+[1] Abadi, M., Chu, A., Goodfellow, I., McMahan, H.B., Mironov, I., Talwar,
+K., Zhang, L.: Deep learning with differential privacy. In: Proceedings of the
+2016 ACM SIGSAC conference on computer and communications security.
+pp. 308–318 (2016)
+[2] Ali, H., Murad, S., Shah, Z.: Spot the fake lungs: Generating synthetic medical images using neural diffusion models. In: Irish Conference on Artificial
+Intelligence and Cognitive Science. pp. 32–39. Springer (2022)
+[3] Bank, T.: Bank Loan Modelling (2017), https://www.kaggle.com/
+datasets/itsmesunil/bank-loan-modelling
+[4] Becker, B., Kohavi, R.: Adult. UCI Machine Learning Repository (1996),
+DOI: https://doi.org/10.24432/C5XW20
+[5] Carlini, N., somepalling, J., Nasr, M., Jagielski, M., Sehwag, V., Tramer,
+F., Balle, B., Ippolito, D., Wallace, E.: Extracting Training Data From
+Diffusion Models. In: 32nd USENIX Security Symposium (USENIX Security
+23). pp. 5253–5270 (2023)
+[6] Chambon, P., Bluethgen, C., Delbrouck, J.B., Van der Sluijs, R., Polacin,
+M., Chaves, J.M.Z., Abraham, T.M., Purohit, S., Langlotz, C.P., Chaudhari, A.: Roentgen: vision-language foundation model for chest x-ray generation. arXiv preprint arXiv:2211.12737 (2022)
+[7] Chambon, P.J.M., Bluethgen, C., Langlotz, C., Chaudhari, A.: Adapting
+pretrained vision-language foundational models to medical imaging domains. In: NeurIPS 2022 Foundation Models for Decision Making Workshop
+(2022)
+[8] Chen, D., Orekondy, T., Fritz, M.: Gs-wgan: A gradient-sanitized approach
+for learning differentially private generators. Advances in Neural Information Processing Systems 33, 12673–12684 (2020)
+[9] Chen, W., Song, D., Li, B.: TrojDiff: Trojan Attacks on Diffusion Models
+with Diverse Targets. In: IEEE/CVF Conference on Computer Vision and
+Pattern Recognition, CVPR. pp. 4035–4044 (2023)
+[10] Daras, G., Shah, K., Dagan, Y., Gollakota, A., Dimakis, A., Klivans, A.:
+Ambient diffusion: Learning clean distributions from corrupted data. Advances in Neural Information Processing Systems 36 (2024)
+[11] Dempsy,
+K.:
+Cardiovascular
+Disease
+Dataset
+(2021),
+https://www.kaggle.com/datasets/thedevastator/
+exploring-risk-factors-for-cardiovascular-diseas
+[12] Dockhorn, T., Cao, T., Vahdat, A., Kreis, K.: Differentially Private Diffusion Models. CoRR abs/2210.09929 (2022)
+[13] Dong, J., Roth, A., Su, W.: Gaussian differential privacy. Journal of the
+Royal hu2021modeltistical Society (2021)
+[14] Duan, J., Kong, F., Wang, S., Shi, X., Xu, K.: Are Diffusion Models Vulnerable to Membership Inference Attacks? In: International Conference on
+Machine Learning, ICML. vol. 202, pp. 8717–8730 (2023)
+
+20
+
+Chaoyi Zhu, Jiayi Tang, Juan F. Pérez, Marten van Dijk, and Lydia Y. Chen
+
+[15] Dwork, C., McSherry, F., Nissim, K., Smith, A.: Calibrating noise to sensitivity in private data analysis. In: Theory of Cryptography: Third Theory
+of Cryptography Conference, TCC 2006, New York, NY, USA, March 4-7,
+2006. Proceedings 3. pp. 265–284. Springer (2006)
+[16] European Parliament and Council of the European Union: Regulation (eu)
+2016/679 of the european parliament and of the council of 27 april 2016
+on the protection of natural persons with regard to the processing of
+personal data and on the free movement of such data, and repealing directive 95/46/ec (general data protection regulation). Official Journal of
+the European Union, L119, 1-88 (2016), https://eur-lex.europa.eu/
+legal-content/EN/TXT/?uri=CELEX:32016R0679
+[17] Gao, H., Zhang, H., Dong, Y., Deng, Z.: Evaluating the Robustness
+of Text-to-image Diffusion Models against Real-world Attacks. CoRR
+abs/2306.13103 (2023)
+[18] Ghalebikesabi, S., Berrada, L., Gowal, S., Ktena, I., Stanforth, R.,
+sompalling, J., De, S., Smith, S.L., Wiles, O., Balle, B.: Differentially Private Diffusion Models Generate Useful Synthetic Images. CoRR
+abs/2302.13861 (2023)
+[19] Giomi, M., Boenisch, F., Wehmeyer, C., Tasnádi, B.: A unified framework
+for quantifying privacy risk in synthetic data. Proceedings on Privacy Enhancing Technologies 2, 312–328 (2023)
+[20] giomidler, T., Oprisanu, B., Troncoso, C.: Synthetic data-a privacy mirage.
+arXiv preprint arXiv:2011.07018 (2020)
+[21] Hayes, J., Melis, L., Danezis, G., Cristofaro, E.D.: LOGAN: membership
+inference attacks against generative models. Proc. Priv. Enhancing Technol.
+2019(1), 133–152 (2019). https://doi.org/10.2478/POPETS-2019-0008,
+https://doi.org/10.2478/popets-2019-0008
+[22] Ho, J., Jain, A., Abbeel, P.: Denoising Diffusion Probabilistic Models. In:
+Advances in Neural Information Processing Systems 33: Annual Conference
+on Neural Information Processing Systems (2020)
+[23] Hoogeboom, E., Nielsen, D., Jaini, P., Forré, P., Welling, M.: Argmax flows
+and multinomial diffusion: Learning categorical distributions. Advances in
+Neural Information Processing Systems 34, 12454–12465 (2021)
+[24] Houssiau, F., Jordon, J., Cohen, S.N., Daniel, O., Elliott, A., Geddes, J., Mole, C.D., Smith, C.R., Szpruch, L.: TAPAS: a toolbox for
+adversarial privacy auditing of synthetic data. CoRR abs/2211.06550
+(2022). https://doi.org/10.48550/ARXIV.2211.06550, https://doi.
+org/10.48550/arXiv.2211.06550
+[25] Hsieh, Y.G., Kasiviswanathan, S., Kveton, B., Bloebaum, P.:
+Thompson sampling with diffusion generative prior. In: ICML
+2023
+(2023),
+https://www.amazon.science/publications/
+thompson-sampling-with-diffusion-generative-prior
+[26] Hu, H., Pang, J.: Model extraction and defenses on generative adversarial
+networks. arXiv preprint arXiv:2101.02069 (2021)
+[27] Hu, H., Pang, J.: Membership Inference of Diffusion Models. CoRR
+abs/2301.09956 (2023)
+
+DP-TLDM: Differentially Private Tabular Latent Diffusion Model
+
+21
+
+[28] Jordon, J., Yoon, J., Van Der Schaar, M.: Pate-gan: Generating synthetic
+data with differential privacy guarantees. In: International conference on
+learning representations (2018)
+[29] Kingma, D.P., Welling, M.: Auto-encoding variational bayes. arXiv preprint
+arXiv:1312.6114 (2013)
+[30] Kotelnikov, A., Baranchuk, D., Rubachev, I., Babenko, A.: Tabddpm: Modelling tabular data with diffusion models. In: International Conference on
+Machine Learning. pp. 17564–17579. PMLR (2023)
+[31] Lee, J., Kim, M., Jeong, Y., Ro, Y.: Differentially Private Normalizing Flows
+for Synthetic Tabular Data Generation. In: Thirty-Sixth AAAI Conference
+on Artificial Intelligence, AAAI, IAAI, EAAI. pp. 7345–7353 (2022)
+[32] Millière, R.: Adversarial Attacks on Image Generation With Made-up
+Words. CoRR abs/2208.04135 (2022)
+[33] Mukherjee, S., Xu, Y., Trivedi, A., Patowary, N., Ferres, J.L.: privgan: Protecting gans from membership inference attacks at low cost to utility. Proc.
+Priv. Enhancing Technol. 2021(3), 142–163 (2021)
+[34] Nelsen, R.B.: An introduction to copulas. Springer (2006)
+[35] Nguyen, T.N., Nguyen, P.H., Nguyen, L.M., Van Dijk, M.: Batch clipping
+and adaptive layerwise clipping for differential private stochastic gradient
+descent. arXiv preprint arXiv:2307.11939 (2023)
+[36] Park, N., Mohammadi, M., Gorde, K., Jajodia, S., Park, H., Kim, Y.: Data
+synthesis based on generative adversarial networks. Proc. VLDB Endow.
+11(10), 1071–1083 (2018)
+[37] Rombach, R., Blattmann, A., Lorenz, D., Esser, P., Ommer, B.: Highresolution Image Synthesis with Latent Diffusion Models. In: IEEE/CVF
+Conference on Computer Vision and Pattern Recognition, CVPR. pp.
+10674–10685 (2022)
+[38] Shokri, R., Stronati, M., Song, C., Shmatikov, V.: Membership Inference
+Attacks Against Machine Learning Models. In: IEEE Symposium on Security and Privacy, SP. pp. 3–18 (2017)
+[39] Somepalli, G., Singla, V., Goldblum, M., Geiping, J., Goldstein, T.: Diffusion Art or Digital Forgery? Investigating Data Replication in Diffusion
+Models. In: IEEE/CVF Conference on Computer Vision and Pattern Recognition, CVPR. pp. 6048–6058 (2023)
+[40] Stadler, T., Oprisanu, B., Troncoso, C.: Synthetic data–anonymisation
+groundhog day. In: 31st USENIX Security Symposium (USENIX Security
+22). pp. 1451–1468 (2022)
+[41] Synthetic
+Data
+Vault:
+Copulagan
+synthesizer
+documentation
+(2023),
+https://docs.sdv.dev/sdv/single-table-data/modeling/
+synthesizers/copulagansynthesizer, accessed: 2023-10-11
+[42] Szegedy, C., Zaremba, W., Sutskever, I., Bruna, J., Erhan, D., Goodfellow,
+I.J., Fergus, R.: Intriguing Properties of Neural Networks. In: 2nd International Conference on Learning Representations, ICLR (2014)
+[43] Torgo, L.: California Housing Prices (1990), https://www.kaggle.com/
+datasets/camnugent/california-housing-prices
+
+22
+
+Chaoyi Zhu, Jiayi Tang, Juan F. Pérez, Marten van Dijk, and Lydia Y. Chen
+
+[44] Waites, C., Cummings, R.: Differentially Private Normalizing Flows for
+Privacy-preserving Density Estimation. In: AIES ’21: AAAI/ACM Conference on AI. pp. 1000–1009 (2021)
+[45] Wang, C., Su, B., Ye, J., Shokri, R., Su, W.: Unified enhancement of privacy bounds for mixture mechanisms via f -differential privacy. Advances in
+Neural Information Processing Systems 36 (2024)
+[46] Wu, Y., Yu, N., Li, Z., Backes, M., Zhang, Y.: Membership Inference Attacks
+Against Text-to-image Generation Models. CoRR abs/2210.00968 (2022)
+[47] Xie, L., Lin, K., Wang, S., Wang, F., Zhou, J.: Differentially private generative adversarial network. arXiv preprint arXiv:1802.06739 (2018)
+[48] Xu, L., Skoularidou, M., Cuegiomi2023unified-Infante, A., Veeramachaneni,
+K.: Modeling tabular data using conditional gan. Advances in neural information processing systems 32 (2019)
+[49] Yoon, J., Drumright, L.N., Van Der Schaar, M.: Anonymization through
+data synthesis using generative adversarial networks (ads-gan). IEEE journal of biomedical and health informatics 24(8), 2378–2388 (2020)
+[50] Yousefpour, A., Shilov, I., Sablayrolles, A., Testuggine, D., Prasad, K.,
+Malek, M., Nguyen, J., Ghosh, S., Bharadwaj, A., Zhao, J., Cormode, G.,
+Mironov, I.: Opacus: User-friendly differential privacy library in pytorch.
+CoRR (2021), https://arxiv.org/abs/2109.12298
+[51] Zhao, Z., Kunar, A., Birke, R., Chen, L.Y.: Ctab-gan: Effective table data
+synthesizing. In: Asian Conference on Machine Learning. pp. 97–112. PMLR
+(2021)
+[52] Zhu, D., Chen, D., Grossklags, J., Fritz, M.: Data Forensics in Diffusion Models: A Systematic Analysis of Membership Privacy. CoRR
+abs/2302.07801 (2023)
+
+DP-TLDM: Differentially Private Tabular Latent Diffusion Model
+
+A
+
+23
+
+Nomenclature
+
+αϕ , βϕ
+
+False negative and false positive rates, respectively, under a specific rejection rule ϕ.
+ᾱt
+Parameters defining variance and transformation across timesteps.
+αt
+Parameters defining variance and transformation across timesteps.
+b
+Expected sample (mini-batch) size in DP-SGD.
+B
+Batch size in the training process.
+βt
+Parameters defining variance and transformation across timesteps.
+C
+Gradient norm bound for clipping gradients during DP-SGD
+training.
+D, D′
+Neighboring datasets that differ by only a single record.
+D
+Decoder component of the autoencoder, converting latent representation back to original data space.
+δ
+Probability parameter in (ε, δ)-DP, allowing for the privacy guarantee to be violated with a small probability.
+D
+Domain of the randomized mechanism, representing the dataset
+space.
+E
+Total number of training epochs in DP-SGD.
+E
+Encoder component of the autoencoder, transforming input data
+into a continuous latent representation.
+E1 , E2
+Training epochs for the autoencoder component and the latent
+diffusion component, respectively.
+ϵ, ϵθ
+True and estimated noise in the diffusion process.
+ε
+Privacy loss parameter in (ε, δ)-DP, controlling the allowable
+increase in output likelihood due to a change in a single record.
+f
+Trade-off function in the f -DP framework, representing the balance between false negatives and false positives in distinguishing
+between datasets.
+Gaussian trade-off function characterizing differential privacy
+Gσ−1
+due to adding Gaussian noise in DP-SGD.
+g̃r
+Noisy gradient after applying batch clipping and adding Gaussian noise during DP-SGD training.
+LAE , LDF
+Loss functions for autoencoder and diffusion components, respectively.
+M
+Randomized mechanism used in differential privacy.
+µ
+Parameter defining the strength of the Gaussian DP guarantee
+in DP-SGD.
+µ-Gaussian DP A measure of differential privacy based on Gaussian differential privacy, parameterized by µ.
+N
+Dataset size.
+N (0, (Cσ)2 I) Gaussian noise distribution with mean 0 and variance scaled by
+(Cσ)2 .
+p(xT )
+Distribution at the final step T , aiming for a simple form like
+Gaussian.
+
+24
+
+Chaoyi Zhu, Jiayi Tang, Juan F. Pérez, Marten van Dijk, and Lydia Y. Chen
+
+pcon (xT ), pdis (xT ) Distributions for continuous and categorical features at
+step T , respectively.
+pθ (xt−1 |xt )
+Reverse process, estimating data recovery from noise.
+q(xt |xt−1 )
+Forward process at step t, modeling transition probabilities.
+R
+Total number of training rounds in DP-SGD, calculated as (N/b)·
+E.
+R
+Range of the randomized mechanism, representing the output
+space.
+sep
+Separation metric measuring the distance between the ideal
+trade-off function and the actual trade-off function in the f DP framework.
+σ
+Noise scale used for adding Gaussian noise in the DP-SGD algorithm to ensure differential privacy.
+T
+Total number of steps in the diffusion process.
+T (M(D), M(D′ ))(α) Trade-off function capturing the optimal balance between false negatives and false positives for distinguishing between D and D′ .
+X
+Original tabular data containing both continuous and categorical features.
+X cat
+Categorical features within the tabular data.
+X con
+Continuous features within the tabular data.
+X̃
+Reconstructed data from the latent representation by the decoder.
+x0
+Original data before the diffusion process.
+Z
+Continuous latent representation of original data by encoder.
+z0, zt
+Latent variables at initial and timestep t, within the diffusion
+model.
+
+B
+
+Risk-Utility Quantification
+
+In this section, we introduce our risk-utility quantification framework, as illustrated in Figure 5. Given an original dataset, the synthesizers generate synthetic
+data, which is then assessed from two crucial perspectives: utility and privacy
+risk.
+For utility quantification, three metrics will be reported: i) resemblance, ii)
+discriminability, and iii) utility. Below we provide further details on the on the
+synthesizers employed and the utility metrics. Regarding privacy risk, we consider four distinct attacks: i) singling out, ii) linkability, iii) attribute inference
+attack (AIA), and iv) membership inference attack (MIA), to measure different dimensions of privacy risks in the synthetic data. Below we describe these
+attacks and the associated metrics.
+B.1
+
+Generative models
+
+We employ six generative models in our framework, including GAN-based, statistical and diffusion-based models, described next.
+
+DP-TLDM: Differentially Private Tabular Latent Diffusion Model
+
+25
+
+Data Synthesis
+Generative Models
+
+Privacy attacks
+
+GC/BN
+
+Utility Quantification
+
+GANs
+
+Table
+
+Data Utility
+
+Diffusion Model
+
+Table
+
+Synthetic data
+
+DP Protection
+g1
+
+Batch Clipping
+
+g
+
+univariate
+multivariate
+
+Linkability
+
+Resemblance
+Discriminability
+
+Real data
+
+Singling out
+
+Utility
+
+AIA
+
+Scores
+
+Attacker
+Success
+Rates
+
+Shadow modeling
+
+MIA
+
+Distance
+Probability
+
+g'
+g2
+
+Risk Quantification
+
+Fig. 5: The risk-utility quantification and enhancing framework: from training to
+generation. Starting with the original tabular data, synthetic data is generated by
+synthesizers with or without DP protection. This synthetic data is then evaluated
+from two critical perspectives: utility (resemblance, discriminability, and utility)
+and privacy risk (singling out, linkability, attribute inference attack (AIA), and
+membership inference attack (MIA)).
+
+GAN-based models We consider three different Generative Adversarial Networks (GAN) models. First, CTGAN [48] employs GANs with a focus on
+conditional generation. It employs mode-specific normalization to handle nonGaussian distributions in continuous columns, and a conditional generator to
+address class imbalance in categorical columns. Second, CopulaGAN [41] improves upon CTGAN by utilizing cumulative distribution function-based transformations with Gaussian Copulas. It also performs inference using a likelihood
+approach, enhancing CTGAN’s ability to learn real data trends. Third, ADSGAN [49] is a conditional GAN framework that generates synthetic data while
+minimizing re-identification risk. It achieves a certain degree of anonymization
+by incorporating a record-level identifiability metric into the generator’s loss
+function.
+Statistical models Here we consider Gaussian Copula models. In the Gaussian Copula (GC) method [34], the training data is used to obtain a Gaussian
+joint probability distribution that captures both marginal distributions and interdependence structures.
+Difussion models Diffusion models have recently become the leading paradigm
+in generative models for computer vision and NLP. In our framework, we consider TabDDPM [30], which extends diffusion models to tabular datasets, outperforming existing GAN/VAE alternatives. It employs the Gaussian diffusion
+process, a key component of the original DDPM [22], to model numerical columns
+effectively. It also uses the multinomial diffusion process to model categorical and
+binary features and to introduce uniform noise across classes to corrupt data.
+The above-mentioned models are implemented following two Python libraries
+for tabular data synthesis: i) we employ Synthetic Data Vault 6 for CTGAN,
+CopulaGAN and Gaussian Copula, and ii) Synthcity 7 for Bayesian Network,
+6
+7
+
+https://github.com/sdv-dev/SDV
+https://github.com/vanderschaarlab/synthcity
+
+26
+
+Chaoyi Zhu, Jiayi Tang, Juan F. Pérez, Marten van Dijk, and Lydia Y. Chen
+
+ADS-GAN and TabDDPM. To ensure a fair comparative analysis, neural networks used across all models have the same architecture consisting of three
+multi-layer perceptron (MLP) layers, each comprising 256 dimensions.
+
+B.2
+
+Utility metrics
+
+To evaluate the quality of the synthetic data, we use three metrics, namely
+resemblance, discriminability, and utility, to assess whether the synthetic results
+are similar to the original data as well as practically useful. These metrics follow
+common practice in synthetic data generation, and are reported as scores in the
+0-100 range.
+
+Resemblance The resemblance metric measures how closely the distribution
+and inter-correlation of the columns in the synthetic data match the original
+data, ensuring that the synthetic data captures the statistical patterns and
+characteristics of the original data. Our resemblance metric is composed of five
+similarity measures:
+– Column Similarity calculates the correlation between each original and synthetic column, using Pearson’s coefficient for numerical columns and Theil’s U
+for categorical columns.
+– Correlation Similarity measures the correlation between the correlation coefficients of each column pair. First, the Pearson correlation for numerical pairs,
+Theil’s U for categorical pairs, and the correlation ratio for mixed cases are calculated. Then, the correlation between these coefficients is calculated.
+– Statistical Similarity employs Spearman’s Rho to correlate descriptive statistics (minimum, maximum, median, mean, and standard deviation) of numerical
+columns in synthetic and original data.
+– Jensen-Shannon Similarity uses the Jensen-Shannon distance between the
+probability distributions of the original and synthetic columns. One minus this
+distance is used so that higher scores are better, as in the other metrics.
+– Kolmogorov-Smirnov Similarity uses the Kolmogorov-Smirnov distance to
+measure the maximum difference between the cumulative distributions of each
+original and synthetic column. Once again, one minus the distance is used so
+that a higher score is better.
+
+Discriminability This metric measures how closely the synthetic data resembles the real data such that a binary classifier (XGBoost) cannot differentiate
+between the two. We measure this with the mean-absolute error between the
+classifier’s probabilities and the uniform distribution (50% probability for either
+class), which is 0 when the classifier cannot distinguish between the two datasets.
+One minus the mean-absolute error is used so that higher scores are better.
+
+DP-TLDM: Differentially Private Tabular Latent Diffusion Model
+
+27
+
+Utility Utility measures how well the synthetic data performs like the original
+data in downstream machine learning tasks. For each column, a classifier or
+regressor (XGBoost) is trained with 3-fold cross-validation to predict the column
+from the remaining columns. Models are trained either on real or synthetic data,
+but, in both cases, evaluated on a hold-out set of real data. The downstream
+performance is calculated by taking the 90th percentile of macro-averaged F1
+scores for categorical columns and D2 absolute error scores (clipped to 0 and
+1) for continuous columns. The utility score is derived from the ratio of the
+downstream performance of the synthetic data to that of the real data.
+B.3
+
+Threat model
+
+In our threat model, we elucidate the prior knowledge that an attacker needs
+to know for potential attacks, focusing on the synthesizer, synthetic data, and
+auxiliary data.
+For synthesizer knowledge, the attacker is assumed to possess no information about the underlying mechanisms of the synthesizer, adhering to the realistic black-box scenario. Besides, for a conservative privacy risk assessment, we
+presume the attacker has full access to synthetic data, anticipating worst-case
+scenarios like public release or online API accessibility. These assumptions are
+deliberately chosen for a comprehensive and resilient privacy risk assessment,
+considering potential vulnerabilities in worst-case situations. Concerning auxiliary data, the necessary information varies for different attacks. For singling
+out, no prior knowledge of auxiliary data is required. However, for linkability,
+attribute inference, and membership inference attacks, the attacker is assumed
+to know the target records T , randomly drawn from the training data.
+In particular, for linkability attacks, the needed auxiliary data comprises two
+disjoint sets of attributes T [:, A] and T [:, B], extracted from T . For attribute
+inference attacks, the attacker needs to know the values of a set of attributes
+T [:, A]. In shadow modeling-based membership inference attacks, the attacker,
+alongside the target set T , has access to another reference dataset XR . As in [40],
+this dataset mirrors the distribution of the training dataset and may or may not
+have overlapping records with it.
+B.4
+
+Attacks
+
+As mentioned before, to quantify the privacy risks of tabular data synthesizers, we employ four distinct attacks in our evaluation framework. Three of
+these attacks—singling out, linkability, and attribute inference attack
+(AIA)—are derived from the guidelines set by the European General Data
+Protection Regulation (GDPR), following [19]. Additionally, we incorporate the
+membership inference attack (MIA), a well-established but previously omitted facet in [19]. This enhances our privacy quantification framework by allowing
+for the measurement of an additional and widely acknowledged dimension of privacy in synthetic data.
+
+28
+
+Chaoyi Zhu, Jiayi Tang, Juan F. Pérez, Marten van Dijk, and Lydia Y. Chen
+
+The implementation of singling out, linkability and AIA follows the opensource library Anonymeter 8 from [19] while the membership inference attack
+(MIA) follows the TAPAS toolbox 9 from [24].
+Singling out The singling out attack [19] aims to create predicates from the synthetic dataset that could identify an individual present in the training dataset.
+For example, if an attacker can determine that a dataset has only one individual with attributes like age: 25, height: 168, weight: 62, and cholesterol: 1, that
+individual is considered ”singled out”.
+Following the implementation in [19], two algorithms are applied, the univariate algorithm and the multivariate algorithm. Both algorithms are
+based on the intuition that unique values or combinations of unique values in
+the synthetic data may also be unique in the original data. In the univariate
+algorithm, unique values are sampled for each attribute to obtain a random selection of predicates. In the multivariate algorithm, this is done for full records
+to obtain multivariate predicates.
+Linkability The linkability attack [19] aims to associate two or more records.
+The linkability arises when an attacker has two disjoint sets of attributes XA
+(e.g., age and height) and XB (e.g., weight and cholesterol level) from the original
+dataset, so that it can use the synthetic dataset to determine that two records
+xa ∈ XA and xb ∈ XB belong to the same individual.
+The attack works with two disjoint sets of attributes T [:, A] and T [:, B] of the
+target set T , which it uses to identify the k nearest neighbors for every record
+in T [:, A] and T [:, B]. A link between xa and xb is established if they share at
+least one common neighbor.
+Attribute inference attack (AIA) The AIA attack [19] involves deducing
+undisclosed attribute values from information in the synthetic dataset. If an
+attacker knows certain attributes of an individual, such as age: 25, height: 168,
+and weight: 62, they might use the synthetic dataset to infer the cholesterol level
+of the individual.
+Given N target records characterized by a set of known attributes T [:, A], the
+nearest neighbor algorithm is applied again to perform AIA attacks. For each
+target record, the attacker seeks the closest synthetic record within the subspace
+defined by the attributes in the target records. The values assigned to the secret
+attributes of this closest synthetic record serves as the attacker’s guess.
+Membership inference attack (MIA) The MIA attack [38] aims to determine if a specific data record is present in the training dataset. MIA attacks have
+gained substantial attention within the research community, leading to various
+8
+9
+
+https://github.com/statice/anonymeter
+https://github.com/alan-turing-institute/tapas
+
+DP-TLDM: Differentially Private Tabular Latent Diffusion Model
+
+29
+
+proposed strategies for inferring the membership status of synthetic data points.
+In our framework, we employ three types of MIA strategies, based on shadow
+modeling, distance and probability. This diverse set accommodates a range of adversarial scenarios, recognizing different adversary capabilities and constraints.
+In the shadow modeling approach, given a reference dataset XR , which
+shares the same distribution as the training dataset, and a target record xt ,
+multiple training sets Xi from XR are sampled and shadow models trained to
+generate synthetic datasets Xs from Xi and Xs′ from Xi′ = Xi ∪ xt . A classifier is then trained on labeled synthetic datasets Xs and Xs′ to predict the
+presence of target records in the training data Xtrain . To reduce the effect of
+high-dimensionality and sampling uncertainty, instead of directly training on Xs
+and Xs′ , the NaiveGroundhog strategy uses a basic feature set Fnaive for training, while HistGroundhog utilizes a histogram feature set Fhist with marginal
+frequency counts of each data attribute [40].
+Distance-based MIA strategies, such as Closest Distance-Hamming
+and Closest Distance-L2, focus on identifying the local neighborhood of the
+target record within the synthetic dataset. The attacker predicts membership
+based on the distance between the target record and its nearest neighbor in the
+synthetic dataset, with an empirically selected threshold.
+Finally, the probability-based Kernel Estimator uses a density estimator
+to fit synthetic data, employing the estimated likelihood to predict membership.
+If the likelihood surpasses a threshold, the target record is predicted to be a
+member of the training set.
+In assessing MIA risks for N target records, all five strategies are executed,
+and results associated with the highest privacy risk are reported to provide
+conservative risk analysis, accounting for the worst-case scenario.
+Metrics Relative Risk Indicator The attacker success rate is a common
+metric for Membership Inference Attacks (MIA). However, for singling out, likability, and attribute inference attacks, as noted by [19], there’s a distinction:
+certain information might be inferred from patterns inherent in the entire population Xori rather than solely from the training dataset Xtrain and its synthetic
+counterpart.
+Following [19], the original dataset Xori is split into two disjoint partitions:
+Xtrain and Xcontrol . Privacy risk is then quantified by comparing attacker success
+rates for targets drawn from Xtrain and Xcontrol :
+R=
+
+τ̂train − τ̂control
+1 − τ̂control
+
+(5)
+
+Here, τ̂train represents the attacker success rate when targets are solely from
+Xtrain , and τ̂control when targets are from Xcontrol .
+The numerator in the equation compares the attack’s efficacy against Xtrain
+versus Xcontrol . As there is no overlap between Xcontrol and Xtrain , successful
+inferences against it likely stem from population-wide patterns. By removing
+the contribution against Xcontrol , we isolate the attack’s performance against
+
+30
+
+Chaoyi Zhu, Jiayi Tang, Juan F. Pérez, Marten van Dijk, and Lydia Y. Chen
+
+Xtrain and its synthetic data. The denominator normalizes the ratio, depicting
+the maximum improvement over the control attack achievable by a perfect attacker (τ = 1). To standardize our MIA metric with other attacks, we establish
+a baseline assumption that τcontrol for the MIA attack is 50%. This assumption enables us to utilize privacy risk as a means to evaluate the MIA attack
+effectively.
+
+C
+
+Empirical Analysis
+
+In this section, we put our risk-utility quantification framework described in Appendix B.3 to the test on publicly available datasets that have been extensively
+employed in tabular data analysis and synthesis.
+C.1
+
+Datasets
+
+We employ four datasets, two small (up to 20000 samples) and two larger. Since
+small datasets usually make models prone to overfitting, by comparing these
+datasets, we can understand how dataset size and overfitting affect the quality
+and privacy of synthetic data. Some characteristics of the datasets are listed in
+Table 4 in the appendix.
+The Loan dataset [3] contains demographic information on 5000 customers.
+It holds 14 features divided into 4 different measurement categories, including binary, interval, ordinal, and nominal features. The Housing dataset [43] relates
+to houses in a given California district and provides summary statistics based
+on the 1990 Census data. It comprises 20,640 instances with 1 categorical and
+9 numerical features and a total of 207 missing values. The Adult dataset [4]
+contains information on individuals’ annual incomes and related variables. It
+consists of 48842 instances with 14 mixed datatype features in total, and a total
+of 6465 missing values. The Cardiovascular Heart Disease dataset [11] contains detailed information on the risk factors for cardiovascular disease, including
+70000 instances with 13 mixed-type columns.
+For all datasets, each synthesizer generated a synthetic dataset with the
+same size as the training dataset for evaluation. For the privacy evaluation, 1000
+records are randomly sampled from each training set for every attack.
+C.2
+
+Privacy-utility Trade-off
+
+Table 3 presents detailed results quantifying both utility and risk aspects of synthetic data for all four datasets employing the five generative models described
+in Appendix B.1. We present the three utility metrics discussed before (i.e., resemblance, discriminability, and utility), where a higher score indicates better
+performance, as well as the privacy risk for the four attacks considered (Singling
+out, Linkability, AIA, MIA), where a lower risk indicates better performance.
+Due to space reasons, we keep the detailed statistics of the five MIA attacks in
+the appendix. Comparing the synthesizers, TabDDPM generates synthetic
+
+DP-TLDM: Differentially Private Tabular Latent Diffusion Model
+Dataset
+
+Method
+
+Quality Score ↑
+Privacy Risk ↓
+Resem. Discri. Utility S-out Link AIA MIA
+
+CopulaGAN
+CTGAN
+ADS-GAN
+GC
+TabDDPM
+
+92
+92
+93
+86
+98
+
+95
+85
+95
+82
+100
+
+70
+93
+73
+78
+97
+
+52.81 2.31 6.98 2.86
+54.90 0.00 8.11 2.86
+17.23 0.00 0.00 22.86
+28.68 0.00 0.00 5.72
+26.31 2.23 16.68 45.72
+
+CopulaGAN
+CTGAN
+ADS-GAN
+Housing
+GC
+TabDDPM
+
+94
+94
+93
+91
+96
+
+90
+92
+87
+84
+98
+
+62
+64
+74
+32
+93
+
+8.14 0.00 1.54 20.00
+12.55 0.45 0.00 20.00
+1.73 1.43 0.98 48.58
+4.16 0.00 0.00 5.72
+1.30 0.16 0.00 88.58
+
+CopulaGAN
+CTGAN
+ADS-GAN
+Adult
+GC
+TabDDPM
+
+93
+90
+88
+80
+96
+
+97
+79
+59
+50
+98
+
+81
+83
+83
+56
+98
+
+10.25 0.05 5.08 17.14
+20.18 0.55 3.16 10.00
+19.74 0.00 0.00 20.00
+32.80 0.38 2.86 8.58
+22.72 0.46 0.00 94.28
+
+CopulaGAN
+CTGAN
+ADS-GAN
+Cardio
+GC
+TabDDPM
+
+87
+84
+90
+81
+95
+
+93
+68
+71
+63
+99
+
+96
+97
+100
+86
+100
+
+66.54 1.13 28.75 0.00
+62.04 1.11 24.07 11.42
+59.76 0.89 15.21 31.42
+61.02 0.44 6.30 22.86
+60.77 1.31 23.08 94.28
+
+Loan
+
+31
+
+Table 3: Quantification of Risk-Utility for Five Generative Models Across Various
+Datasets. Here, “Resem.” stands for Resemblance,“Distrim.” refers to Discriminability, “S-out” denotes singling out attacks, and ”Link” represents linkability
+attacks.
+
+data of the highest quality, outperforming other synthesizers. Across all four
+datasets, TabDDPM consistently secures top-three rankings in terms of resemblance, discriminability, and utility. CopulaGAN displays very good results in
+resemblance and discriminability but scores relatively low in utility. The Gaussian Copula sits at the other end of the spectrum, being outperformed by the
+other synthesizers across all datasets.
+Despite the excellent performance of TabDDPM in generating high-quality
+synthetic data, it presents the highest risk, particularly in relation to Linkability
+and MIA. Its risk is especially high in terms of MIA attacks, where it displays a
+significantly higher risk than the other synthesizers.
+On the contrary, the GAN family and Gaussian Copula, while not achieving
+superior synthetic data quality, showcase greater resilience to Linkability, AIA,
+and MIA attacks. This suggests that:
+Synthetic data with higher quality tend to closely resemble the original data,
+potentially resulting in heightened exposure of the genuine data and increased
+susceptibility to exploitation by attackers, especially shown in TabDDPM.
+Across all types of attacks, AIA and MIA consistently display greater efficacy, as evidenced by their higher average risk observed across the four datasets.
+Notably, Linkability, AIA, and MIA attacks consistently manifest more detrimental effects on synthesizers that demonstrate superior utility, such as TabDDPM
+and ADS-GAN. Conversely, the Singling Out attack emerges as the predominant
+
+32
+
+Chaoyi Zhu, Jiayi Tang, Juan F. Pérez, Marten van Dijk, and Lydia Y. Chen
+
+threat to synthesizers with lower utility, as exemplified by Gaussian Copula and
+Copula GAN.
+This divergence underscores the intricate vulnerabilities of synthesizers to
+distinct attack methodologies. While Linkability, AIA, and MIA generally rely
+on the comprehensive attributes of synthetic data, the Singling Out Attack is
+based upon identifying outlier values within the synthetic dataset. This suggests
+that:
+Synthetic data of suboptimal quality may disclose more information about outliers to potential attackers as in Singling Out attacks. Conversely, high-quality
+synthetic data are prone to reveal more comprehensive and overall information
+of the original data as shown in Linkability, AIA and MIA attacks.
+Regarding MIA strategies, notable effectiveness is achieved by the NaiveGroundhog (NG), HistGroundhog (HG), and Closest Distance-Hamming (CDH) strategies, which are able to reach success rates of 60% or higher in some
+cases. These results are detailed in Table 5 in Appendix D.1. Remarkably, HistGroundhog consistently outperforms other MIA strategies when applied to the
+TabDDPM synthesizer. In contrast, the NaiveGroundhog and Closest DistanceHamming strategies demonstrate better efficacy when employed on other synthesizers.
+In contrast, Closest Distance-L2 (CD-L) and Kernel Estimator (KE) strategies, exhibit a comparatively lower level of effectiveness. Given that half of the
+target records for MIA are from the training data, and both strategies consistently attain success rates close to 50%, the performance of these two strategies
+closely aligns with random guessing. This observation underscores the nuanced
+variations in the efficacy of MIA strategies for different synthesizer models. It
+indicates that:
+Sophisticated shadow modeling approaches (HistGroundhog) exhibit heightened
+effectiveness when applied to high-quality synthetic data. In contrast, simpler shadow modeling methods (NaiveGroundhog) and distance-based strategies
+(Closest Distance-Hamming) may prove more effective when the synthetic data
+quality is suboptimal.
+Across all data sets, the Linkability attack demonstrates higher average
+privacy risk, particularly when applied to smaller datasets such as Loan and
+Housing. As for other attacks, trends related to different dataset sizes are less
+evident.
+In terms of synthetic data utility, larger datasets (Adult and Cardio) exhibit,
+on average, lower resemblance and discriminability scores compared to smaller
+ones (Loan and Housing). These findings prompt that larger datasets pose more
+challenges to the synthesizers, as increased dataset sizes may introduce greater
+diversity and complexity, thereby making data synthesis more difficult.
+However, the utility scores are higher when dataset sizes increase. This phenomenon may be attributed to the fact that the utility metric is measured on
+the performance of downstream machine learning tasks, which are inherently
+influenced by the size of training data. In our experiments, the synthetic dataset
+
+DP-TLDM: Differentially Private Tabular Latent Diffusion Model
+
+33
+
+size remains the same as the corresponding real dataset. Consequently, small
+real datasets result in small synthetic datasets, which may potentially engender
+suboptimal performance in machine learning tasks and lower utility scores.
+This leads us to conclude that in our experiments:
+The larger datasets are more challenging with regard to the data synthesis task
+and potentially less vulnerable to adversarial privacy attacks.
+
+No. Rows No. Columns Missing Values
+Loan
+Housing
+Adult
+Cardio
+
+5000
+20640
+48842
+70000
+
+14
+10
+14
+13
+
+0
+0.1%
+0.94%
+0
+
+Table 4: Characteristics of four tabular datasets used in our study.
+
+D
+
+Additional Results
+
+D.1
+
+Additional MIA Results
+
+In the main section, we identify membership inference attacks (MIAs) as presenting the largest privacy risk, and designate them as the final MIA privacy risk
+assessment. Table 5 displays the privacy risks associated with all the attacks we
+have analyzed.
+D.2
+
+Additional DP Results
+
+In the main section, we presented the differential privacy (DP) results for various
+datasets, specifically Housing, Adult, and Cardio, at a fixed noise level (σ = 0.2)
+and for the Loan dataset at σ = 0.5). To further explore the impact of DP,
+we now investigate how varying levels of σ influence model performance while
+maintaining a constant separation value 0.1. This analysis aims to provide a
+comprehensive understanding of the trade-offs between privacy and utility across
+different datasets and noise configurations. The detailed outcomes are presented
+in Figures 6, 7, and 8.
+Examination of these results reveals that our model consistently surpasses
+other DP-protected tabular generative models in overall performance at different
+noise level. Additionally, it was observed that despite maintaining a constant
+separation, the efficacy of our algorithm declines as the noise level, denoted by
+σ, is elevated.
+
+34
+
+Chaoyi Zhu, Jiayi Tang, Juan F. Pérez, Marten van Dijk, and Lydia Y. Chen
+
+Average Privacy Risk Discriminability
+
+0.4
+0.2
+
+0.2
+
+0.3
+
+60
+40
+20
+0
+
+0.5
+
+0.2
+
+0.3
+
+20
+10
+0
+
+0.5
+
+Resemblance Score
+
+0.6
+
+80
+
+30
+Utility Score
+
+0.8
+
+0.0
+
+DP-TLDM
+
+80
+Discriminability Score
+
+Average Privacy Risk
+
+1.0
+
+DP-CTGAN
+Resemblance
+DP-TabDDPM
+
+Utility
+
+0.2
+
+0.3
+
+60
+40
+20
+0
+
+0.5
+
+0.2
+
+0.3
+
+0.5
+
+Fig. 6: Impact of varying σ on DP for the Housing dataset with constant separation value, sep = 0.1
+
+Average Privacy Risk Discriminability
+60
+
+3
+2
+1
+0
+
+0.2
+
+0.3
+
+0.5
+
+40
+30
+20
+
+Resemblance Score
+
+4
+
+80
+
+40
+20
+
+10
+0
+
+DP-CTGAN
+Resemblance
+DP-TabDDPM
+DP-TLDM
+
+60
+
+50
+Utility Score
+
+5
+
+Discriminability Score
+
+Average Privacy Risk
+
+6
+
+Utility
+
+0.2
+
+0.3
+
+0.5
+
+0
+
+0.2
+
+0.3
+
+0.5
+
+60
+40
+20
+0
+
+0.2
+
+0.3
+
+0.5
+
+Fig. 7: Impact of varying σ on DP for the Adult dataset with constant separation
+value, sep = 0.1
+
+DP-TLDM: Differentially Private Tabular Latent Diffusion Model
+
+Dataset
+
+Method
+
+MIA NG
+
+HG CD-H CD-L KE
+0
+2.86
+8.58
+5.72
+8.58
+0
+0
+0
+0
+
+2.86
+0
+5.72
+0
+8.58
+0
+2.86
+2.86
+0
+
+2.86
+0
+5.72
+0
+8.58
+0
+0
+0
+2.86
+
+CopulaGAN
+20
+20 8.58 2.86
+CTGAN
+20
+0
+0
+20
+ADS-GAN 48.58 0 28.58 48.58
+GC
+5.72 5.72 0
+0
+Housing TabDDPM 88.58 0 85.72 88.58
+TLDM
+97.14 0 97.14 94.28
+DP-CTGAN 8.58
+0 8.58
+0
+DP-TabDDPM 4.48 7.14 7.14
+0
+DP-TLDM 10.48 0 10.48 0
+
+2.86
+0
+5.72
+2.86
+0
+8.58
+0
+0
+2.86
+
+2.86
+0
+5.72
+2.86
+0
+8.58
+0
+1.42
+0
+
+Loan
+
+35
+
+CopulaGAN 2.86
+0
+0
+CTGAN
+2.86
+0
+0
+ADS-GAN 22.86 14.28 22.86
+GC
+5.72
+0
+0
+TabDDPM 45.72 11.42 45.72
+TLDM
+42.86 0 42.86
+DP-CTGAN 2.86
+0
+0
+DP-TabDDPM 10.48 0 10.48
+DP-TLDM
+5.72
+0 5.72
+
+CopulaGAN 17.14 0 2.86 17.14 0
+0
+CTGAN
+10
+0
+0
+10
+0
+0
+ADS-GAN
+20
+20
+20 8.58
+0
+0
+GC
+8.58 8.58 2.86
+0
+2.86 2.86
+Adult
+TabDDPM 94.28 8.58 94.28 48.58 0
+0
+TLDM
+80
+0
+80 8.58 5.72 8.58
+DP-CTGAN 8.58
+0
+0
+0
+9.52 14.28
+DP-TabDDPM 5.72
+0
+0
+0
+1.42 5.72
+DP-TLDM 14.28 8.58 0
+5.72 15.24 14.28
+CopulaGAN
+0
+0
+0
+0
+0
+0
+CTGAN
+11.42 0 11.42 0
+5.72 2.86
+ADS-GAN 31.42 2.86 31.42 2.86
+0
+0
+GC
+22.86 22.86 0
+0
+0
+0
+Cardio
+TabDDPM 94.28 0 94.28 2.86
+0 14.28
+TLDM
+97.14 0 97.14 14.28 0
+0
+DP-CTGAN 14.28 14.28 2.86
+0
+0
+0
+DP-TabDDPM 0
+5.72 0
+0
+0
+1.42
+DP-TLDM 15.24 8.58 0
+1.9 15.24 6.66
+
+Table 5: Memebership inference Attack additional results containing NaiveGroundhog (NG), HistGroundhog (HG), and Closest Distance-Hamming (CDH), Closest Distance-L2 (CD-L) and Kernel Estimator (KE) attacks.
+
+36
+
+Chaoyi Zhu, Jiayi Tang, Juan F. Pérez, Marten van Dijk, and Lydia Y. Chen
+
+Average Privacy Risk Discriminability
+50
+
+6
+4
+2
+0
+
+0.2
+
+0.3
+
+0.5
+
+40
+30
+20
+
+60
+40
+20
+
+10
+0
+
+Resemblance Score
+
+8
+
+0.2
+
+0.3
+
+0.5
+
+0
+
+DP-TLDM
+
+80
+
+80
+Utility Score
+
+10
+
+Discriminability Score
+
+Average Privacy Risk
+
+12
+
+DP-CTGAN
+Resemblance
+DP-TabDDPM
+
+Utility
+
+0.2
+
+0.3
+
+0.5
+
+60
+40
+20
+0
+
+0.2
+
+0.3
+
+0.5
+
+Fig. 8: Impact of varying σ on DP for the Cardio dataset with constant separation
+value, sep = 0.1
+
+

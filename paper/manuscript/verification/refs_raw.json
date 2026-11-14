@@ -1,0 +1,1642 @@
+{
+ "ho2020ddpm": {
+  "key": "ho2020ddpm",
+  "type": "arxiv",
+  "id": "2006.11239",
+  "arxiv": {
+   "title": "Denoising Diffusion Probabilistic Models",
+   "authors": [
+    "Jonathan Ho",
+    "Ajay Jain",
+    "Pieter Abbeel"
+   ],
+   "published": "2020-06-19",
+   "journal_ref": null,
+   "doi": null,
+   "abstract": "We present high quality image synthesis results using diffusion probabilistic models, a class of latent variable models inspired by considerations from nonequilibrium thermodynamics. Our best results are obtained by training on a weighted variational bound designed according to a novel connection between diffusion probabilistic models and denoising score matching with Langevin dynamics, and our models naturally admit a progressive lossy decompression scheme that can be interpreted as a generalization of autoregressive decoding. On the unconditional CIFAR10 dataset, we obtain an Inception score of 9.46 and a state-of-the-art FID score of 3.17. On 256x256 LSUN, we obtain sample quality similar to ProgressiveGAN. Our implementation is available at https://github.com/hojonathanho/diffusion"
+  },
+  "ok": true,
+  "openalex": [
+   {
+    "title": "Denoising Diffusion Probabilistic Models",
+    "year": 2020,
+    "doi": "https://doi.org/10.48550/arxiv.2006.11239",
+    "venue": "arXiv (Cornell University)",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "landing": [
+     "http://arxiv.org/abs/2006.11239",
+     "https://doi.org/10.48550/arxiv.2006.11239",
+     "https://doi.org/10.5281/zenodo.14622374",
+     "https://doi.org/10.5281/zenodo.14622375"
+    ]
+   },
+   {
+    "title": "Improved Denoising Diffusion Probabilistic Models",
+    "year": 2021,
+    "doi": "https://doi.org/10.48550/arxiv.2102.09672",
+    "venue": "arXiv (Cornell University)",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "landing": [
+     "http://arxiv.org/abs/2102.09672",
+     "http://arxiv.org/pdf/2102.09672.pdf",
+     "https://doi.org/10.48550/arxiv.2102.09672"
+    ]
+   },
+   {
+    "title": "RePaint: Inpainting using Denoising Diffusion Probabilistic Models",
+    "year": 2022,
+    "doi": "https://doi.org/10.1109/cvpr52688.2022.01117",
+    "venue": "IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings - IEEE Computer Society Conference on Computer Vision and Pattern Recognition/Proceedings",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": "11451",
+     "last_page": "11461"
+    },
+    "landing": [
+     "https://doi.org/10.1109/cvpr52688.2022.01117",
+     "http://arxiv.org/abs/2201.09865",
+     "https://lirias.kuleuven.be/handle/20.500.12942/728757",
+     "https://doi.org/10.48550/arxiv.2201.09865"
+    ]
+   },
+   {
+    "title": "ILVR: Conditioning Method for Denoising Diffusion Probabilistic Models",
+    "year": 2021,
+    "doi": "https://doi.org/10.1109/iccv48922.2021.01410",
+    "venue": "IEEE/CVF International Conference on Computer Vision (ICCV)",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": "14347",
+     "last_page": "14356"
+    },
+    "landing": [
+     "https://doi.org/10.1109/iccv48922.2021.01410"
+    ]
+   },
+   {
+    "title": "ILVR: Conditioning Method for Denoising Diffusion Probabilistic Models",
+    "year": 2021,
+    "doi": "https://doi.org/10.48550/arxiv.2108.02938",
+    "venue": "arXiv (Cornell University)",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": "14367",
+     "last_page": "14376"
+    },
+    "landing": [
+     "http://arxiv.org/abs/2108.02938",
+     "https://doi.org/10.48550/arxiv.2108.02938",
+     "https://openaccess.thecvf.com/content/ICCV2021/papers/Choi_ILVR_Conditioning_Method_for_Denoising_Diffusion_Probabilistic_Models_ICCV_2021_paper.pdf"
+    ]
+   }
+  ]
+ },
+ "hoogeboom2021argmax": {
+  "key": "hoogeboom2021argmax",
+  "type": "arxiv",
+  "id": "2102.05379",
+  "arxiv": {
+   "title": "Argmax Flows and Multinomial Diffusion: Learning Categorical Distributions",
+   "authors": [
+    "Emiel Hoogeboom",
+    "Didrik Nielsen",
+    "Priyank Jaini",
+    "Patrick Forr\u00e9",
+    "Max Welling"
+   ],
+   "published": "2021-02-10",
+   "journal_ref": null,
+   "doi": null,
+   "abstract": "Generative flows and diffusion models have been predominantly trained on ordinal data, for example natural images. This paper introduces two extensions of flows and diffusion for categorical data such as language or image segmentation: Argmax Flows and Multinomial Diffusion. Argmax Flows are defined by a composition of a continuous distribution (such as a normalizing flow), and an argmax function. To optimize this model, we learn a probabilistic inverse for the argmax that lifts the categorical data to a continuous space. Multinomial Diffusion gradually adds categorical noise in a diffusion process, for which the generative denoising process is learned. We demonstrate that our method outperforms existing dequantization approaches on text modelling and modelling on image segmentation maps in log-likelihood."
+  },
+  "ok": true,
+  "openalex": [
+   {
+    "title": "Argmax Flows and Multinomial Diffusion: Learning Categorical Distributions",
+    "year": 2021,
+    "doi": "https://doi.org/10.48550/arxiv.2102.05379",
+    "venue": "arXiv (Cornell University)",
+    "biblio": {
+     "volume": "34",
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "landing": [
+     "http://arxiv.org/abs/2102.05379",
+     "https://orbit.dtu.dk/en/publications/c1edb776-e102-487e-98dd-36490c01da7c",
+     "https://doi.org/10.48550/arxiv.2102.05379",
+     "https://papers.nips.cc/paper/2021/hash/67d96d458abdef21792e6d8e590244e7-Abstract.html"
+    ]
+   }
+  ]
+ },
+ "kotelnikov2023tabddpm": {
+  "key": "kotelnikov2023tabddpm",
+  "type": "arxiv",
+  "id": "2209.15421",
+  "arxiv": {
+   "title": "TabDDPM: Modelling Tabular Data with Diffusion Models",
+   "authors": [
+    "Akim Kotelnikov",
+    "Dmitry Baranchuk",
+    "Ivan Rubachev",
+    "Artem Babenko"
+   ],
+   "published": "2022-09-30",
+   "journal_ref": "Proceedings of the 40 th International Conference on Machine Learning, Honolulu, Hawaii, USA. PMLR 202, 2023",
+   "doi": "10.5555/3618408.3619133",
+   "abstract": "Denoising diffusion probabilistic models are currently becoming the leading paradigm of generative modeling for many important data modalities. Being the most prevalent in the computer vision community, diffusion models have also recently gained some attention in other domains, including speech, NLP, and graph-like data. In this work, we investigate if the framework of diffusion models can be advantageous for general tabular problems, where datapoints are typically represented by vectors of heterogeneous features. The inherent heterogeneity of tabular data makes it quite challenging for accurate modeling, since the individual features can be of completely different nature, i.e., some of them can be continuous and some of them can be discrete. To address such data types, we introduce TabDDPM -- a diffusion model that can be universally applied to any tabular dataset and handles any type of feature. We extensively evaluate TabDDPM on a wide set of benchmarks and demonstrate its superiority over existing GAN/VAE alternatives, which is consistent with the advantage of diffusion models in other fields. Additionally, we show that TabDDPM is eligible for privacy-oriented setups, where the original datapoints cannot be publicly shared."
+  },
+  "ok": true,
+  "openalex": [
+   {
+    "title": "TabDDPM: Modelling Tabular Data with Diffusion Models",
+    "year": 2022,
+    "doi": "https://doi.org/10.48550/arxiv.2209.15421",
+    "venue": "arXiv (Cornell University)",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "landing": [
+     "http://arxiv.org/abs/2209.15421",
+     "https://doi.org/10.48550/arxiv.2209.15421"
+    ]
+   }
+  ]
+ },
+ "nichol2021improved": {
+  "key": "nichol2021improved",
+  "type": "arxiv",
+  "id": "2102.09672",
+  "arxiv": {
+   "title": "Improved Denoising Diffusion Probabilistic Models",
+   "authors": [
+    "Alex Nichol",
+    "Prafulla Dhariwal"
+   ],
+   "published": "2021-02-18",
+   "journal_ref": null,
+   "doi": null,
+   "abstract": "Denoising diffusion probabilistic models (DDPM) are a class of generative models which have recently been shown to produce excellent samples. We show that with a few simple modifications, DDPMs can also achieve competitive log-likelihoods while maintaining high sample quality. Additionally, we find that learning variances of the reverse diffusion process allows sampling with an order of magnitude fewer forward passes with a negligible difference in sample quality, which is important for the practical deployment of these models. We additionally use precision and recall to compare how well DDPMs and GANs cover the target distribution. Finally, we show that the sample quality and likelihood of these models scale smoothly with model capacity and training compute, making them easily scalable. We release our code at https://github.com/openai/improved-diffusion"
+  },
+  "ok": true,
+  "openalex": [
+   {
+    "title": "Improved Denoising Diffusion Probabilistic Models",
+    "year": 2021,
+    "doi": "https://doi.org/10.48550/arxiv.2102.09672",
+    "venue": "arXiv (Cornell University)",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "landing": [
+     "http://arxiv.org/abs/2102.09672",
+     "http://arxiv.org/pdf/2102.09672.pdf",
+     "https://doi.org/10.48550/arxiv.2102.09672"
+    ]
+   },
+   {
+    "title": "Radio Anomaly Detection Based on Improved Denoising Diffusion Probabilistic Models",
+    "year": 2023,
+    "doi": "https://doi.org/10.1109/lcomm.2023.3290813",
+    "venue": "IEEE Communications Letters",
+    "biblio": {
+     "volume": "27",
+     "issue": "8",
+     "first_page": "1979",
+     "last_page": "1983"
+    },
+    "landing": [
+     "https://doi.org/10.1109/lcomm.2023.3290813"
+    ]
+   },
+   {
+    "title": "Disparity optimization using improved denoising diffusion probabilistic model",
+    "year": 2024,
+    "doi": "https://doi.org/10.1117/12.3036233",
+    "venue": "Optoelectronic Imaging and Multimedia Technology",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": "42",
+     "last_page": "42"
+    },
+    "landing": [
+     "https://doi.org/10.1117/12.3036233"
+    ]
+   },
+   {
+    "title": "Improving Denoising Diffusion Probabilistic Models via Exploiting Shared Representations",
+    "year": 2023,
+    "doi": "https://doi.org/10.1109/ieeeconf59524.2023.10476867",
+    "venue": "Asilomar Conference on Signals, Systems and Computers (ACSSC)",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": "789",
+     "last_page": "793"
+    },
+    "landing": [
+     "https://doi.org/10.1109/ieeeconf59524.2023.10476867",
+     "http://arxiv.org/abs/2311.16353",
+     "https://doi.org/10.48550/arxiv.2311.16353"
+    ]
+   },
+   {
+    "title": "Improved denoising diffusion probabilistic models with efficient non-diagonal covariance modeling",
+    "year": 2026,
+    "doi": "https://doi.org/10.48550/arxiv.2608.21972",
+    "venue": "arXiv (Cornell University)",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "landing": [
+     "https://arxiv.org/abs/2608.21972",
+     "https://doi.org/10.48550/arxiv.2608.21972"
+    ]
+   }
+  ]
+ },
+ "abadi2016dpsgd": {
+  "key": "abadi2016dpsgd",
+  "type": "doi",
+  "id": "10.1145/2976749.2978318",
+  "crossref": {
+   "title": [
+    "Deep Learning with Differential Privacy"
+   ],
+   "container-title": [
+    "Proceedings of the 2016 ACM SIGSAC Conference on Computer and Communications Security"
+   ],
+   "volume": null,
+   "issue": null,
+   "page": "308-318",
+   "article-number": null,
+   "publisher": "ACM",
+   "type": "proceedings-article",
+   "DOI": "10.1145/2976749.2978318",
+   "event": {
+    "name": "CCS'16: 2016 ACM SIGSAC Conference on Computer and Communications Security",
+    "location": "Vienna Austria",
+    "acronym": "CCS'16",
+    "sponsor": [
+     "SIGSAC ACM Special Interest Group on Security, Audit, and Control"
+    ]
+   },
+   "authors": [
+    [
+     "Martin",
+     "Abadi"
+    ],
+    [
+     "Andy",
+     "Chu"
+    ],
+    [
+     "Ian",
+     "Goodfellow"
+    ],
+    [
+     "H. Brendan",
+     "McMahan"
+    ],
+    [
+     "Ilya",
+     "Mironov"
+    ],
+    [
+     "Kunal",
+     "Talwar"
+    ],
+    [
+     "Li",
+     "Zhang"
+    ]
+   ],
+   "year": [
+    2016,
+    10,
+    24
+   ],
+   "abstract": null
+  },
+  "ok": true
+ },
+ "dwork2014algorithmic": {
+  "key": "dwork2014algorithmic",
+  "type": "doi",
+  "id": "10.1561/0400000042",
+  "crossref": {
+   "title": [
+    "The Algorithmic Foundations of Differential Privacy"
+   ],
+   "container-title": [
+    "Foundations and Trends\u00ae in Theoretical Computer Science"
+   ],
+   "volume": "9",
+   "issue": "3-4",
+   "page": "211-487",
+   "article-number": null,
+   "publisher": "Emerald",
+   "type": "journal-article",
+   "DOI": "10.1561/0400000042",
+   "event": null,
+   "authors": [
+    [
+     "Cynthia",
+     "Dwork"
+    ],
+    [
+     "Aaron",
+     "Roth"
+    ]
+   ],
+   "year": [
+    2014,
+    8,
+    11
+   ],
+   "abstract": "<jats:p>The problem of privacy-preserving data analysis has a long history spanning multiple disciplines. As electronic data about individuals becomes increasingly detailed, and as technology enables ever more powerful collection and curation of these data, the need increases for a robust, meaningful, and mathematically rigorous definition of privacy, together with a computationally rich class of algorithms that satisfy this definition. Differential Privacy is such a definition.</jats:p>\n                  <jats:p>After motivating and discussing the meaning of differential privacy, the preponderance of this monograph is devoted to fundamental techniques for achieving differential privacy, and application of these techniques in creative combinations, using the query-release problem as an ongoing example. A key point is that, by rethinking the computational goal, one can often obtain far better results than would be achieved by methodically replacing each step of a non-private computation with a differentially private implementation. Despite some astonishingly powerful computational results, there are still fundamental limitations \u2014 not just on what can be achieved with differential privacy but on what can be achieved with any method that protects against a complete breakdown in privacy. Virtually all the algorithms discussed herein maintain differential privacy against adversaries of arbitrary computational power. Certain algorithms are computationally intensive, others are efficient. Computational complexity for the adversary and the algorithm are both discussed.</jats:p>\n                  <jats:p>We then turn from fundamentals to applications other than queryrelease, discussing differentially private methods for mechanism design and machine learning. The vast majority of the literature on differentially private algorithms considers a single, static, database that is subject to many analyses. Differential privacy in other models, including distributed databases and computations on data streams is discussed.</jats:p>\n                  <jats:p>Finally, we note that this work is meant as a thorough introduction to the problems and techniques of differential privacy, but is not intended to be an exhaustive survey \u2014 there is by now a vast amount of work in differential privacy, and we can cover only a small portion of it.</jats:p>"
+  },
+  "ok": true
+ },
+ "mironov2017renyi": {
+  "key": "mironov2017renyi",
+  "type": "doi",
+  "id": "10.1109/CSF.2017.11",
+  "crossref": {
+   "title": [
+    "R\u00e9nyi Differential Privacy"
+   ],
+   "container-title": [
+    "2017 IEEE 30th Computer Security Foundations Symposium (CSF)"
+   ],
+   "volume": null,
+   "issue": null,
+   "page": "263-275",
+   "article-number": null,
+   "publisher": "IEEE",
+   "type": "proceedings-article",
+   "DOI": "10.1109/csf.2017.11",
+   "event": {
+    "name": "2017 IEEE 30th Computer Security Foundations Symposium (CSF)",
+    "location": "Santa Barbara, CA",
+    "start": {
+     "date-parts": [
+      [
+       2017,
+       8,
+       21
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2017,
+       8,
+       25
+      ]
+     ]
+    }
+   },
+   "authors": [
+    [
+     "Ilya",
+     "Mironov"
+    ]
+   ],
+   "year": [
+    2017,
+    8
+   ],
+   "abstract": null
+  },
+  "ok": true
+ },
+ "yousefpour2021opacus": {
+  "key": "yousefpour2021opacus",
+  "type": "arxiv",
+  "id": "2109.12298",
+  "arxiv": {
+   "title": "Opacus: User-Friendly Differential Privacy Library in PyTorch",
+   "authors": [
+    "Ashkan Yousefpour",
+    "Igor Shilov",
+    "Alexandre Sablayrolles",
+    "Davide Testuggine",
+    "Karthik Prasad",
+    "Mani Malek",
+    "John Nguyen",
+    "Sayan Ghosh",
+    "Akash Bharadwaj",
+    "Jessica Zhao",
+    "Graham Cormode",
+    "Ilya Mironov"
+   ],
+   "published": "2021-09-25",
+   "journal_ref": null,
+   "doi": null,
+   "abstract": "We introduce Opacus, a free, open-source PyTorch library for training deep learning models with differential privacy (hosted at opacus.ai). Opacus is designed for simplicity, flexibility, and speed. It provides a simple and user-friendly API, and enables machine learning practitioners to make a training pipeline private by adding as little as two lines to their code. It supports a wide variety of layers, including multi-head attention, convolution, LSTM, GRU (and generic RNN), and embedding, right out of the box and provides the means for supporting other user-defined layers. Opacus computes batched per-sample gradients, providing higher efficiency compared to the traditional \"micro batch\" approach. In this paper we present Opacus, detail the principles that drove its implementation and unique features, and benchmark it against other frameworks for training models with differential privacy as well as standard PyTorch."
+  },
+  "ok": true,
+  "openalex": [
+   {
+    "title": "Opacus: User-Friendly Differential Privacy Library in PyTorch",
+    "year": 2021,
+    "doi": "https://doi.org/10.48550/arxiv.2109.12298",
+    "venue": "arXiv (Cornell University)",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "landing": [
+     "http://arxiv.org/abs/2109.12298",
+     "https://arxiv.org/pdf/2109.12298.pdf",
+     "https://doi.org/10.48550/arxiv.2109.12298",
+     "https://arxiv.org/pdf/2109.12298"
+    ]
+   }
+  ]
+ },
+ "xu2019ctgan": {
+  "key": "xu2019ctgan",
+  "type": "arxiv",
+  "id": "1907.00503",
+  "arxiv": {
+   "title": "Modeling Tabular data using Conditional GAN",
+   "authors": [
+    "Lei Xu",
+    "Maria Skoularidou",
+    "Alfredo Cuesta-Infante",
+    "Kalyan Veeramachaneni"
+   ],
+   "published": "2019-07-01",
+   "journal_ref": null,
+   "doi": null,
+   "abstract": "Modeling the probability distribution of rows in tabular data and generating realistic synthetic data is a non-trivial task. Tabular data usually contains a mix of discrete and continuous columns. Continuous columns may have multiple modes whereas discrete columns are sometimes imbalanced making the modeling difficult. Existing statistical and deep neural network models fail to properly model this type of data. We design TGAN, which uses a conditional generative adversarial network to address these challenges. To aid in a fair and thorough comparison, we design a benchmark with 7 simulated and 8 real datasets and several Bayesian network baselines. TGAN outperforms Bayesian methods on most of the real datasets whereas other deep learning methods could not."
+  },
+  "ok": true,
+  "openalex": [
+   {
+    "title": "Modeling Tabular data using Conditional GAN",
+    "year": 2019,
+    "doi": "https://doi.org/10.48550/arxiv.1907.00503",
+    "venue": "arXiv (Cornell University)",
+    "biblio": {
+     "volume": "32",
+     "issue": null,
+     "first_page": "7333",
+     "last_page": "7343"
+    },
+    "landing": [
+     "http://arxiv.org/abs/1907.00503",
+     "https://doi.org/10.48550/arxiv.1907.00503",
+     "https://arxiv.org/pdf/1907.00503.pdf"
+    ]
+   }
+  ]
+ },
+ "xie2018dpgan": {
+  "key": "xie2018dpgan",
+  "type": "arxiv",
+  "id": "1802.06739",
+  "arxiv": {
+   "title": "Differentially Private Generative Adversarial Network",
+   "authors": [
+    "Liyang Xie",
+    "Kaixiang Lin",
+    "Shu Wang",
+    "Fei Wang",
+    "Jiayu Zhou"
+   ],
+   "published": "2018-02-19",
+   "journal_ref": null,
+   "doi": null,
+   "abstract": "Generative Adversarial Network (GAN) and its variants have recently attracted intensive research interests due to their elegant theoretical foundation and excellent empirical performance as generative models. These tools provide a promising direction in the studies where data availability is limited. One common issue in GANs is that the density of the learned generative distribution could concentrate on the training data points, meaning that they can easily remember training samples due to the high model complexity of deep networks. This becomes a major concern when GANs are applied to private or sensitive data such as patient medical records, and the concentration of distribution may divulge critical patient information. To address this issue, in this paper we propose a differentially private GAN (DPGAN) model, in which we achieve differential privacy in GANs by adding carefully designed noise to gradients during the learning procedure. We provide rigorous proof for the privacy guarantee, as well as comprehensive empirical evidence to support our analysis, where we demonstrate that our method can generate high quality data points at a reasonable privacy level."
+  },
+  "ok": true,
+  "openalex": [
+   {
+    "title": "Differentially Private Generative Adversarial Network",
+    "year": 2018,
+    "doi": "https://doi.org/10.48550/arxiv.1802.06739",
+    "venue": "arXiv (Cornell University)",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "landing": [
+     "http://arxiv.org/abs/1802.06739",
+     "https://doi.org/10.48550/arxiv.1802.06739"
+    ]
+   },
+   {
+    "title": "Differentially Private Generative Adversarial Networks with Model Inversion",
+    "year": 2021,
+    "doi": "https://doi.org/10.1109/wifs53200.2021.9648378",
+    "venue": "IEEE International Workshop on Information Forensics and Security",
+    "biblio": {
+     "volume": "2021",
+     "issue": null,
+     "first_page": "1",
+     "last_page": "6"
+    },
+    "landing": [
+     "https://doi.org/10.1109/wifs53200.2021.9648378",
+     "https://pubmed.ncbi.nlm.nih.gov/35517057",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC9070036/",
+     "http://arxiv.org/abs/2201.03139",
+     "https://doi.org/10.48550/arxiv.2201.03139"
+    ]
+   },
+   {
+    "title": "Differentially Private Generative Adversarial Networks for Time Series, Continuous, and Discrete Open Data",
+    "year": 2019,
+    "doi": "https://doi.org/10.1007/978-3-030-22312-0_11",
+    "venue": "IFIP advances in information and communication technology",
+    "biblio": {
+     "volume": "AICT-562",
+     "issue": null,
+     "first_page": "151",
+     "last_page": "164"
+    },
+    "landing": [
+     "https://doi.org/10.1007/978-3-030-22312-0_11",
+     "http://arxiv.org/abs/1901.02477",
+     "https://arxiv.org/pdf/1901.02477",
+     "https://inria.hal.science/hal-03744310",
+     "https://doi.org/10.48550/arxiv.1901.02477"
+    ]
+   },
+   {
+    "title": "FedDPGAN: Federated Differentially Private Generative Adversarial Networks Framework for the Detection of COVID-19 Pneumonia",
+    "year": 2021,
+    "doi": "https://doi.org/10.1007/s10796-021-10144-6",
+    "venue": "Information Systems Frontiers",
+    "biblio": {
+     "volume": "23",
+     "issue": "6",
+     "first_page": "1403",
+     "last_page": "1415"
+    },
+    "landing": [
+     "https://doi.org/10.1007/s10796-021-10144-6",
+     "https://pubmed.ncbi.nlm.nih.gov/34149305",
+     "https://pmc.ncbi.nlm.nih.gov/articles/PMC8204125/",
+     "http://arxiv.org/abs/2104.12581",
+     "http://link.springer.com/10.1007/s10796-021-10144-6",
+     "https://doi.org/10.48550/arxiv.2104.12581"
+    ]
+   },
+   {
+    "title": "Evaluating Differentially Private Generative Adversarial Networks Over Membership Inference Attack",
+    "year": 2021,
+    "doi": "https://doi.org/10.1109/access.2021.3137278",
+    "venue": "IEEE Access",
+    "biblio": {
+     "volume": "9",
+     "issue": null,
+     "first_page": "167412",
+     "last_page": "167425"
+    },
+    "landing": [
+     "https://doi.org/10.1109/access.2021.3137278",
+     "https://doaj.org/article/ddd301e14fcc4ee1b06b45d8b32ee535"
+    ]
+   }
+  ]
+ },
+ "qian2023synthcity": {
+  "key": "qian2023synthcity",
+  "type": "arxiv",
+  "id": "2301.07573",
+  "arxiv": {
+   "title": "Synthcity: facilitating innovative use cases of synthetic data in different data modalities",
+   "authors": [
+    "Zhaozhi Qian",
+    "Bogdan-Constantin Cebere",
+    "Mihaela van der Schaar"
+   ],
+   "published": "2023-01-18",
+   "journal_ref": null,
+   "doi": null,
+   "abstract": "Synthcity is an open-source software package for innovative use cases of synthetic data in ML fairness, privacy and augmentation across diverse tabular data modalities, including static data, regular and irregular time series, data with censoring, multi-source data, composite data, and more. Synthcity provides the practitioners with a single access point to cutting edge research and tools in synthetic data. It also offers the community a playground for rapid experimentation and prototyping, a one-stop-shop for SOTA benchmarks, and an opportunity for extending research impact. The library can be accessed on GitHub (https://github.com/vanderschaarlab/synthcity) and pip (https://pypi.org/project/synthcity/). We warmly invite the community to join the development effort by providing feedback, reporting bugs, and contributing code."
+  },
+  "ok": true,
+  "openalex": [
+   {
+    "title": "Synthcity: facilitating innovative use cases of synthetic data in different data modalities",
+    "year": 2023,
+    "doi": "https://doi.org/10.48550/arxiv.2301.07573",
+    "venue": "arXiv (Cornell University)",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "landing": [
+     "http://arxiv.org/abs/2301.07573",
+     "https://doi.org/10.48550/arxiv.2301.07573"
+    ]
+   }
+  ]
+ },
+ "xiao2024cpack": {
+  "key": "xiao2024cpack",
+  "type": "doi",
+  "id": "10.1145/3626772.3657878",
+  "crossref": {
+   "title": [
+    "C-Pack: Packed Resources For General Chinese Embeddings"
+   ],
+   "container-title": [
+    "Proceedings of the 47th International ACM SIGIR Conference on Research and Development in Information Retrieval"
+   ],
+   "volume": null,
+   "issue": null,
+   "page": "641-649",
+   "article-number": null,
+   "publisher": "ACM",
+   "type": "proceedings-article",
+   "DOI": "10.1145/3626772.3657878",
+   "event": {
+    "name": "SIGIR 2024: The 47th International ACM SIGIR Conference on Research and Development in Information Retrieval",
+    "location": "Washington DC USA",
+    "acronym": "SIGIR 2024",
+    "sponsor": [
+     "SIGIR ACM Special Interest Group on Information Retrieval"
+    ]
+   },
+   "authors": [
+    [
+     "Shitao",
+     "Xiao"
+    ],
+    [
+     "Zheng",
+     "Liu"
+    ],
+    [
+     "Peitian",
+     "Zhang"
+    ],
+    [
+     "Niklas",
+     "Muennighoff"
+    ],
+    [
+     "Defu",
+     "Lian"
+    ],
+    [
+     "Jian-Yun",
+     "Nie"
+    ]
+   ],
+   "year": [
+    2024,
+    7,
+    10
+   ],
+   "abstract": null
+  },
+  "ok": true
+ },
+ "strack2014impact": {
+  "key": "strack2014impact",
+  "type": "doi",
+  "id": "10.1155/2014/781670",
+  "crossref": {
+   "title": [
+    "Impact of HbA1c Measurement on Hospital Readmission Rates: Analysis of 70,000 Clinical Database Patient Records"
+   ],
+   "container-title": [
+    "BioMed Research International"
+   ],
+   "volume": "2014",
+   "issue": null,
+   "page": "1-11",
+   "article-number": null,
+   "publisher": "Wiley",
+   "type": "journal-article",
+   "DOI": "10.1155/2014/781670",
+   "event": null,
+   "authors": [
+    [
+     "Beata",
+     "Strack"
+    ],
+    [
+     "Jonathan P.",
+     "DeShazo"
+    ],
+    [
+     "Chris",
+     "Gennings"
+    ],
+    [
+     "Juan L.",
+     "Olmo"
+    ],
+    [
+     "Sebastian",
+     "Ventura"
+    ],
+    [
+     "Krzysztof J.",
+     "Cios"
+    ],
+    [
+     "John N.",
+     "Clore"
+    ]
+   ],
+   "year": [
+    2014
+   ],
+   "abstract": "<jats:p>Management of hyperglycemia in hospitalized patients has a significant bearing on outcome, in terms of both morbidity and mortality. However, there are few national assessments of diabetes care during hospitalization which could serve as a baseline for change. This analysis of a large clinical database (74 million unique encounters corresponding to 17 million unique patients) was undertaken to provide such an assessment and to find future directions which might lead to improvements in patient safety. Almost 70,000 inpatient diabetes encounters were identified with sufficient detail for analysis. Multivariable logistic regression was used to fit the relationship between the measurement of HbA1c and early readmission while controlling for covariates such as demographics, severity and type of the disease, and type of admission. Results show that the measurement of HbA1c was performed infrequently (18.4%) in the inpatient setting. The statistical model suggests that the relationship between the probability of readmission and the HbA1c measurement depends on the primary diagnosis. The data suggest further that the greater attention to diabetes reflected in HbA1c determination may improve patient outcomes and lower cost of inpatient care.</jats:p>"
+  },
+  "ok": true
+ },
+ "uci_diabetes": {
+  "key": "uci_diabetes",
+  "type": "doi",
+  "id": "10.24432/C5230J",
+  "ok": true,
+  "datacite": {
+   "creators": [
+    "John Clore, Krzysztof Cios"
+   ],
+   "titles": [
+    {
+     "title": "Diabetes 130-US Hospitals for Years 1999-2008"
+    }
+   ],
+   "publisher": "UCI Machine Learning Repository",
+   "year": 2014,
+   "doi": "10.24432/c5230j"
+  }
+ },
+ "chen2016xgboost": {
+  "key": "chen2016xgboost",
+  "type": "doi",
+  "id": "10.1145/2939672.2939785",
+  "crossref": {
+   "title": [
+    "XGBoost"
+   ],
+   "container-title": [
+    "Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining"
+   ],
+   "volume": null,
+   "issue": null,
+   "page": "785-794",
+   "article-number": null,
+   "publisher": "ACM",
+   "type": "proceedings-article",
+   "DOI": "10.1145/2939672.2939785",
+   "event": {
+    "name": "KDD '16: The 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining",
+    "location": "San Francisco California USA",
+    "acronym": "KDD '16",
+    "sponsor": [
+     "SIGMOD ACM Special Interest Group on Management of Data",
+     "SIGKDD ACM Special Interest Group on Knowledge Discovery in Data"
+    ]
+   },
+   "authors": [
+    [
+     "Tianqi",
+     "Chen"
+    ],
+    [
+     "Carlos",
+     "Guestrin"
+    ]
+   ],
+   "year": [
+    2016,
+    8,
+    13
+   ],
+   "abstract": null
+  },
+  "ok": true
+ },
+ "shokri2017mia": {
+  "key": "shokri2017mia",
+  "type": "doi",
+  "id": "10.1109/SP.2017.41",
+  "crossref": {
+   "title": [
+    "Membership Inference Attacks Against Machine Learning Models"
+   ],
+   "container-title": [
+    "2017 IEEE Symposium on Security and Privacy (SP)"
+   ],
+   "volume": null,
+   "issue": null,
+   "page": "3-18",
+   "article-number": null,
+   "publisher": "IEEE",
+   "type": "proceedings-article",
+   "DOI": "10.1109/sp.2017.41",
+   "event": {
+    "name": "2017 IEEE Symposium on Security and Privacy (SP)",
+    "location": "San Jose, CA, USA",
+    "start": {
+     "date-parts": [
+      [
+       2017,
+       5,
+       22
+      ]
+     ]
+    },
+    "end": {
+     "date-parts": [
+      [
+       2017,
+       5,
+       26
+      ]
+     ]
+    }
+   },
+   "authors": [
+    [
+     "Reza",
+     "Shokri"
+    ],
+    [
+     "Marco",
+     "Stronati"
+    ],
+    [
+     "Congzheng",
+     "Song"
+    ],
+    [
+     "Vitaly",
+     "Shmatikov"
+    ]
+   ],
+   "year": [
+    2017,
+    5
+   ],
+   "abstract": null
+  },
+  "ok": true
+ },
+ "chen2020ganleaks": {
+  "key": "chen2020ganleaks",
+  "type": "doi",
+  "id": "10.1145/3372297.3417238",
+  "crossref": {
+   "title": [
+    "GAN-Leaks: A Taxonomy of Membership Inference Attacks against Generative Models"
+   ],
+   "container-title": [
+    "Proceedings of the 2020 ACM SIGSAC Conference on Computer and Communications Security"
+   ],
+   "volume": null,
+   "issue": null,
+   "page": "343-362",
+   "article-number": null,
+   "publisher": "ACM",
+   "type": "proceedings-article",
+   "DOI": "10.1145/3372297.3417238",
+   "event": {
+    "name": "CCS '20: 2020 ACM SIGSAC Conference on Computer and Communications Security",
+    "location": "Virtual Event USA",
+    "acronym": "CCS '20",
+    "sponsor": [
+     "SIGSAC ACM Special Interest Group on Security, Audit, and Control"
+    ]
+   },
+   "authors": [
+    [
+     "Dingfan",
+     "Chen"
+    ],
+    [
+     "Ning",
+     "Yu"
+    ],
+    [
+     "Yang",
+     "Zhang"
+    ],
+    [
+     "Mario",
+     "Fritz"
+    ]
+   ],
+   "year": [
+    2020,
+    10,
+    30
+   ],
+   "abstract": null
+  },
+  "ok": true
+ },
+ "hilprecht2019monte": {
+  "key": "hilprecht2019monte",
+  "type": "doi",
+  "id": "10.2478/popets-2019-0067",
+  "crossref": {
+   "title": [
+    "Monte Carlo and Reconstruction Membership Inference Attacks against Generative Models"
+   ],
+   "container-title": [
+    "Proceedings on Privacy Enhancing Technologies"
+   ],
+   "volume": "2019",
+   "issue": "4",
+   "page": "232-249",
+   "article-number": null,
+   "publisher": "Privacy Enhancing Technologies Symposium Advisory Board",
+   "type": "journal-article",
+   "DOI": "10.2478/popets-2019-0067",
+   "event": null,
+   "authors": [
+    [
+     "Benjamin",
+     "Hilprecht"
+    ],
+    [
+     "Martin",
+     "H\u00e4rterich"
+    ],
+    [
+     "Daniel",
+     "Bernau"
+    ]
+   ],
+   "year": [
+    2019,
+    10,
+    1
+   ],
+   "abstract": "<jats:title>Abstract</jats:title>\n               <jats:p>We present two information leakage attacks that outperform previous work on membership inference against generative models. The first attack allows membership inference without assumptions on the type of the generative model. Contrary to previous evaluation metrics for generative models, like Kernel Density Estimation, it only considers samples of the model which are close to training data records. The second attack specifically targets Variational Autoencoders, achieving high membership inference accuracy. Furthermore, previous work mostly considers membership inference adversaries who perform single record membership inference. We argue for considering regulatory actors who perform set membership inference to identify the use of specific datasets for training. The attacks are evaluated on two generative model architectures, Generative Adversarial Networks (GANs) and Variational Autoen-coders (VAEs), trained on standard image datasets. Our results show that the two attacks yield success rates superior to previous work on most data sets while at the same time having only very mild assumptions. We envision the two attacks in combination with the membership inference attack type formalization as especially useful. For example, to enforce data privacy standards and automatically assessing model quality in machine learning as a service setups. In practice, our work motivates the use of GANs since they prove less vulnerable against information leakage attacks while producing detailed samples.</jats:p>"
+  },
+  "ok": true
+ },
+ "zhao2021ctabgan": {
+  "key": "zhao2021ctabgan",
+  "type": "arxiv",
+  "id": "2102.08369",
+  "arxiv": {
+   "title": "CTAB-GAN: Effective Table Data Synthesizing",
+   "authors": [
+    "Zilong Zhao",
+    "Aditya Kunar",
+    "Hiek Van der Scheer",
+    "Robert Birke",
+    "Lydia Y. Chen"
+   ],
+   "published": "2021-02-16",
+   "journal_ref": null,
+   "doi": null,
+   "abstract": "While data sharing is crucial for knowledge development, privacy concerns and strict regulation (e.g., European General Data Protection Regulation (GDPR)) unfortunately limit its full effectiveness. Synthetic tabular data emerges as an alternative to enable data sharing while fulfilling regulatory and privacy constraints. The state-of-the-art tabular data synthesizers draw methodologies from generative Adversarial Networks (GAN) and address two main data types in the industry, i.e., continuous and categorical. In this paper, we develop CTAB-GAN, a novel conditional table GAN architecture that can effectively model diverse data types, including a mix of continuous and categorical variables. Moreover, we address data imbalance and long-tail issues, i.e., certain variables have drastic frequency differences across large values. To achieve those aims, we first introduce the information loss and classification loss to the conditional GAN. Secondly, we design a novel conditional vector, which efficiently encodes the mixed data type and skewed distribution of data variable. We extensively evaluate CTAB-GAN with the state of the art GANs that generate synthetic tables, in terms of data similarity and analysis utility. The results on five datasets show that the synthetic data of CTAB-GAN remarkably resembles the real data for all three types of variables and results into higher accuracy for five machine learning algorithms, by up to 17%."
+  },
+  "ok": true,
+  "openalex": [
+   {
+    "title": "CTAB-GAN: Effective Table Data Synthesizing",
+    "year": 2021,
+    "doi": "https://doi.org/10.48550/arxiv.2102.08369",
+    "venue": "arXiv (Cornell University)",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "landing": [
+     "http://arxiv.org/abs/2102.08369",
+     "https://hdl.handle.net/2318/1890998",
+     "https://doi.org/10.48550/arxiv.2102.08369"
+    ]
+   }
+  ]
+ },
+ "park2018tablegan": {
+  "key": "park2018tablegan",
+  "type": "doi",
+  "id": "10.14778/3231751.3231757",
+  "crossref": {
+   "title": [
+    "Data synthesis based on generative adversarial networks"
+   ],
+   "container-title": [
+    "Proceedings of the VLDB Endowment"
+   ],
+   "volume": "11",
+   "issue": "10",
+   "page": "1071-1083",
+   "article-number": null,
+   "publisher": "Association for Computing Machinery (ACM)",
+   "type": "journal-article",
+   "DOI": "10.14778/3231751.3231757",
+   "event": null,
+   "authors": [
+    [
+     "Noseong",
+     "Park"
+    ],
+    [
+     "Mahmoud",
+     "Mohammadi"
+    ],
+    [
+     "Kshitij",
+     "Gorde"
+    ],
+    [
+     "Sushil",
+     "Jajodia"
+    ],
+    [
+     "Hongkyu",
+     "Park"
+    ],
+    [
+     "Youngmin",
+     "Kim"
+    ]
+   ],
+   "year": [
+    2018,
+    6
+   ],
+   "abstract": "<jats:p>\n                    Privacy is an important concern for our society where sharing data with partners or releasing data to the public is a frequent occurrence. Some of the techniques that are being used to achieve privacy are to remove identifiers, alter quasi-identifiers, and perturb values. Unfortunately, these approaches suffer from two limitations. First, it has been shown that private information can still be leaked if attackers possess some background knowledge or other information sources. Second, they do not take into account the adverse impact these methods will have on the utility of the released data. In this paper, we propose a method that meets both requirements. Our method, called\n                    <jats:italic>table-GAN</jats:italic>\n                    , uses generative adversarial networks (GANs) to synthesize fake tables that are statistically similar to the original table yet do not incur information leakage. We show that the machine learning models trained using our synthetic tables exhibit performance that is similar to that of models trained using the original table for unknown testing cases. We call this property\n                    <jats:italic>model compatibility</jats:italic>\n                    . We believe that anonymization/perturbation/synthesis methods without model compatibility are of little value. We used four real-world datasets from four different domains for our experiments and conducted indepth comparisons with state-of-the-art anonymization, perturbation, and generation techniques. Throughout our experiments, only our method consistently shows balance between privacy level and model compatibility.\n                  </jats:p>"
+  },
+  "ok": true
+ },
+ "esteban2017rcgan": {
+  "key": "esteban2017rcgan",
+  "type": "arxiv",
+  "id": "1706.02633",
+  "arxiv": {
+   "title": "Real-valued (Medical) Time Series Generation with Recurrent Conditional GANs",
+   "authors": [
+    "Crist\u00f3bal Esteban",
+    "Stephanie L. Hyland",
+    "Gunnar R\u00e4tsch"
+   ],
+   "published": "2017-06-08",
+   "journal_ref": null,
+   "doi": null,
+   "abstract": "Generative Adversarial Networks (GANs) have shown remarkable success as a framework for training models to produce realistic-looking data. In this work, we propose a Recurrent GAN (RGAN) and Recurrent Conditional GAN (RCGAN) to produce realistic real-valued multi-dimensional time series, with an emphasis on their application to medical data. RGANs make use of recurrent neural networks in the generator and the discriminator. In the case of RCGANs, both of these RNNs are conditioned on auxiliary information. We demonstrate our models in a set of toy datasets, where we show visually and quantitatively (using sample likelihood and maximum mean discrepancy) that they can successfully generate realistic time-series. We also describe novel evaluation methods for GANs, where we generate a synthetic labelled training dataset, and evaluate on a real test set the performance of a model trained on the synthetic data, and vice-versa. We illustrate with these metrics that RCGANs can generate time-series data useful for supervised training, with only minor degradation in performance on real test data. This is demonstrated on digit classification from 'serialised' MNIST and by training an early warning system on a medical dataset of 17,000 patients from an intensive care unit. We further discuss and analyse the privacy concerns that may arise when using RCGANs to generate realistic synthetic medical time series data."
+  },
+  "ok": true,
+  "openalex": [
+   {
+    "title": "Real-valued (Medical) Time Series Generation with Recurrent Conditional GANs",
+    "year": 2017,
+    "doi": "https://doi.org/10.48550/arxiv.1706.02633",
+    "venue": "arXiv (Cornell University)",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "landing": [
+     "http://arxiv.org/abs/1706.02633",
+     "https://arxiv.org/pdf/1706.02633.pdf",
+     "https://doi.org/10.48550/arxiv.1706.02633"
+    ]
+   }
+  ]
+ },
+ "choi2017medgan": {
+  "key": "choi2017medgan",
+  "type": "arxiv",
+  "id": "1703.06490",
+  "arxiv": {
+   "title": "Generating Multi-label Discrete Patient Records using Generative Adversarial Networks",
+   "authors": [
+    "Edward Choi",
+    "Siddharth Biswal",
+    "Bradley Malin",
+    "Jon Duke",
+    "Walter F. Stewart",
+    "Jimeng Sun"
+   ],
+   "published": "2017-03-19",
+   "journal_ref": null,
+   "doi": null,
+   "abstract": "Access to electronic health record (EHR) data has motivated computational advances in medical research. However, various concerns, particularly over privacy, can limit access to and collaborative use of EHR data. Sharing synthetic EHR data could mitigate risk. In this paper, we propose a new approach, medical Generative Adversarial Network (medGAN), to generate realistic synthetic patient records. Based on input real patient records, medGAN can generate high-dimensional discrete variables (e.g., binary and count features) via a combination of an autoencoder and generative adversarial networks. We also propose minibatch averaging to efficiently avoid mode collapse, and increase the learning efficiency with batch normalization and shortcut connections. To demonstrate feasibility, we showed that medGAN generates synthetic patient records that achieve comparable performance to real data on many experiments including distribution statistics, predictive modeling tasks and a medical expert review. We also empirically observe a limited privacy risk in both identity and attribute disclosure using medGAN."
+  },
+  "ok": true,
+  "openalex": [
+   {
+    "title": "Generating Multi-label Discrete Patient Records using Generative Adversarial Networks",
+    "year": 2017,
+    "doi": "https://doi.org/10.48550/arxiv.1703.06490",
+    "venue": "arXiv (Cornell University)",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": "286",
+     "last_page": "305"
+    },
+    "landing": [
+     "http://arxiv.org/abs/1703.06490",
+     "https://doi.org/10.48550/arxiv.1703.06490",
+     "http://proceedings.mlr.press/v68/choi17a/choi17a.pdf"
+    ]
+   }
+  ]
+ },
+ "borisov2023great": {
+  "key": "borisov2023great",
+  "type": "arxiv",
+  "id": "2210.06280",
+  "arxiv": {
+   "title": "Language Models are Realistic Tabular Data Generators",
+   "authors": [
+    "Vadim Borisov",
+    "Kathrin Se\u00dfler",
+    "Tobias Leemann",
+    "Martin Pawelczyk",
+    "Gjergji Kasneci"
+   ],
+   "published": "2022-10-12",
+   "journal_ref": null,
+   "doi": null,
+   "abstract": "Tabular data is among the oldest and most ubiquitous forms of data. However, the generation of synthetic samples with the original data's characteristics remains a significant challenge for tabular data. While many generative models from the computer vision domain, such as variational autoencoders or generative adversarial networks, have been adapted for tabular data generation, less research has been directed towards recent transformer-based large language models (LLMs), which are also generative in nature. To this end, we propose GReaT (Generation of Realistic Tabular data), which exploits an auto-regressive generative LLM to sample synthetic and yet highly realistic tabular data. Furthermore, GReaT can model tabular data distributions by conditioning on any subset of features; the remaining features are sampled without additional overhead. We demonstrate the effectiveness of the proposed approach in a series of experiments that quantify the validity and quality of the produced data samples from multiple angles. We find that GReaT maintains state-of-the-art performance across numerous real-world and synthetic data sets with heterogeneous feature types coming in various sizes."
+  },
+  "ok": true,
+  "openalex": [
+   {
+    "title": "Language Models are Realistic Tabular Data Generators",
+    "year": 2022,
+    "doi": "https://doi.org/10.48550/arxiv.2210.06280",
+    "venue": "arXiv (Cornell University)",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "landing": [
+     "http://arxiv.org/abs/2210.06280",
+     "https://doi.org/10.48550/arxiv.2210.06280"
+    ]
+   }
+  ]
+ },
+ "dockhorn2023dpdm": {
+  "key": "dockhorn2023dpdm",
+  "type": "arxiv",
+  "id": "2210.09929",
+  "arxiv": {
+   "title": "Differentially Private Diffusion Models",
+   "authors": [
+    "Tim Dockhorn",
+    "Tianshi Cao",
+    "Arash Vahdat",
+    "Karsten Kreis"
+   ],
+   "published": "2022-10-18",
+   "journal_ref": null,
+   "doi": null,
+   "abstract": "While modern machine learning models rely on increasingly large training datasets, data is often limited in privacy-sensitive domains. Generative models trained with differential privacy (DP) on sensitive data can sidestep this challenge, providing access to synthetic data instead. We build on the recent success of diffusion models (DMs) and introduce Differentially Private Diffusion Models (DPDMs), which enforce privacy using differentially private stochastic gradient descent (DP-SGD). We investigate the DM parameterization and the sampling algorithm, which turn out to be crucial ingredients in DPDMs, and propose noise multiplicity, a powerful modification of DP-SGD tailored to the training of DMs. We validate our novel DPDMs on image generation benchmarks and achieve state-of-the-art performance in all experiments. Moreover, on standard benchmarks, classifiers trained on DPDM-generated synthetic data perform on par with task-specific DP-SGD-trained classifiers, which has not been demonstrated before for DP generative models. Project page and code: https://nv-tlabs.github.io/DPDM."
+  },
+  "ok": true,
+  "openalex": [
+   {
+    "title": "Differentially Private Diffusion Models",
+    "year": 2022,
+    "doi": "https://doi.org/10.48550/arxiv.2210.09929",
+    "venue": "arXiv (Cornell University)",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "landing": [
+     "http://arxiv.org/abs/2210.09929",
+     "https://doi.org/10.48550/arxiv.2210.09929"
+    ]
+   },
+   {
+    "title": "Differentially Private Diffusion Models Generate Useful Synthetic Images",
+    "year": 2023,
+    "doi": "https://doi.org/10.48550/arxiv.2302.13861",
+    "venue": "arXiv (Cornell University)",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "landing": [
+     "http://arxiv.org/abs/2302.13861",
+     "https://doi.org/10.48550/arxiv.2302.13861"
+    ]
+   },
+   {
+    "title": "Differentially Private Diffusion Model for Graph Generation",
+    "year": 2025,
+    "doi": "https://doi.org/10.1109/ijcnn64981.2025.11229325",
+    "venue": "International Joint Conference on Neural Networks (IJCNN)",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": "1",
+     "last_page": "8"
+    },
+    "landing": [
+     "https://doi.org/10.1109/ijcnn64981.2025.11229325"
+    ]
+   },
+   {
+    "title": "RAPID: Retrieval Augmented Training of Differentially Private Diffusion Models",
+    "year": 2025,
+    "doi": "https://doi.org/10.48550/arxiv.2502.12794",
+    "venue": "arXiv (Cornell University)",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "landing": [
+     "http://arxiv.org/abs/2502.12794",
+     "https://doi.org/10.48550/arxiv.2502.12794"
+    ]
+   },
+   {
+    "title": "Learning Differentially Private Diffusion Models via Stochastic Adversarial Distillation",
+    "year": 2024,
+    "doi": "https://doi.org/10.1007/978-3-031-72667-5_4",
+    "venue": "Lecture notes in computer science",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": "55",
+     "last_page": "71"
+    },
+    "landing": [
+     "https://doi.org/10.1007/978-3-031-72667-5_4",
+     "http://arxiv.org/abs/2408.14738",
+     "https://doi.org/10.48550/arxiv.2408.14738"
+    ]
+   }
+  ]
+ },
+ "pedregosa2011sklearn": {
+  "key": "pedregosa2011sklearn",
+  "type": "dblp",
+  "id": null,
+  "ok": true,
+  "openalex": [
+   {
+    "title": "Scikit-learn: Machine Learning in Python",
+    "year": 2011,
+    "doi": "https://doi.org/10.5555/1953048.2078195",
+    "venue": "Journal of Machine Learning Research",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "landing": [
+     "https://dl.acm.org/citation.cfm?id=1953048.2078195"
+    ]
+   },
+   {
+    "title": "Scikit-learn: Machine Learning in Python",
+    "year": 2012,
+    "doi": "https://doi.org/10.48550/arxiv.1201.0490",
+    "venue": "ORBi (University of Li\u00e8ge)",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "landing": [
+     "https://orbi.uliege.be/handle/2268/225787",
+     "http://arxiv.org/abs/1201.0490",
+     "http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.763.4227",
+     "https://inria.hal.science/hal-00650905",
+     "https://doi.org/10.48550/arxiv.1201.0490"
+    ]
+   },
+   {
+    "title": "Learning scikit-learn: Machine Learning in Python",
+    "year": 2013,
+    "doi": null,
+    "venue": "International Linear Collider",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "landing": [
+     "http://cds.cern.ch/record/1641744",
+     "http://cds.cern.ch/record/1641744"
+    ]
+   },
+   {
+    "title": "Python machine learning : machine learning and deep learning with Python, scikit-learn, and TensorFlow",
+    "year": 2017,
+    "doi": null,
+    "venue": null,
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "landing": [
+     "https://bvbr.bib-bvb.de:443/F?func=service&doc_library=BVB01&local_base=BVB01&doc_number=030109994&sequence=000001&line_number=0001&func_code=DB_RECORDS&service_type=MEDIA",
+     "https://bvbr.bib-bvb.de:443/F?func=service&doc_library=BVB01&local_base=BVB01&doc_number=031714872&sequence=000001&line_number=0001&func_code=DB_RECORDS&service_type=MEDIA",
+     "http://cds.cern.ch/record/2294070",
+     "http://cds.cern.ch/record/2716504",
+     "http://dspace.susu.ru/xmlui/handle/00001.74/51569",
+     "http://202.62.95.70:8080/jspui/handle/123456789/12650"
+    ]
+   },
+   {
+    "title": "Python Machine Learning: Machine Learning and Deep Learning with Python, scikit-learn, and TensorFlow",
+    "year": 2019,
+    "doi": null,
+    "venue": null,
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "landing": [
+     "https://www.amazon.com/Python-Machine-Learning-Step-Step/dp/1090434162"
+    ]
+   }
+  ]
+ },
+ "loshchilov2019adamw": {
+  "key": "loshchilov2019adamw",
+  "type": "arxiv",
+  "id": "1711.05101",
+  "arxiv": {
+   "title": "Decoupled Weight Decay Regularization",
+   "authors": [
+    "Ilya Loshchilov",
+    "Frank Hutter"
+   ],
+   "published": "2017-11-14",
+   "journal_ref": null,
+   "doi": null,
+   "abstract": "L$_2$ regularization and weight decay regularization are equivalent for standard stochastic gradient descent (when rescaled by the learning rate), but as we demonstrate this is \\emph{not} the case for adaptive gradient algorithms, such as Adam. While common implementations of these algorithms employ L$_2$ regularization (often calling it \"weight decay\" in what may be misleading due to the inequivalence we expose), we propose a simple modification to recover the original formulation of weight decay regularization by \\emph{decoupling} the weight decay from the optimization steps taken w.r.t. the loss function. We provide empirical evidence that our proposed modification (i) decouples the optimal choice of weight decay factor from the setting of the learning rate for both standard SGD and Adam and (ii) substantially improves Adam's generalization performance, allowing it to compete with SGD with momentum on image classification datasets (on which it was previously typically outperformed by the latter). Our proposed decoupled weight decay has already been adopted by many researchers, and the community has implemented it in TensorFlow and PyTorch; the complete source code for our experiments is available at https://github.com/loshchil/AdamW-and-SGDW"
+  },
+  "ok": true,
+  "openalex": [
+   {
+    "title": "Decoupled Weight Decay Regularization",
+    "year": 2017,
+    "doi": "https://doi.org/10.48550/arxiv.1711.05101",
+    "venue": "arXiv (Cornell University)",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "landing": [
+     "http://arxiv.org/abs/1711.05101",
+     "https://arxiv.org/pdf/1711.05101.pdf",
+     "https://doi.org/10.48550/arxiv.1711.05101"
+    ]
+   }
+  ]
+ },
+ "kingma2015adam": {
+  "key": "kingma2015adam",
+  "type": "arxiv",
+  "id": "1412.6980",
+  "arxiv": {
+   "title": "Adam: A Method for Stochastic Optimization",
+   "authors": [
+    "Diederik P. Kingma",
+    "Jimmy Ba"
+   ],
+   "published": "2014-12-22",
+   "journal_ref": null,
+   "doi": null,
+   "abstract": "We introduce Adam, an algorithm for first-order gradient-based optimization of stochastic objective functions, based on adaptive estimates of lower-order moments. The method is straightforward to implement, is computationally efficient, has little memory requirements, is invariant to diagonal rescaling of the gradients, and is well suited for problems that are large in terms of data and/or parameters. The method is also appropriate for non-stationary objectives and problems with very noisy and/or sparse gradients. The hyper-parameters have intuitive interpretations and typically require little tuning. Some connections to related algorithms, on which Adam was inspired, are discussed. We also analyze the theoretical convergence properties of the algorithm and provide a regret bound on the convergence rate that is comparable to the best known results under the online convex optimization framework. Empirical results demonstrate that Adam works well in practice and compares favorably to other stochastic optimization methods. Finally, we discuss AdaMax, a variant of Adam based on the infinity norm."
+  },
+  "ok": true,
+  "openalex": [
+   {
+    "title": "Adam: A Method for Stochastic Optimization",
+    "year": 2015,
+    "doi": "https://doi.org/10.48550/arxiv.1412.6980",
+    "venue": "UvA-DARE (University of Amsterdam)",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "landing": [
+     "https://arxiv.org/abs/1412.6980v5"
+    ]
+   },
+   {
+    "title": "Adam: A Method for Stochastic Optimization",
+    "year": 2014,
+    "doi": "https://doi.org/10.48550/arxiv.1412.6980",
+    "venue": "arXiv (Cornell University)",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "landing": [
+     "http://arxiv.org/abs/1412.6980",
+     "https://dare.uva.nl/personal/pure/en/publications/adam-a-method-for-stochastic-optimization(a20791d3-1aff-464a-8544-268383c33a75).html",
+     "https://doi.org/10.48550/arxiv.1412.6980"
+    ]
+   },
+   {
+    "title": "Adam-SHANG: A Convergent Adam-Type Method for Stochastic Smooth Convex Optimization",
+    "year": 2026,
+    "doi": "https://doi.org/10.48550/arxiv.2605.12878",
+    "venue": "arXiv (Cornell University)",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "landing": [
+     "https://arxiv.org/abs/2605.12878",
+     "https://doi.org/10.48550/arxiv.2605.12878"
+    ]
+   },
+   {
+    "title": "Uniform a priori bounds and error analysis for the Adam stochastic gradient descent optimization method",
+    "year": 2026,
+    "doi": "https://doi.org/10.48550/arxiv.2603.18899",
+    "venue": "arXiv (Cornell University)",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "landing": [
+     "https://arxiv.org/abs/2603.18899",
+     "https://doi.org/10.48550/arxiv.2603.18899"
+    ]
+   },
+   {
+    "title": "Non-convergence of Adam and other adaptive stochastic gradient descent optimization methods for non-vanishing learning rates",
+    "year": 2024,
+    "doi": "https://doi.org/10.48550/arxiv.2407.08100",
+    "venue": "arXiv (Cornell University)",
+    "biblio": {
+     "volume": null,
+     "issue": null,
+     "first_page": null,
+     "last_page": null
+    },
+    "landing": [
+     "http://arxiv.org/abs/2407.08100",
+     "https://doi.org/10.48550/arxiv.2407.08100"
+    ]
+   }
+  ]
+ },
+ "gower1971general": {
+  "key": "gower1971general",
+  "type": "doi",
+  "id": "10.2307/2528823",
+  "crossref": {
+   "title": [
+    "A General Coefficient of Similarity and Some of Its Properties"
+   ],
+   "container-title": [
+    "Biometrics"
+   ],
+   "volume": "27",
+   "issue": "4",
+   "page": "857",
+   "article-number": null,
+   "publisher": "JSTOR",
+   "type": "journal-article",
+   "DOI": "10.2307/2528823",
+   "event": null,
+   "authors": [
+    [
+     "J. C.",
+     "Gower"
+    ]
+   ],
+   "year": [
+    1971,
+    12
+   ],
+   "abstract": null
+  },
+  "ok": true
+ },
+ "truda2023tablediffusion": {
+  "key": "truda2023tablediffusion",
+  "type": "arxiv",
+  "id": "2308.14784",
+  "arxiv": {
+   "title": "Generating tabular datasets under differential privacy",
+   "authors": [
+    "Gianluca Truda"
+   ],
+   "published": "2023-08-28",
+   "journal_ref": null,
+   "doi": null,
+   "abstract": "Machine Learning (ML) is accelerating progress across fields and industries, but relies on accessible and high-quality training data. Some of the most important datasets are found in biomedical and financial domains in the form of spreadsheets and relational databases. But this tabular data is often sensitive in nature. Synthetic data generation offers the potential to unlock sensitive data, but generative models tend to memorise and regurgitate training data, which undermines the privacy goal. To remedy this, researchers have incorporated the mathematical framework of Differential Privacy (DP) into the training process of deep neural networks. But this creates a trade-off between the quality and privacy of the resulting data. Generative Adversarial Networks (GANs) are the dominant paradigm for synthesising tabular data under DP, but suffer from unstable adversarial training and mode collapse, which are exacerbated by the privacy constraints and challenging tabular data modality. This work optimises the quality-privacy trade-off of generative models, producing higher quality tabular datasets with the same privacy guarantees. We implement novel end-to-end models that leverage attention mechanisms to learn reversible tabular representations. We also introduce TableDiffusion, the first differentially-private diffusion model for tabular data synthesis. Our experiments show that TableDiffusion produces higher-fidelity synthetic datasets, avoids the mode collapse problem, and achieves state-of-the-art performance on privatised tabular data synthesis. By implementing TableDiffusion to predict the added noise, we enabled it to bypass the challenges of reconstructing mixed-type tabular data. Overall, the diffusion paradigm proves vastly more data and privacy efficient than the adversarial paradigm, due to augmented re-use of each data batch and a smoother iterative training process."
+  },
+  "dblp_error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "ok": true
+ },
+ "mueller2025cdtd": {
+  "key": "mueller2025cdtd",
+  "type": "arxiv",
+  "id": "2312.10431",
+  "arxiv": {
+   "title": "Continuous Diffusion for Mixed-Type Tabular Data",
+   "authors": [
+    "Markus Mueller",
+    "Kathrin Gruber",
+    "Dennis Fok"
+   ],
+   "published": "2023-12-16",
+   "journal_ref": null,
+   "doi": null,
+   "abstract": "Score-based generative models, commonly referred to as diffusion models, have proven to be successful at generating text and image data. However, their adaptation to mixed-type tabular data remains underexplored. In this work, we propose CDTD, a Continuous Diffusion model for mixed-type Tabular Data. CDTD is based on a novel combination of score matching and score interpolation to enforce a unified continuous noise distribution for both continuous and categorical features. We explicitly acknowledge the necessity of homogenizing distinct data types by relying on model-specific loss calibration and initialization schemes. To further address the high heterogeneity in mixed-type tabular data, we introduce adaptive feature- or type-specific noise schedules. These ensure balanced generative performance across features and optimize the allocation of model capacity across features and diffusion time. Our experimental results show that CDTD consistently outperforms state-of-the-art benchmark models, captures feature correlations exceptionally well, and that heterogeneity in the noise schedule design boosts sample quality. Replication code is available at https://github.com/muellermarkus/cdtd."
+  },
+  "dblp_error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "ok": true
+ },
+ "zhu2025dptldm": {
+  "key": "zhu2025dptldm",
+  "type": "arxiv",
+  "id": "2403.07842",
+  "arxiv": {
+   "title": "DP-TLDM: Differentially Private Tabular Latent Diffusion Model",
+   "authors": [
+    "Chaoyi Zhu",
+    "Jiayi Tang",
+    "Juan F. P\u00e9rez",
+    "Marten van Dijk",
+    "Lydia Y. Chen"
+   ],
+   "published": "2024-03-12",
+   "journal_ref": null,
+   "doi": null,
+   "abstract": "Synthetic data from generative models emerges as the privacy-preserving data sharing solution. Such a synthetic data set shall resemble the original data without revealing identifiable private information. Till date, the prior focus on limited types of tabular synthesizers and a small number of privacy attacks, particularly on Generative Adversarial Networks, and overlooks membership inference attacks and defense strategies, i.e., differential privacy. Motivated by the conundrum of keeping high data quality and low privacy risk of synthetic data tables, we propose DPTLDM, Differentially Private Tabular Latent Diffusion Model, which is composed of an autoencoder network to encode the tabular data and a latent diffusion model to synthesize the latent tables. Following the emerging f-DP framework, we apply DP-SGD to train the auto-encoder in combination with batch clipping and use the separation value as the privacy metric to better capture the privacy gain from DP algorithms. Our empirical evaluation demonstrates that DPTLDM is capable of achieving a meaningful theoretical privacy guarantee while also significantly enhancing the utility of synthetic data. Specifically, compared to other DP-protected tabular generative models, DPTLDM improves the synthetic quality by an average of 35% in data resemblance, 15% in the utility for downstream tasks, and 50% in data discriminability, all while preserving a comparable level of privacy risk."
+  },
+  "dblp_error": "JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "ok": true
+ }
+}
