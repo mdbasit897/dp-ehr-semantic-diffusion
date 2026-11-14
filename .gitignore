@@ -9,11 +9,3 @@ workspace/
 # Intermediate caches & binary model checkpoints
 codes/artifacts/cms_bge_small.npy
 results/*/model.pt
-paper/build/
-paper/manuscript/build/
-
-# Optional: uncomment the two lines below if you prefer a lightweight (~6 MB) Git push
-# that excludes the 32 generated synthetic CSV tables (~184 MB) and split CSVs (~11 MB),
-# while keeping all metrics.json, config.json, codebook .npz files, and paper/out/ tracked:
-# data/processed/*.csv
-# results/*/synthetic.csv
