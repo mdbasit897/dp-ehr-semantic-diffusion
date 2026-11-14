@@ -180,4 +180,4 @@ To train TabDDPM stably on wide clinical tables (~2,000 one-hot dimensions) and 
 
 ## License
 
-This project is released under the [MIT License](LICENSE). The vendored `tab_ddpm/` directory is adapted from [Yura52/tabular-dl-tabddpm](https://github.com/Yura52/tabular-dl-tabddpm) under its [MIT License](tab_ddpm/LICENSE.md).
+This project is released under the [MIT License](LICENSE). The vendored `tab_ddpm/` directory is adapted from [yandex-research](https://github.com/yandex-research/tab-ddpm) under its [MIT License](tab_ddpm/LICENSE.md).
